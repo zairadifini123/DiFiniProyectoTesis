@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios y permisos</title>
+    <link rel="stylesheet" href="./recursos/estilos/estilos.css">
+    <link rel="stylesheet" href="./recursos/estilos/usuariosYPermisos.css">
+</head>
+
+<!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
+<body class="pagina-principal" data-vista="operativo">
+    <header class="encabezado-principal">
+        <!-- Espacio del logo -->
+        <a href="./index.html" aria-label="Ir al inicio">
+            <p class="texto-logo">ALMAS</p>
+            <img src="./recursos/imagenes/icono-transporte.png" alt="Logo almas" class="logo-principal"> 
+        </a> 
+
+        <!-- Espacio del menu-->
+        <section class="menu-principal">
+            <nav class="vinculos">
+
+               <!-- TODOS-->
+                <a href="./index.html" class="vinculo-activo" data-role="operativo,administrativo,chofer">
+                    <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
+                    <span class="texto-menu">Mi cuenta</span>
+                </a>
+
+                <!-- SOLO OPERATIVO-->
+                <a href="./panelGestion.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
+                    <span class="texto-menu">Panel de gestión</span>
+                </a>
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
+                    <span class="texto-menu">Calcular presupuesto</span>
+                </a>
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
+                    <span class="texto-menu">Armado de recorridos</span>
+                </a>
+                <a href="./facturacion.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
+                    <span class="texto-menu">Facturación</span>
+                </a>
+
+                <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
+                    <span class="texto-menu">Ver ingresos</span>
+                </a>
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
+                    <span class="texto-menu">Gastos y pagos</span>
+                </a>
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
+                    <span class="texto-menu">Alertas y reportes</span>
+                </a>
+
+                <!-- SOLO ADMINISTRATIVO-->
+                <a href="./combustibleMecanico.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono combustible y mecánico" class="icono-menu">
+                    <span class="texto-menu">Combustible y mecánico</span>
+                </a>
+                <a href="./gestionSueldos.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-gestion-sueldos.png" alt="icono gestión sueldos" class="icono-menu">
+                    <span class="texto-menu">Gestión de sueldos</span>
+                </a>
+                <a href="./exportacionContaduria.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-exportacion-contaduria.png" alt="icono exportación a contaduría" class="icono-menu">
+                    <span class="texto-menu">Exportación a contaduría</span>
+                </a>
+
+                <!-- SOLO CHOFERES-->
+                <a href="./misRecorridos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-mis-recorridos.png" alt="icono mis recorridos" class="icono-menu">
+                    <span class="texto-menu">Ver mis recorridos</span>
+                </a>
+                <a href="./cargaCombustible.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono carga combustible" class="icono-menu">
+                    <span class="texto-menu">Carga de combustible</span>
+                </a>
+                <a href="./verSueldos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-ver-sueldos.png" alt="icono ver sueldos" class="icono-menu">
+                    <span class="texto-menu">Mis sueldos</span>
+                </a>
+            </nav> 
+        </section>
+    </header>
+
+    <main class="contenido-principal">
+        <div class="cabecera-principal"> 
+            <h1 class="titulo-principal">Usuarios y permisos</h1>
+            <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-secundario">
+            <p class="descripcion-principal">Configuración de accesos, roles y contraseñas</p>
+        </div>
+
+        <!-- Secciones de mi cuenta que solo ve operativo-->
+        <!-- BOTONES DE LAS SUBSECCIONES-->
+        <div class="subpestanas" data-role="operativo">
+            <a href="./index.html" class="boton-contorno">
+                Mi cuenta
+            </a>
+            <a href="./usuariosYPermisos.html" class="boton-primario">
+                Usuarios y permisos
+            </a>
+        </div>
+
+        <section class="tarjeta" data-role="operativo">
+            <h2 class="titulo-seccion">Crear/Asignar cuenta de acceso</h2>
+
+            <!-- Formulario para asignar roles -->
+            <form id="formulario-roles" class="formulario">
+                <div class="campos-formulario">
+                    <div class="campo-individual">
+                        <label for="rol-sistema" class="etiqueta-formulario">Rol en el sistema</label>
+                            <select id="rol-sistema" name="rol_sistema" class="campo-combo">
+                                <option value="chofer">Chofer</option>
+                                <option value="Administrativo">Administrativo</option>
+                            </select>
+                    </div>
+
+                    <div class="campo-individual">
+                        <label for="seleccionar-chofer" class="etiqueta-formulario">Seleccionar chofer</label>
+                            <select id="seleccionar-chofer" name="seleccionar_chofer" class="campo-combo">
+                                <option value="Jose Perez">Jose Perez</option>
+                                <option value="Marcos Lopez">Marcos Lopez</option>
+                            </select>
+                    </div>
+
+                    <div class="campo-individual">
+                        <label for="nombre-completo" class="etiqueta-formulario">Nombre completo</label>
+                        <input type="text" id="nombre-completo" name="nombre_completo" class="campo-texto">
+                    </div>
+
+                    <div class="campo-individual">
+                        <label for="nombre-usuario" class="etiqueta-formulario">Nombre de usuario</label>
+                        <input type="text" id="nombre-usuario" name="nombre_usuario" class="campo-texto">
+                    </div>
+
+                    <div class="campo-individual">
+                        <label for="contrasena-inicial" class="etiqueta-formulario">Contraseña inicial/Nueva</label>
+                        <input type="password" id="contrasena-inicial" name="contrasena_inicial" class="campo-contrasena" placeholder="Ej: cho123">
+                    </div>
+
+                    <div class="campo-individual">
+                        <label for="estado-cuenta" class="etiqueta-formulario">Estado de la cuenta</label>
+                            <select id="estado-cuenta" name="estado_cuenta" class="campo-combo">
+                                <option value="Activo">Activo</option>
+                                <option value="Inactivo">Inactivo</option>
+                            </select>
+                    </div>
+                </div>
+
+                <div class="seccion-botones">
+                    <button type="submit" id="boton-guardar-cuenta" class="boton-primario">
+                        Guardar cuenta
+                    </button>
+                    <button type="button" id="boton-cancelar-cuenta" class="boton-secundario">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="tarjeta" data-role="operativo">
+            <h2 class="titulo-seccion">Cuentas registradas</h2>
+
+            <table class="tabla-cuentas">
+                <thead>
+                    <tr>
+                        <th class="etiqueta-tabla">Nombre completo</th>
+                        <th class="etiqueta-tabla">Nombre de usuario</th>
+                        <th class="etiqueta-tabla">Rol</th>
+                        <th class="etiqueta-tabla">Estado</th>
+                        <th class="etiqueta-tabla">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="etiqueta-tabla">Paula Moyano</td>
+                        <td class="etiqueta-tabla">paulamoyano</td>
+                        <td class="etiqueta-tabla">Operativo</td>
+                        <td class="etiqueta-tabla">Activo</td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
+                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
+                                </button>
+                                <button type="button" class="boton-circular" aria-label="Más opciones">
+                                    <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="etiqueta-tabla">Javier Gonzalez</td>
+                        <td class="etiqueta-tabla">javiergonzalez</td>
+                        <td class="etiqueta-tabla">Administrativo</td>
+                        <td class="etiqueta-tabla">Activo</td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
+                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
+                                </button>
+                                <button type="button" class="boton-circular" aria-label="Más opciones">
+                                    <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="etiqueta-tabla">Jose Perez</td>
+                        <td class="etiqueta-tabla">joseperez</td>
+                        <td class="etiqueta-tabla">Chofer</td>
+                        <td class="etiqueta-tabla">Activo</td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
+                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
+                                </button>
+                                <button type="button" class="boton-circular" aria-label="Más opciones">
+                                    <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td class="etiqueta-tabla">Marcos Lopez</td>
+                        <td class="etiqueta-tabla">marcoslopez</td>
+                        <td class="etiqueta-tabla">Chofer</td>
+                        <td class="etiqueta-tabla">Activo</td>
+                        <td>
+                            <div class="acciones-tabla">
+                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
+                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
+                                </button>
+                                <button type="button" class="boton-circular" aria-label="Más opciones">
+                                    <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>   
+</body>
+</html>
