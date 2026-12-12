@@ -1,0 +1,778 @@
+/*Estilos generales*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('./fuentes/Poppins/Poppins-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+:root {
+    --color-principal: #5b0e0a; /*Para la barra del menu, botones primarios y titulos de seccion*/
+    --color-claro: #FFFFFF; /*Para algo que esta en un fondo oscuro (menus)*/
+    --borde-secciones: #90140d; /*Para los bordes que hay que las tarjetas*/
+    --menu-activo: #770e09; /*Para el menu activo*/
+    --color-fondo: #F1ECEB; /*Para el fondo general de la pagina*/
+    --color-secciones: #FFFFFF; /*Para el fondo de las secciones (tarjetas)*/
+    --borde-negro: #1A1A1A; /*Borde negro para las tarjetas, borde de las tablas, en tal caso usar color principal*/
+    --borde-punteado: #640905; /*Borde punteado usado en documentacion*/
+    --color-campos-formulario: #F3F3F3; /*Para el fondo de los campos de formulario*/
+    --borde-campos-formulario: #C8C8C8; /*Para el borde de los campos de formulario*/
+    --texto-principal: #0B0B0B; /*Para el texto principal, etiquetas, títulos*/
+    --texto-secundario: #4b4a4a; /*Para texto secundario, placeholders*/
+    --gris-generico: #888888; /*Para un gris genérico*/
+    --boton-secundario: #9E9E9E; /*Para botones secundarios*/
+    --boton-circular: #8E8E8E; /*Para botones circulares*/
+    --boton-contorno: #FFFFFF; /*Para botones con contorno, borde con color principal*/
+    --alerta-verde: #76C876; /*Alertas verdes (vigente, pagado, etc)*/
+    --alerta-verde-oscuro: #349434; /*Alertas verdes oscuras (vigente, pagado, etc)*/
+    --texto-alerta-verde: #1E6B1E; /*Para el texto por encima de la alerta verde*/
+    --alerta-amarilla: #FFF59D; /*Alertas amarillas (pendiente, en proceso, etc)*/
+    --alerta-amarillo-oscuro: #f6dd00; /*Alertas amarillas oscuras (pendiente, en proceso, etc)*/
+    --texto-alerta-amarilla: #ad9f25; /*Para el texto por encima de la alerta amarilla*/
+    --alerta-roja: #E3A19D; /*Alertas rojas (vencido, rechazado, etc)*/
+    --alerta-roja-oscuro: #B23D3A; /*Alertas rojas oscuras (vencido, rechazado, etc)*/
+    --texto-alerta-roja: #6a3e3b; /*Para el texto por encima de la alerta roja*/
+    --borde-barra-filtros: #C8C8C8; /*Para el borde de la barra de filtros*/
+    --opcion-activa-presentacion-documentacion: #D48C8A; /*Para la opcion activa de forma de presentacion y documentacion*/
+    --etiquetas-estadisticas: #dbd9d9; /*Para las etiquetas de estadisticas y para el fondo de documentos guardados*/
+    --etiquetas-estadisticas-borde: #B8B4B3; /*Para el borde de las etiquetas de estadisticas*/
+    --rojo-claro: #debab9; /*Usado en el cuadro de ARCA y cuadros de seleccion de*/
+    --verde-archivos: #52a952; /*Usado para los archivos de los cuadros*/
+    --etiqueta-azul: #8E8CC7; /*Usado en gastos y pagos*/
+    --fuente-base: 'Poppins', sans-serif;
+}
+
+html, body {
+    padding: 0;
+    margin: 0;
+}
+
+html {
+    font-family: var(--fuente-base);
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--color-fondo);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/*-----------------MENU LATERAL--------------------------*/
+.encabezado-principal {
+    background-color: var(--color-principal);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 20px 16px;
+    box-shadow: 4px 5px 5px #3c3c3c;
+    overflow-y: auto;
+}
+
+.texto-logo {
+    font-size: 45px;
+    font-weight: bold;
+    color: var(--color-claro);
+    margin: 0;
+    text-align: center;
+}
+
+.logo-principal {
+    width: 100px;
+    height: 100px;
+    display: block;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+/* Línea decorativa debajo del logo */
+.menu-principal::before {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 4px;
+    background-color: var(--color-claro);
+    margin-bottom: 14px;
+}
+
+/* Vínculos del menú */
+.vinculo-activo,
+.vinculo-inactivo {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: clamp(10px, 1.5vw, 18px);
+    padding: 6px 10px;
+    border-radius: 50px;
+}
+
+.vinculo-activo {
+    background-color: var(--menu-activo);
+    box-shadow: 4px 5px 5px #232222;
+}
+
+.icono-menu {
+    width: 44px;
+    height: 44px;
+    object-fit: contain; /* Ajusta la imagen al tamaño del contenedor */
+    flex-shrink: 0; /* Evita que la imagen se reduzca si el contenedor es más pequeño */
+    filter: invert(1); /*Cambia el negro de los iconos a blanco*/
+    mix-blend-mode: screen;
+}
+
+.texto-menu {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-claro);
+    min-width: 0;
+}
+
+/*-----------------FILTRO POR ROL-------------------------*/
+body[data-vista="operativo"] [data-role]:not([data-role*="operativo"]),
+body[data-vista="administrativo"] [data-role]:not([data-role*="administrativo"]),
+body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
+    display: none;
+}
+
+/*-------------BOTONES--------------------------*/
+.boton-primario, .boton-contorno, .boton-secundario {
+    font-family: var(--fuente-base);
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    white-space: nowrap; /* Evita que el texto se divida en varias líneas */
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.boton-primario {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+    border: 2px solid var(--color-principal);
+    box-shadow: 4px 5px 5px #3c3c3c;
+}
+
+/* Efecto hover (Cuando el cursor pasa por el botón primario) */
+.boton-primario:hover {
+    background-color: var(--menu-activo);
+    border-color: var(--menu-activo);
+}
+
+.boton-secundario {
+    background-color: var(--boton-secundario);
+    color: var(--color-claro);
+    border: 2px solid var(--boton-secundario);
+    box-shadow: 4px 5px 5px #3c3c3c;
+}
+
+.boton-secundario:hover {
+    background-color: #5d5c5c;
+    border-color: #5d5c5c;
+}
+
+.boton-contorno {
+    background-color: var(--boton-contorno);
+    color: var(--color-principal);
+    border: 2px solid var(--color-principal);
+}
+
+.boton-contorno:hover {
+    background-color: var(--color-principal);
+    color: var(--color-claro);
+}
+
+.boton-circular {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--boton-circular);
+    color: var(--color-claro);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease;
+}
+
+.boton-circular:hover {
+    background-color: #6e6e6e;
+}
+
+.boton-circular img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.boton-imagen {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.boton-imagen:hover {
+    opacity: 0.75;
+    transform: scale(1.05);
+}
+
+.boton-imagen img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+/*-----------------CONTENIDO PRINCIPAL--------------------------*/
+.contenido-principal {
+    flex: 1;
+    min-width: 0;
+    padding: 24px 32px;
+}
+
+.cabecera-principal {
+    padding-bottom: 14px;
+    display: grid;
+    grid-template-columns: auto 1fr auto; 
+    align-items: center;
+    column-gap: 20px;
+    row-gap: 4px;
+}
+
+/*Linea decorativa de la cabecera*/
+.cabecera-principal::after {
+    content: "";
+    grid-column: 1 / -1;
+    display: block;
+    width: 100%;
+    height: 10px;
+    background-color: var(--color-principal);
+    margin-top: 6px;
+}
+
+.cabecera-principal img {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+/*Tiñe la foto de rojo*/
+.cabecera-principal .icono-secundario {
+    filter: brightness(0) saturate(100%) invert(11%) sepia(78%) saturate(3825%) hue-rotate(356deg) brightness(86%) contrast(104%);
+}
+
+.titulo-principal {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 56px;
+    font-weight: bold;
+    line-height: 1.1;
+    color: var(--texto-principal);
+    align-self: end;
+}
+
+.descripcion-principal {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 20px;
+    color: var(--texto-principal);
+    align-self: start;
+}
+
+/*Para los que tengan subpestañas*/
+.subpestanas {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0 24px 0;
+}
+
+.subpestana-activa {
+    background-color: var(--color-principal);
+    border-color: var(--color-principal);
+    color: var(--color-claro);
+    box-shadow: 4px 5px 5px #3c3c3c;
+}
+
+.subpestana-activa:hover{
+    background-color: var(--menu-activo);
+}
+
+.subpestana-inactiva {
+    background-color: var(--boton-contorno);
+    border-color: var(--color-principal);
+    color: var(--color-principal);
+    box-shadow: 4px 5px 5px #3c3c3c;
+}
+
+.subpestana-inactiva:hover{
+    background-color: var(--menu-activo);
+}
+
+/*SECCIONES (TARJETAS)*/
+
+
+
+.tarjeta {
+    width: 100%;
+    background-color: var(--color-secciones);
+    border: 3px solid var(--color-principal);
+    border-radius: 26px;
+    padding: 15px;
+    margin-bottom: 25px;
+    box-shadow: 4px 5px 12px #565656;
+}
+
+.titulo-seccion {
+    margin: 0;
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--texto-principal);
+}
+
+.titulo-seccion::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: var(--borde-secciones);
+    margin-top: 5px;
+}
+
+.subdescripcion-seccion {
+    margin: 10px 0 16px 0;
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+/*----------------FORMULARIOS--------*/
+.campos-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.campo-individual {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.etiqueta-formulario {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--texto-principal);
+    margin: 0 0 6px 0;
+}
+
+/*Campos de formularios*/
+.campo-texto,
+.campo-combo,
+.campo-archivo,
+.campo-contrasena,
+.campo-seleccionar,
+.campo-fecha,
+.campo-foto {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-campos-formulario);
+    background-color: var(--color-campos-formulario);
+    color: var(--texto-principal);
+    font-family: var(--fuente-base);
+    font-size: 14px;
+}
+
+.campo-descripcion {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-campos-formulario);
+    background-color: var(--color-campos-formulario);
+    color: var(--texto-principal);
+    font-family: var(--fuente-base);
+    font-size: 14px;
+    resize: vertical;
+}
+
+.campo-radio {
+    width: auto;
+    margin: 0 6px 0 0;
+    accent-color: var(--color-principal);
+    cursor: pointer;
+}
+
+.seccion-botones {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.seccion-botones .boton-primario,
+.seccion-botones .boton-contorno,
+.seccion-botones .boton-secundario {
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+/*-----------------DOCUMENTACION--------------------------*/
+.documentacion-guardada {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.item-documentacion {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background-color: var(--etiquetas-estadisticas);
+    border: 1px solid var(--etiquetas-estadisticas-borde);
+}
+
+.item-documentacion-enlace {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--texto-principal);
+    flex: 1;
+    min-width: 0;
+}
+
+.item-documentacion .boton-secundario,
+.item-documentacion .boton-primario,
+.item-documentacion .boton-contorno {
+    flex-shrink: 0;
+}
+
+.item-documentacion-enlace {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--texto-principal);
+    min-width: 0;
+}
+
+/*-----------------DISEÑO RESPONSIVO COMPLETO-------------------------*/
+.encabezado-principal,
+.logo-principal,
+.icono-menu,
+.contenido-principal,
+.cabecera-principal img,
+.titulo-principal,
+.descripcion-principal,
+.boton-primario,
+.boton-contorno,
+.boton-secundario {
+    transition: width 0.2s ease, height 0.2s ease, padding 0.2s ease, gap 0.2s ease, font-size 0.2s ease;
+}
+
+@media (max-width: 1200px) {
+    .encabezado-principal {
+        width: 215px;
+        padding: 18px 14px;
+        gap: 14px;
+    }
+
+    .texto-logo {
+        font-size: 38px;
+    }
+
+    .logo-principal {
+        width: 84px;
+        height: 84px;
+    }
+
+    .icono-menu {
+        width: 38px;
+        height: 38px;
+    }
+
+    .contenido-principal {
+        padding: 22px 26px;
+    }
+
+    .cabecera-principal img {
+        width: 120px;
+        height: 120px;
+    }
+
+    .titulo-principal {
+        font-size: 46px;
+    }
+
+    .descripcion-principal {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 992px) {
+    .encabezado-principal {
+        width: 185px;
+        padding: 16px 12px;
+        gap: 12px;
+    }
+
+    .texto-logo {
+        font-size: 32px;
+    }
+
+    .logo-principal {
+        width: 68px;
+        height: 68px;
+    }
+
+    .vinculo-activo,
+    .vinculo-inactivo {
+        gap: 10px;
+        padding: 6px 8px;
+    }
+
+    .icono-menu {
+        width: 32px;
+        height: 32px;
+    }
+
+    .texto-menu {
+        font-size: 13px;
+    }
+
+    .contenido-principal {
+        padding: 18px 20px;
+    }
+
+    .cabecera-principal {
+        gap: 8px 16px;
+    }
+
+    .cabecera-principal img {
+        width: 96px;
+        height: 96px;
+    }
+
+    .titulo-principal {
+        font-size: 38px;
+    }
+
+    .descripcion-principal {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .encabezado-principal {
+        width: 145px;
+        padding: 14px 10px;
+        gap: 10px;
+    }
+
+    .texto-logo {
+        font-size: 24px;
+    }
+
+    .logo-principal {
+        width: 54px;
+        height: 54px;
+    }
+
+    .vinculo-activo,
+    .vinculo-inactivo {
+        gap: 8px;
+        padding: 6px;
+    }
+
+    .icono-menu {
+        width: 28px;
+        height: 28px;
+    }
+
+    .texto-menu {
+        font-size: 12px;
+    }
+
+    .contenido-principal {
+        padding: 16px;
+    }
+
+    .cabecera-principal {
+        gap: 6px 14px;
+    }
+
+    .cabecera-principal img {
+        width: 76px;
+        height: 76px;
+    }
+
+    .titulo-principal {
+        font-size: 30px;
+    }
+
+    .descripcion-principal {
+        font-size: 14px;
+    }
+
+    .seccion-botones {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .seccion-botones .boton-primario,
+    .seccion-botones .boton-contorno,
+    .seccion-botones .boton-secundario {
+        padding: 8px 14px;
+        font-size: 12px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .item-documentacion {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 10px;
+    }
+
+    .item-documentacion .boton-secundario,
+    .item-documentacion .boton-primario,
+    .item-documentacion .boton-contorno {
+        padding: 8px 14px;
+        font-size: 12px;
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 560px) {
+    .encabezado-principal {
+        width: 76px;
+        padding: 14px 8px;
+        align-items: center;
+    }
+
+    .texto-logo {
+        font-size: 16px;
+    }
+
+    .logo-principal {
+        width: 44px;
+        height: 44px;
+    }
+
+    .vinculo-activo,
+    .vinculo-inactivo {
+        width: 100%;
+        justify-content: center;
+        padding: 8px 4px;
+        gap: 0;
+    }
+
+    .icono-menu {
+        width: 28px;
+        height: 28px;
+    }
+
+    .texto-menu {
+        display: none;
+    }
+
+    .contenido-principal {
+        padding: 14px;
+    }
+
+    .cabecera-principal {
+        gap: 4px 10px;
+    }
+
+    .cabecera-principal img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .titulo-principal {
+        font-size: 22px;
+    }
+
+    .descripcion-principal {
+        font-size: 12px;
+    }
+
+    .seccion-botones {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+    }
+
+    .seccion-botones .boton-primario,
+    .seccion-botones .boton-contorno,
+    .seccion-botones .boton-secundario {
+        padding: 8px 10px;
+        font-size: 11px;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    .item-documentacion {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        padding: 8px 10px;
+        gap: 8px;
+    }
+
+    .item-documentacion-enlace {
+        font-size: 12px;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .item-documentacion .boton-secundario,
+    .item-documentacion .boton-primario,
+    .item-documentacion .boton-contorno {
+        padding: 7px 12px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+}
