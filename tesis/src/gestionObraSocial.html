@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de gestion/Obras sociales</title>
+    <link rel="stylesheet" href="./recursos/estilos/estilos.css">
+    <link rel="stylesheet" href="./recursos/estilos/gestionObraSocial.css">
+</head>
+
+<!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
+<body class="pagina-principal" data-vista="operativo">
+    <header class="encabezado-principal">
+        <!-- Espacio del logo -->
+        <a href="./index.html" aria-label="Ir al inicio">
+            <p class="texto-logo">ALMAS</p>
+            <img src="./recursos/imagenes/icono-transporte.png" alt="Logo almas" class="logo-principal"> 
+        </a> 
+
+        <!-- Espacio del menu-->
+        <section class="menu-principal">
+            <nav class="vinculos">
+
+               <!-- TODOS-->
+                <a href="./index.html" class="vinculo-inactivo" data-role="operativo,administrativo,chofer">
+                    <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
+                    <span class="texto-menu">Mi cuenta</span>
+                </a>
+
+                <!-- SOLO OPERATIVO-->
+                <a href="./panelGestion.html" class="vinculo-activo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
+                    <span class="texto-menu">Panel de gestión</span>
+                </a>
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
+                    <span class="texto-menu">Calcular presupuesto</span>
+                </a>
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
+                    <span class="texto-menu">Armado de recorridos</span>
+                </a>
+                <a href="./facturacion.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
+                    <span class="texto-menu">Facturación</span>
+                </a>
+
+                <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
+                    <span class="texto-menu">Ver ingresos</span>
+                </a>
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
+                    <span class="texto-menu">Gastos y pagos</span>
+                </a>
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
+                    <span class="texto-menu">Alertas y reportes</span>
+                </a>
+
+                <!-- SOLO ADMINISTRATIVO-->
+                <a href="./combustibleMecanico.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono combustible y mecánico" class="icono-menu">
+                    <span class="texto-menu">Combustible y mecánico</span>
+                </a>
+                <a href="./gestionSueldos.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-gestion-sueldos.png" alt="icono gestión sueldos" class="icono-menu">
+                    <span class="texto-menu">Gestión de sueldos</span>
+                </a>
+                <a href="./exportacionContaduria.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-exportacion-contaduria.png" alt="icono exportación a contaduría" class="icono-menu">
+                    <span class="texto-menu">Exportación a contaduría</span>
+                </a>
+
+                <!-- SOLO CHOFERES-->
+                <a href="./misRecorridos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-mis-recorridos.png" alt="icono mis recorridos" class="icono-menu">
+                    <span class="texto-menu">Ver mis recorridos</span>
+                </a>
+                <a href="./cargaCombustible.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono carga combustible" class="icono-menu">
+                    <span class="texto-menu">Carga de combustible</span>
+                </a>
+                <a href="./verSueldos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-ver-sueldos.png" alt="icono ver sueldos" class="icono-menu">
+                    <span class="texto-menu">Mis sueldos</span>
+                </a>
+            </nav> 
+        </section>
+    </header>
+
+    <main class="contenido-principal">
+        <div class="cabecera-principal"> 
+            <div class="pre-cabecera">
+                <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
+                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
+                </a>
+                <span class="texto-pre-cabecera"> / Ver Obra Social</span>
+            </div>
+            <h1 class="titulo-principal">Gestión de obras sociales</h1>
+            <img src="./recursos/imagenes/icono-obra-social.png" alt="icono gestion de obras sociales" class="icono-secundario">
+            <p class="descripcion-principal">Agrega o consulta por una obra social</p>
+            <button type="button" id="agregar-obra-social" class="boton-primario" data-seccion="agregar-obra-social" aria-label="Agregar obra social">
+                + Agregar Obra Social
+            </button>
+        </div>
+
+        <section id="ver-obras-sociales">
+            <!-- Buscador-->
+            <search class="seccion-buscador">
+                <form action="/buscar" method="get" class="formulario-buscador">
+                    <img src="./recursos/imagenes/icono-lupa.png" class="icono-buscador" alt="lupa de buscador">
+                    <input type="search" id="buscador" class="buscador" name="buscador" placeholder="Busca obra social por nombre"/>
+                    <button type="submit" id="boton-buscar-obraSocial" class="boton-primario">Buscar</button>
+                </form>
+            </search>
+
+            <!-- Filtros-->
+            <fieldset class="filtros">
+                <legend class="titulo-filtros">Filtrar por:</legend>
+                    <label class="etiqueta-filtro">
+                        <input type="radio" name="filtro-obra-social" class="opcion" value="todas" checked> 
+                        Todas
+                    </label>
+
+                    <label class="etiqueta-filtro">
+                        <input type="radio" name="filtro-obra-social" class="opcion" value="pendientes-pago" checked> 
+                        Pendientes de pago
+                    </label>
+                        
+                    <label class="etiqueta-filtro">
+                        <input type="radio" name="filtro-obra-social" class="opcion" value="pendientes-autorizar" checked> 
+                        Pendientes de autorizar
+                    </label>
+            </fieldset>
+
+            <!-- Tabla con obras sociales -->
+
+            <section class="tabla-obras-sociales">
+                <table class="tabla">
+                    <thead class="encabezado-tabla">
+                        <tr class="fila-principal">
+                            <th class="celda-principal">Nombre</th>
+                            <th class="celda-principal">Estado pago</th>
+                            <th class="celda-principal">Cantidad pacientes</th>
+                            <th class="celda-principal">Estado de actividad</th>
+                            <th class="celda-principal">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="cuerpo-tabla">
+                        <tr class="filas-datos">
+                            <td class="celda-datos">OSDE</td>
+                            <td class="celda-datos">
+                                <span class="etiqueta-estado etiqueta-estado-pendiente">Pendiente</span>
+                            </td>
+                            <td class="celda-datos">6</td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="filas-datos">
+                            <td class="celda-datos">OSPE</td>
+                            <td class="celda-datos">
+                                <span class="etiqueta-estado etiqueta-estado-caducado">No pagado</span>
+                            </td>
+                            <td class="celda-datos">4</td>
+                            <td class="celda-datos">Inactivo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="filas-datos">
+                            <td class="celda-datos">PAMI</td>
+                            <td class="celda-datos">
+                                <span class="etiqueta-estado etiqueta-estado-activo">Pagado</span>
+                            </td>
+                            <td class="celda-datos">3</td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="etiqueta-cantidad">Mostrando 3 de 13 obras sociales</p>
+                <span class="etiqueta-estado etiqueta-estado-caducado">Cobranza demorada: la facturación de OSDE del período anterior superó los 60 días sin acreditación registrada.</span>
+            </section>
+    
+
+
+
+
+        <!-- Solo va aparecer cuando se apriete el boton de agregar obra social-->
+        <section id="agregar-obra-social" class="agregar-obra-social" hidden>
+            <div class="tarjeta">
+                <h2 class="titulo-seccion">Agregar obra social</h2>
+                <form class="formulario" id="formularioObraSocial">
+                    <div class="campos-formulario">
+                        <div class="campo-individual">
+                            <label for="nombreObraSocial" class="etiqueta-formulario">Nombre de la obra social</label>
+                            <input type="text" id="nombreObraSocial" name="nombreObraSocial" class="campo-texto">
+                        </div>
+                    </div>
+                    <div class="seccion-botones">
+                        <button type="submit" class="boton-primario">Guardar</button>
+                        <button type="button" class="boton-secundario" data-seccion="seccionVerObraSocial">
+                            Volver a obras sociales
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>   
+</body>
+</html>

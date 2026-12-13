@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="./recursos/estilos/estilos.css">
+    <link rel="stylesheet" href="./recursos/estilos/login.css">
+</head>
+
+<body>
+    <main class="contenedor-sesion">
+        <!-- Tarjeta de formulario de inicio de sesion -->
+        <section class="tarjeta-sesion">
+            <div class="encabezado-sesion">
+                <img src="./recursos/imagenes/icono-transporte.png" alt="Logo de transporte" class="icono-sesion">
+                <span class="titulo-sesion">INICIO DE SESIÓN</span>
+            </div>
+
+            <section class="tarjeta-interior-sesion">
+                <form id="formulario-roles" class="formulario">
+                    <div class="campos-formulario">
+                        <div class="campo-individual">
+                            <label for="nombre-usuario" class="etiqueta-formulario">Nombre de usuario</label>
+                            <input type="text" id="nombre-usuario" name="nombre_usuario" class="campo-texto">
+                        </div>
+
+                        <div class="campo-individual">
+                            <label for="contrasena-sesion" class="etiqueta-formulario">Contraseña</label>
+                            <input type="password" id="contrasena-sesion" name="contrasena_sesion" class="campo-contrasena">
+                        </div>
+                    </div>
+
+                    <div class="seccion-botones">
+                        <a href="index.html" id="boton-inicio-sesion" class="boton-primario boton-inicio-sesion">
+                            Iniciar sesión
+                        </a>
+                    </div>
+                </form>
+            </section> 
+        </section>
+    </main>   
+</body>
+</html>

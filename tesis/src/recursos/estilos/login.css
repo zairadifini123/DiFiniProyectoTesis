@@ -1,0 +1,61 @@
+.contenedor-sesion {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.tarjeta-sesion {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    background-color: var(--color-principal);
+    border: 3px solid var(--color-principal);
+    border-radius: 26px;
+    padding: 18px;
+    box-shadow: 4px 5px 12px #565656;
+    box-sizing: border-box;
+}
+
+.encabezado-sesion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.icono-sesion {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: invert(1);
+    mix-blend-mode: screen;
+}
+
+.titulo-sesion {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-claro);
+}
+
+.tarjeta-interior-sesion {
+    background-color: var(--color-secciones);
+    border: 3px solid var(--color-secciones);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 0;
+    box-sizing: border-box;
+}
+
+.boton-inicio-sesion {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+

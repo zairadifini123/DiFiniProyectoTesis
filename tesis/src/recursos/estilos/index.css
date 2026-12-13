@@ -1,4 +1,63 @@
-/*-----------------DOCUMENTACION Y ITEMS GUARDADOS-------------------------*/
+/*-----------------DATOS DE SESION-------------------------*/
+.cabecera-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cabecera-tarjeta .titulo-seccion {
+    flex: 1;
+    min-width: 0;
+}
+
+.grilla-datos-sesion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /*Define la cantidad de columnas que va tener la grilla y hasta donde se peude estirar*/
+    gap: 14px 18px;
+    margin-top: 14px;
+}
+
+.dato-sesion {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.valor-dato {
+    margin: 0;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--borde-campos-formulario);
+    background-color: var(--color-campos-formulario);
+    color: var(--texto-secundario);
+    font-family: var(--fuente-base);
+    font-size: 14px;
+}
+
+.grilla-datos-sesion .seccion-botones {
+    grid-column: 1 / -1;
+}
+
+.seccion-botones{
+    margin: 1px;
+}
+
+/*------------------------Tarjeta documentacion predeterminada------------------*/
+.campos-formulario{
+    width: 100%;
+    background-color: var(--color-secciones);
+    border-style: dotted; /*Para hacer borde punteado*/
+    border-width: 4px;
+    border-color: var(--borde-punteado);
+    border-radius: 26px;
+    padding: 15px;
+    margin-bottom: 25px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/*------------------------Documentación guardada--------------------------------*/
 .documentacion-guardada {
     display: flex;
     flex-direction: column;
@@ -33,8 +92,23 @@
     flex-shrink: 0;
 }
 
+/*----------------------Diseño responsivo----------------*/
+@media (max-width: 992px) {
+    .campos-formulario {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 768px) {
+    .grilla-datos-sesion {
+        grid-template-columns: 1fr;
+    }
+
+    .campos-formulario {
+        padding: 12px;
+        border-radius: 20px;
+    }
+
     .item-documentacion {
         flex-direction: row;
         flex-wrap: nowrap;
@@ -51,6 +125,12 @@
 }
 
 @media (max-width: 560px) {
+    .campos-formulario {
+        padding: 10px;
+        gap: 10px;
+        border-radius: 16px;
+    }
+
     .item-documentacion {
         flex-direction: row;
         flex-wrap: nowrap;

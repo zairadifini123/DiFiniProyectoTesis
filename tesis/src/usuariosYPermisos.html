@@ -168,81 +168,120 @@
         <section class="tarjeta" data-role="operativo">
             <h2 class="titulo-seccion">Cuentas registradas</h2>
 
-            <table class="tabla-cuentas">
-                <thead>
-                    <tr>
-                        <th class="etiqueta-tabla">Nombre completo</th>
-                        <th class="etiqueta-tabla">Nombre de usuario</th>
-                        <th class="etiqueta-tabla">Rol</th>
-                        <th class="etiqueta-tabla">Estado</th>
-                        <th class="etiqueta-tabla">Acciones</th>
+            <table class="tabla">
+
+                <thead class="encabezado-tabla">
+                    <tr class="fila-principal">
+                        <th class="celda-principal">Nombre completo</th>
+                        <th class="celda-principal">Nombre de usuario</th>
+                        <th class="celda-principal">Rol</th>
+                        <th class="celda-principal">Estado</th>
+                        <th class="celda-principal">Acciones</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td class="etiqueta-tabla">Paula Moyano</td>
-                        <td class="etiqueta-tabla">paulamoyano</td>
-                        <td class="etiqueta-tabla">Operativo</td>
-                        <td class="etiqueta-tabla">Activo</td>
-                        <td>
+
+                <tbody class="cuerpo-tabla">
+                    <tr class="filas-datos">
+                        <td class="celda-datos">Paula Moyano</td>
+                        <td class="celda-datos">paulamoyano</td>
+                        <td class="celda-datos">Operativo</td>
+                        <td class="celda-datos">Activo</td>
+                        <td class="celda-datos">
                             <div class="acciones-tabla">
-                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
-                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
-                                </button>
                                 <button type="button" class="boton-circular" aria-label="Más opciones">
                                     <span class="mas-opciones" aria-hidden="true">⋮</span>
                                 </button>
+
+                                <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                <div class="menu-opciones" role="menu" hidden>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                        Editar
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                        Ver más
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                        Eliminar
+                                    </button>
+                                </div>
                             </div>
                         </td>
                     </tr>
 
-                    <tr>
-                        <td class="etiqueta-tabla">Javier Gonzalez</td>
-                        <td class="etiqueta-tabla">javiergonzalez</td>
-                        <td class="etiqueta-tabla">Administrativo</td>
-                        <td class="etiqueta-tabla">Activo</td>
-                        <td>
+                    <tr class="filas-datos">
+                        <td class="celda-datos">Javier Gonzalez</td>
+                        <td class="celda-datos">javiergonzalez</td>
+                        <td class="celda-datos">Administrativo</td>
+                        <td class="celda-datos">Activo</td>
+                        <td class="celda-datos">
                             <div class="acciones-tabla">
-                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
-                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
-                                </button>
                                 <button type="button" class="boton-circular" aria-label="Más opciones">
                                     <span class="mas-opciones" aria-hidden="true">⋮</span>
                                 </button>
+
+                                <div class="menu-opciones" role="menu" hidden>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                        Editar
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                        Ver más
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                        Eliminar
+                                    </button>
+                                </div>
                             </div>
                         </td>
                     </tr>
 
-                    <tr>
-                        <td class="etiqueta-tabla">Jose Perez</td>
-                        <td class="etiqueta-tabla">joseperez</td>
-                        <td class="etiqueta-tabla">Chofer</td>
-                        <td class="etiqueta-tabla">Activo</td>
-                        <td>
+                    <tr class="filas-datos">
+                        <td class="celda-datos">Jose Perez</td>
+                        <td class="celda-datos">joseperez</td>
+                        <td class="celda-datos">Chofer</td>
+                        <td class="celda-datos">Activo</td>
+                        <td class="celda-datos">
                             <div class="acciones-tabla">
-                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
-                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
-                                </button>
                                 <button type="button" class="boton-circular" aria-label="Más opciones">
                                     <span class="mas-opciones" aria-hidden="true">⋮</span>
                                 </button>
+
+                                <div class="menu-opciones" role="menu" hidden>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                        Editar
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                        Ver más
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                        Eliminar
+                                    </button>
+                                </div>
                             </div>
                         </td>
                     </tr>
 
-                    <tr>
-                        <td class="etiqueta-tabla">Marcos Lopez</td>
-                        <td class="etiqueta-tabla">marcoslopez</td>
-                        <td class="etiqueta-tabla">Chofer</td>
-                        <td class="etiqueta-tabla">Activo</td>
-                        <td>
+                    <tr class="filas-datos">
+                        <td class="celda-datos">Marcos Lopez</td>
+                        <td class="celda-datos">marcoslopez</td>
+                        <td class="celda-datos">Chofer</td>
+                        <td class="celda-datos">Activo</td>
+                        <td class="celda-datos">
                             <div class="acciones-tabla">
-                                <button type="button" class="boton-circular" aria-label="Editar cuenta">
-                                    <img src="./recursos/imagenes/icono-lapiz.png" alt="Editar">
-                                </button>
                                 <button type="button" class="boton-circular" aria-label="Más opciones">
                                     <span class="mas-opciones" aria-hidden="true">⋮</span>
                                 </button>
+
+                                <div class="menu-opciones" role="menu" hidden>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                        Editar
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                        Ver más
+                                    </button>
+                                    <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                        Eliminar
+                                    </button>
+                                </div>
                             </div>
                         </td>
                     </tr>

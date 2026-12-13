@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de gestion</title>
+    <link rel="stylesheet" href="./recursos/estilos/estilos.css">
+    <link rel="stylesheet" href="./recursos/estilos/panelGestion.css">
+</head>
+
+<!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
+<body class="pagina-principal" data-vista="operativo">
+    <header class="encabezado-principal">
+        <!-- Espacio del logo -->
+        <a href="./index.html" aria-label="Ir al inicio">
+            <p class="texto-logo">ALMAS</p>
+            <img src="./recursos/imagenes/icono-transporte.png" alt="Logo almas" class="logo-principal"> 
+        </a> 
+
+        <!-- Espacio del menu-->
+        <section class="menu-principal">
+            <nav class="vinculos">
+
+               <!-- TODOS-->
+                <a href="./index.html" class="vinculo-inactivo" data-role="operativo,administrativo,chofer">
+                    <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
+                    <span class="texto-menu">Mi cuenta</span>
+                </a>
+
+                <!-- SOLO OPERATIVO-->
+                <a href="./panelGestion.html" class="vinculo-activo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
+                    <span class="texto-menu">Panel de gestión</span>
+                </a>
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
+                    <span class="texto-menu">Calcular presupuesto</span>
+                </a>
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
+                    <span class="texto-menu">Armado de recorridos</span>
+                </a>
+                <a href="./facturacion.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
+                    <span class="texto-menu">Facturación</span>
+                </a>
+
+                <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
+                    <span class="texto-menu">Ver ingresos</span>
+                </a>
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
+                    <span class="texto-menu">Gastos y pagos</span>
+                </a>
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
+                    <span class="texto-menu">Alertas y reportes</span>
+                </a>
+
+                <!-- SOLO ADMINISTRATIVO-->
+                <a href="./combustibleMecanico.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono combustible y mecánico" class="icono-menu">
+                    <span class="texto-menu">Combustible y mecánico</span>
+                </a>
+                <a href="./gestionSueldos.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-gestion-sueldos.png" alt="icono gestión sueldos" class="icono-menu">
+                    <span class="texto-menu">Gestión de sueldos</span>
+                </a>
+                <a href="./exportacionContaduria.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-exportacion-contaduria.png" alt="icono exportación a contaduría" class="icono-menu">
+                    <span class="texto-menu">Exportación a contaduría</span>
+                </a>
+
+                <!-- SOLO CHOFERES-->
+                <a href="./misRecorridos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-mis-recorridos.png" alt="icono mis recorridos" class="icono-menu">
+                    <span class="texto-menu">Ver mis recorridos</span>
+                </a>
+                <a href="./cargaCombustible.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono carga combustible" class="icono-menu">
+                    <span class="texto-menu">Carga de combustible</span>
+                </a>
+                <a href="./verSueldos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-ver-sueldos.png" alt="icono ver sueldos" class="icono-menu">
+                    <span class="texto-menu">Mis sueldos</span>
+                </a>
+            </nav> 
+        </section>
+    </header>
+
+    <main class="contenido-principal">
+        <div class="cabecera-principal"> 
+            <h1 class="titulo-principal">Panel de gestion</h1>
+            <img src="./recursos/imagenes/icono-gestion.png" alt="icono panel de gestion" class="icono-secundario">
+            <p class="descripcion-principal">Selecciona una sección para administrar su información </p>
+        </div>
+
+        <div class="tarjetas-gestion">
+            <section class="tarjeta">
+                <div class="contenido-gestion">
+                    <div class="encabezado-gestion">
+                        <img src="./recursos/imagenes/icono-obra-social.png" alt="obra social">
+                        <h2 class="titulo-seccion">Obras sociales</h2>
+                    </div>
+                    <a href="./gestionObraSocial.html" class="boton-primario">
+                        Ver obras sociales
+                    </a>
+                </div>
+            </section>
+
+            <section class="tarjeta">
+                <div class="contenido-gestion">
+                    <div class="encabezado-gestion">
+                        <img src="./recursos/imagenes/icono-usuario.png" alt="clientes">
+                        <h2 class="titulo-seccion">Clientes</h2>
+                    </div>
+                    <a href="./gestionClientes.html" class="boton-primario">
+                        Ver clientes
+                    </a>
+                </div>
+            </section>
+
+            <section class="tarjeta">
+                <div class="contenido-gestion">
+                    <div class="encabezado-gestion">
+                        <img src="./recursos/imagenes/icono-chofer.png" alt="choferes">
+                        <h2 class="titulo-seccion">Choferes</h2>
+                    </div>
+                    <a href="./gestionChoferes.html" class="boton-primario">
+                        Ver choferes
+                    </a>
+                </div>
+            </section>
+
+            <section class="tarjeta">
+                <div class="contenido-gestion">
+                    <div class="encabezado-gestion">
+                        <img src="./recursos/imagenes/icono-vehiculo.png" alt="vehiculo">
+                        <h2 class="titulo-seccion">Vehículos</h2>
+                    </div>
+                    <a href="./gestionVehiculos.html" class="boton-primario">
+                        Ver vehículos
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>   
+</body>
+</html>

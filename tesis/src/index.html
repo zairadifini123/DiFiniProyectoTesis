@@ -114,38 +114,39 @@
 
         <!-- Datos de usuario (Lo ven todos) -->
         <section class="tarjeta" data-role="operativo,administrativo,chofer">
-            <h2 class="titulo-seccion">Mi datos de sesión</h2>
-            <button type="button" id="boton-editar-datos" class="boton-imagen" data-role="operativo" aria-label="Editar datos de sesión">
-                <img src="./recursos/imagenes/icono-lapiz.png" alt="lapiz de edicion" class="icono-lapiz">
-            </button>
-                                
-            <div class="dato-sesion">
-                <p class="etiqueta-formulario">Nombre completo</p>
-                <p class="valor-dato" id="dato-nombre-completo">Jose Marquez</p>
-            <input type="text" class="campo-texto" id="editable-nombre-completo" hidden>
+            <div class="cabecera-tarjeta">
+                <h2 class="titulo-seccion">Mi datos de sesión</h2>
+                <button type="button" id="boton-editar-datos" class="boton-imagen" data-role="operativo,chofer,administrativo" aria-label="Editar datos de sesión">
+                    <img src="./recursos/imagenes/icono-lapiz.png" alt="lapiz de edicion" class="icono-lapiz">
+                </button>
             </div>
-                
-            <div class="dato-sesion">
-                <p class="etiqueta-formulario">Rol asignado</p>
-                <p class="valor-dato" id="dato-rol-asignado">Operativo</p>
-            </div>
+                     
+            <div class="grilla-datos-sesion">
+                <div class="dato-sesion">
+                    <p class="etiqueta-formulario">Nombre completo</p>
+                    <p class="valor-dato" id="dato-nombre-completo">Jose Marquez</p>
+                    <input type="text" class="campo-texto" id="editable-nombre-completo" hidden> 
+                </div>
+                <div class="dato-sesion">
+                    <p class="etiqueta-formulario">Rol asignado</p>
+                    <p class="valor-dato" id="dato-rol-asignado">Operativo</p>
+                </div>
+                <div class="dato-sesion">
+                    <p class="etiqueta-formulario">Nombre de usuario</p>
+                    <p class="valor-dato" id="dato-nombre-usuario">josemarquez</p>
+                    <input type="text" class="campo-texto" id="editable-nombre-usuario" hidden>
+                </div>
 
-            <div class="dato-sesion">
-                <p class="etiqueta-formulario">Nombre de usuario</p>
-                <p class="valor-dato" id="dato-nombre-usuario">josemarquez</p>
-                <input type="text" class="campo-texto" id="editable-nombre-usuario" hidden>
-            </div>
-
-            <div class="dato-sesion">
-                <p class="etiqueta-formulario">Contraseña</p>
-                <p class="valor-dato" id="dato-contrasena">••••••••</p>
-                <input type="password" class="campo-contrasena" id="editable-contrasena" hidden>
-            </div>
-
-            <!-- Botones que se van a mostrar solo al editar -->
-            <div class="seccion-botones" id="botones-edicion" hidden>
-                <button type="button" id="boton-cancelar-edicion" class="boton-secundario">Cancelar</button>
-                <button type="button" id="boton-guardar-edicion" class="boton-primario">Guardar</button>
+                <div class="dato-sesion">
+                    <p class="etiqueta-formulario">Contraseña</p>
+                    <p class="valor-dato" id="dato-contrasena">••••••••</p>
+                    <input type="password" class="campo-contrasena" id="editable-contrasena" hidden>
+                </div>
+                <!-- Botones que se van a mostrar solo al editar -->
+                <div class="seccion-botones" id="botones-edicion" hidden>
+                    <button type="button" id="boton-cancelar-edicion" class="boton-secundario">Cancelar</button>
+                    <button type="button" id="boton-guardar-edicion" class="boton-primario">Guardar</button>
+                </div>
             </div>
         </section>
 
