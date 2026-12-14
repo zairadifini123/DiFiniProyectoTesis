@@ -92,6 +92,18 @@
     flex-shrink: 0;
 }
 
+/*-------------Seccion crear/Asignar cuenta de acceso---------------*/
+.campos-formulario-usuarios{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    padding: 4px;
+    margin-bottom: 5px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 /*----------------------Diseño responsivo----------------*/
 @media (max-width: 992px) {
     .campos-formulario {

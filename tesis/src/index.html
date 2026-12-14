@@ -6,6 +6,7 @@
     <title>Mi cuenta</title>
     <link rel="stylesheet" href="./recursos/estilos/estilos.css">
     <link rel="stylesheet" href="./recursos/estilos/index.css">
+    <script type="module" src="./recursos/js/index.js"></script>
 </head>
 
 <!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
@@ -91,115 +92,322 @@
     </header>
 
     <main class="contenido-principal">
-        <!-- Cabecera general (Lo ven todos)-->
-        <div class="cabecera-principal"> 
-            <h1 class="titulo-principal">Mi cuenta</h1>
-            <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-secundario">
-            <p class="descripcion-principal">Datos personales y cambio de contraseña</p>
-            <a href="./login.html" id="boton-cerrar-sesion" class="boton-primario" aria-label="Cerrar sesión">
-                Cerrar sesión
-            </a>
-        </div>
 
-        <!-- Secciones de mi cuenta que solo ve operativo-->
-        <!-- BOTONES DE LAS SUBSECCIONES-->
-        <div class="subpestanas" data-role="operativo">
-            <a href="./index.html" class="boton-primario" aria-current="page">
-                Mi cuenta
-            </a>
-            <a href="./usuariosYPermisos.html" class="boton-contorno">
-                Usuarios y permisos
-            </a>
-        </div>
+        <section id="mi-cuenta">
 
-        <!-- Datos de usuario (Lo ven todos) -->
-        <section class="tarjeta" data-role="operativo,administrativo,chofer">
-            <div class="cabecera-tarjeta">
-                <h2 class="titulo-seccion">Mi datos de sesión</h2>
-                <button type="button" id="boton-editar-datos" class="boton-imagen" data-role="operativo,chofer,administrativo" aria-label="Editar datos de sesión">
-                    <img src="./recursos/imagenes/icono-lapiz.png" alt="lapiz de edicion" class="icono-lapiz">
+            <!-- Cabecera general (Lo ven todos)-->
+            <div class="cabecera-principal"> 
+                <h1 class="titulo-principal">Mi cuenta</h1>
+                <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-secundario">
+                <p class="descripcion-principal">Datos personales y cambio de contraseña</p>
+                <a href="./login.html" id="boton-cerrar-sesion" class="boton-primario" aria-label="Cerrar sesión">
+                    Cerrar sesión
+                </a>
+            </div>
+
+            <!-- Secciones de mi cuenta que solo ve operativo-->
+            <!-- BOTONES DE LAS SUBSECCIONES-->
+            <div class="subpestanas" data-role="operativo">
+                <button type="button" id="btn-mi-cuenta" class="boton-primario" data-seccion="mi-cuenta" aria-label="Mi cuenta">
+                    Mi cuenta
+                </button>
+                <button type="button" id="btn-usuarios-y-permisos" class="boton-contorno" data-seccion="usuarios-y-permisos" aria-label="Usuarios y permisos">
+                    Usuarios y permisos
                 </button>
             </div>
+
+            <!-- Datos de usuario (Lo ven todos) -->
+            <section class="tarjeta" data-role="operativo,administrativo,chofer">
+                <div class="cabecera-tarjeta">
+                    <h2 class="titulo-seccion">Mi datos de sesión</h2>
+                    <button type="button" id="boton-editar-datos" class="boton-imagen" data-role="operativo,chofer,administrativo" aria-label="Editar datos de sesión">
+                        <img src="./recursos/imagenes/icono-lapiz.png" alt="lapiz de edicion" class="icono-lapiz">
+                    </button>
+                </div>
                      
-            <div class="grilla-datos-sesion">
-                <div class="dato-sesion">
-                    <p class="etiqueta-formulario">Nombre completo</p>
-                    <p class="valor-dato" id="dato-nombre-completo">Jose Marquez</p>
-                    <input type="text" class="campo-texto" id="editable-nombre-completo" hidden> 
-                </div>
-                <div class="dato-sesion">
-                    <p class="etiqueta-formulario">Rol asignado</p>
-                    <p class="valor-dato" id="dato-rol-asignado">Operativo</p>
-                </div>
-                <div class="dato-sesion">
-                    <p class="etiqueta-formulario">Nombre de usuario</p>
-                    <p class="valor-dato" id="dato-nombre-usuario">josemarquez</p>
-                    <input type="text" class="campo-texto" id="editable-nombre-usuario" hidden>
-                </div>
+                <div class="grilla-datos-sesion">
+                    <div class="dato-sesion">
+                        <p class="etiqueta-formulario">Nombre completo</p>
+                        <p class="valor-dato" id="dato-nombre-completo">Jose Marquez</p>
+                        <input type="text" class="campo-texto" id="editable-nombre-completo" hidden> 
+                    </div>
+                    <div class="dato-sesion">
+                        <p class="etiqueta-formulario">Rol asignado</p>
+                        <p class="valor-dato" id="dato-rol-asignado">Operativo</p>
+                    </div>
+                    <div class="dato-sesion">
+                        <p class="etiqueta-formulario">Nombre de usuario</p>
+                        <p class="valor-dato" id="dato-nombre-usuario">josemarquez</p>
+                        <input type="text" class="campo-texto" id="editable-nombre-usuario" hidden>
+                    </div>
 
-                <div class="dato-sesion">
-                    <p class="etiqueta-formulario">Contraseña</p>
-                    <p class="valor-dato" id="dato-contrasena">••••••••</p>
-                    <input type="password" class="campo-contrasena" id="editable-contrasena" hidden>
-                </div>
-                <!-- Botones que se van a mostrar solo al editar -->
-                <div class="seccion-botones" id="botones-edicion" hidden>
-                    <button type="button" id="boton-cancelar-edicion" class="boton-secundario">Cancelar</button>
-                    <button type="button" id="boton-guardar-edicion" class="boton-primario">Guardar</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Solo lo ve operativo -->
-        <section class="tarjeta" data-role="operativo">
-            <h2 class="titulo-seccion">Documentación predeterminada</h2>
-            <p class="subdescripcion-seccion">Ingresa documentación extra que necesites guardar</p>
-
-            <!-- Formulario para agregar documentación -->
-            <form id="formulario-documentacion" class="formulario">
-                <div id="contenedor-filas-documentacion" class="contenedor-filas-documentacion">
-                    <div class="campos-formulario">
-                        <div class="campo-individual">
-                            <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
-                            <select id="tipo-ficha" name="tipo_ficha" class="campo-combo">
-                                <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
-                                <option value="ficha-obra-social">Ficha de obra social</option>
-                            </select>
-                        </div>
-
-                        <div class="campo-individual">
-                            <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
-                            <input type="text" id="nombre-documentacion" name="nombre_documentacion" class="campo-texto" placeholder="ej: Ficha asistencia OSDE, etc">
-                        </div>
-
-                        <div class="campo-individual">
-                            <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
-                            <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
-                        </div>
+                    <div class="dato-sesion">
+                        <p class="etiqueta-formulario">Contraseña</p>
+                        <p class="valor-dato" id="dato-contrasena">••••••••</p>
+                        <input type="password" class="campo-contrasena" id="editable-contrasena" hidden>
+                    </div>
+                    <!-- Botones que se van a mostrar solo al editar -->
+                    <div class="seccion-botones" id="botones-edicion" hidden>
+                        <button type="button" id="boton-cancelar-edicion" class="boton-secundario">Cancelar</button>
+                        <button type="button" id="boton-guardar-edicion" class="boton-primario">Guardar</button>
                     </div>
                 </div>
+            </section>
 
-                <div class="seccion-botones">
-                    <button type="submit" id="boton-guardar-documentacion" class="boton-primario">
-                        Guardar
-                    </button>
-                    <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
-                        + Agregar otra documentación
-                    </button>
+            <!-- Solo lo ve operativo -->
+            <section class="tarjeta" data-role="operativo">
+                <h2 class="titulo-seccion">Documentación predeterminada</h2>
+                <p class="subdescripcion-seccion">Ingresa documentación extra que necesites guardar</p>
+
+                <!-- Formulario para agregar documentación -->
+                <form id="formulario-documentacion" class="formulario">
+                    <div id="contenedor-filas-documentacion" class="contenedor-filas-documentacion">
+
+                        <div class="campos-formulario">
+                            <div class="campo-individual">
+                                <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
+                                <select id="tipo-ficha" name="tipo-ficha" class="campo-combo">
+                                    <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
+                                    <option value="ficha-obra-social">Ficha de obra social</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
+                                <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Ficha asistencia OSDE, etc">
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="seccion-botones">
+                        <button type="submit" id="boton-guardar-documentacion" class="boton-primario">
+                            Guardar
+                        </button>
+                        <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
+                            + Agregar otra documentación
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Donde se van a mostrar los archivos reales, ahora hay de prueba -->
+                <div id="documentacion-guardada" class="documentacion-guardada">
+                    <div class="item-documentacion">
+                        <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Planilla de presupuesto predeterminada</a>        
+                    <button type="button" class="boton-secundario">Borrar</button>
                 </div>
-            </form>
 
-            <!-- Donde se van a mostrar los archivos reales, ahora hay de prueba -->
-            <div id="documentacion-guardada" class="documentacion-guardada">
-                <div class="item-documentacion">
-                    <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Planilla de presupuesto predeterminada</a>        
-                <button type="button" class="boton-secundario">Borrar</button>
+                <div id="documentacion-guardada" class="item-documentacion">
+                    <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Planilla de asistencia predeterminada</a>
+                    <button type="button" class="boton-secundario">Borrar</button>
+                </div>
+            </section>
+        </section>
+
+
+
+        <section id="usuarios-y-permisos" data-role="operativo" >
+            <div class="cabecera-principal"> 
+                <h1 class="titulo-principal">Usuarios y permisos</h1>
+                <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-secundario">
+                <p class="descripcion-principal">Configuración de accesos, roles y contraseñas</p>
             </div>
 
-            <div id="documentacion-guardada" class="item-documentacion">
-                <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Planilla de asistencia predeterminada</a>
-                <button type="button" class="boton-secundario">Borrar</button>
+            <!-- Secciones de mi cuenta que solo ve operativo-->
+            <!-- BOTONES DE LAS SUBSECCIONES-->
+            <div class="subpestanas" data-role="operativo">
+                <button type="button" id="btn-mi-cuenta" class="boton-contorno" data-seccion="mi-cuenta" aria-label="Mi cuenta">
+                    Mi cuenta
+                </button>
+                <button type="button" id="btn-usuarios-y-permisos" class="boton-primario" data-seccion="usuarios-y-permisos" aria-label="Usuarios y permisos">
+                    Usuarios y permisos
+                </button>
             </div>
+
+            <section class="tarjeta" data-role="operativo">
+                <h2 class="titulo-seccion">Crear/Asignar cuenta de acceso</h2>
+
+                <!-- Formulario para asignar roles -->
+                <form id="formulario-roles" class="formulario">
+                    <div class="campos-formulario-usuarios">
+                        <div class="campo-individual">
+                            <label for="rol-sistema" class="etiqueta-formulario">Rol en el sistema</label>
+                                <select id="rol-sistema" name="rol-sistema" class="campo-combo">
+                                    <option value="chofer">Chofer</option>
+                                    <option value="Administrativo">Administrativo</option>
+                                </select>
+                        </div>
+
+                        <div class="campo-individual">
+                            <label for="seleccionar-chofer" class="etiqueta-formulario">Seleccionar chofer</label>
+                                <select id="seleccionar-chofer" name="seleccionar-chofer" class="campo-combo">
+                                    <option value="Jose Perez">Jose Perez</option>
+                                    <option value="Marcos Lopez">Marcos Lopez</option>
+                                </select>
+                        </div>
+
+                        <div class="campo-individual">
+                            <label for="nombre-completo" class="etiqueta-formulario">Nombre completo</label>
+                            <input type="text" id="nombre-completo" name="nombre-completo" class="campo-texto">
+                        </div>
+
+                        <div class="campo-individual">
+                            <label for="nombre-usuario" class="etiqueta-formulario">Nombre de usuario</label>
+                            <input type="text" id="nombre-usuario" name="nombre-usuario" class="campo-texto">
+                        </div>
+
+                        <div class="campo-individual">
+                            <label for="contrasena-inicial" class="etiqueta-formulario">Contraseña inicial/Nueva</label>
+                            <input type="password" id="contrasena-inicial" name="contrasena-inicial" class="campo-contrasena" placeholder="Ej: cho123">
+                        </div>
+
+                        <div class="campo-individual">
+                            <label for="estado-cuenta" class="etiqueta-formulario">Estado de la cuenta</label>
+                                <select id="estado-cuenta" name="estado-cuenta" class="campo-combo">
+                                    <option value="Activo">Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
+                        </div>
+                    </div>
+
+                    <div class="seccion-botones">
+                        <button type="submit" id="boton-guardar-cuenta" class="boton-primario">
+                            Guardar cuenta
+                        </button>
+                        <button type="button" id="boton-cancelar-cuenta" class="boton-secundario">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tarjeta" data-role="operativo">
+                <h2 class="titulo-seccion">Cuentas registradas</h2>
+
+                <table class="tabla">
+
+                    <thead class="encabezado-tabla">
+                        <tr class="fila-principal">
+                            <th class="celda-principal">Nombre completo</th>
+                            <th class="celda-principal">Nombre de usuario</th>
+                            <th class="celda-principal">Rol</th>
+                            <th class="celda-principal">Estado</th>
+                            <th class="celda-principal">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="cuerpo-tabla">
+                        <tr class="filas-datos">
+                            <td class="celda-datos">Paula Moyano</td>
+                            <td class="celda-datos">paulamoyano</td>
+                            <td class="celda-datos">Operativo</td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="filas-datos">
+                            <td class="celda-datos">Javier Gonzalez</td>
+                            <td class="celda-datos">javiergonzalez</td>
+                            <td class="celda-datos">Administrativo</td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="filas-datos">
+                            <td class="celda-datos">Jose Perez</td>
+                            <td class="celda-datos">joseperez</td>
+                            <td class="celda-datos">Chofer</td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="filas-datos">
+                            <td class="celda-datos">Marcos Lopez</td>
+                            <td class="celda-datos">marcoslopez</td>
+                            <td class="celda-datos">Chofer</td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
         </section>
     </main>   
 </body>

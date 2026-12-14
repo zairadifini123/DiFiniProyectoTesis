@@ -6,6 +6,7 @@
     <title>Panel de gestion/Obras sociales</title>
     <link rel="stylesheet" href="./recursos/estilos/estilos.css">
     <link rel="stylesheet" href="./recursos/estilos/gestionObraSocial.css">
+    <script type="module" src="./recursos/js/gestionObraSocial.js"></script>
 </head>
 
 <!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
@@ -91,22 +92,22 @@
     </header>
 
     <main class="contenido-principal">
-        <div class="cabecera-principal"> 
-            <div class="pre-cabecera">
-                <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
-                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
-                </a>
-                <span class="texto-pre-cabecera"> / Ver Obra Social</span>
+        <section id="ver-obras-sociales" >
+            <div class="cabecera-principal"> 
+                <div class="pre-cabecera">
+                    <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
+                        <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
+                    </a>
+                    <span class="texto-pre-cabecera"> / Ver Obras Sociales</span>
+                </div>
+                <h1 class="titulo-principal">Gestión de obras sociales</h1>
+                <img src="./recursos/imagenes/icono-obra-social.png" alt="icono gestion de obras sociales" class="icono-secundario">
+                <p class="descripcion-principal">Agrega o consulta por una obra social</p>
+                <button type="button" id="btn-agregar-obra-social" class="boton-primario" data-seccion="agregar-obra-social" aria-label="Agregar obra social">
+                    + Agregar Obra Social
+                </button>
             </div>
-            <h1 class="titulo-principal">Gestión de obras sociales</h1>
-            <img src="./recursos/imagenes/icono-obra-social.png" alt="icono gestion de obras sociales" class="icono-secundario">
-            <p class="descripcion-principal">Agrega o consulta por una obra social</p>
-            <button type="button" id="agregar-obra-social" class="boton-primario" data-seccion="agregar-obra-social" aria-label="Agregar obra social">
-                + Agregar Obra Social
-            </button>
-        </div>
 
-        <section id="ver-obras-sociales">
             <!-- Buscador-->
             <search class="seccion-buscador">
                 <form action="/buscar" method="get" class="formulario-buscador">
@@ -241,30 +242,221 @@
                 <p class="etiqueta-cantidad">Mostrando 3 de 13 obras sociales</p>
                 <span class="etiqueta-estado etiqueta-estado-caducado">Cobranza demorada: la facturación de OSDE del período anterior superó los 60 días sin acreditación registrada.</span>
             </section>
-    
+        </section>
 
 
 
 
         <!-- Solo va aparecer cuando se apriete el boton de agregar obra social-->
-        <section id="agregar-obra-social" class="agregar-obra-social" hidden>
+        <section id="agregar-obra-social" hidden>
+            <div class="cabecera-principal"> 
+                <div class="pre-cabecera">
+                    <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
+                        <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
+                    </a>
+                    <span class="texto-pre-cabecera" id="miga-pre-cabecera">
+                        / <a href="#ver-obras-sociales" class="vinculo-pre-cabecera" data-seccion="ver-obras-sociales"> Ver Obras sociales</a> / Agregar obra social
+                    </span>
+                </div>
+
+                <h1 class="titulo-principal">Agregar nueva obra social</h1>
+                <img src="./recursos/imagenes/icono-signo-mas.png" alt="icono signo mas" class="icono-secundario">
+                <p class="descripcion-principal">Completa los datos de la nueva obra social</p>
+            </div>
+
+            <div class="parte-superior">
+                <div class="tarjeta">
+                    <h2 class="titulo-seccion">Datos generales</h2>
+                    <form class="formulario" id="formulario-datos-generales-obra-social">
+                        <div class="campos-formulario-general">
+                            <div class="campo-individual">
+                                <label for="nombreObraSocial" class="etiqueta-formulario">Nombre de la obra social</label>
+                                <input type="text" id="nombreObraSocial" name="nombreObraSocial" class="campo-texto">
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="plazo-habitual" class="etiqueta-formulario">Plazo habitual de cobro (días)</label>
+                                <input type="number" id="plazo-habitual" name="plazo-habitual" class="campo-texto">
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="estado-pago" class="etiqueta-formulario">Estado de pago (Pendiente por defecto)</label>
+                                <select id="estado-pago" name="estado-pago" class="campo-combo">
+                                    <option value="Pendiente">Pendiente</option>
+                                    <option value="No pagado">No pagado</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="modalidad" class="etiqueta-formulario">Modalidad</label>
+                                <select id="modalidad" name="modalidad" class="campo-combo">
+                                    <option value="Modulo completo">Módulo completo</option>
+                                    <option value="Por dia asistido">Por dia asistido</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="estado-actividad" class="etiqueta-formulario">Estado de actividad</label>
+                                <select id="estado-actividad" name="estado-actividad" class="campo-combo">
+                                    <option value="Activo">Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tarjeta">
+                    <h2 class="titulo-seccion">Canal presentación</h2>
+                    <form class="formulario" id="formulario-canal-presentacion-obra-social">
+                    
+                        <div class="campos-formulario-opciones">
+                            <div class="campo-individual">
+                                <label for="estado-pago" class="etiqueta-formulario">Elije el canal de presentacion</label>
+
+                                <div class="opciones-radio">
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="canal-presentacion" value="Pagina web de la obra social" class="campo-radio">
+                                        <span class="etiqueta-filtro">Página web de la obra social</span>
+                                    </label>
+                                    <label class="opcion-radio">
+                                        <input type="radio" name="canal-presentacion" value="correo" class="campo-radio">
+                                        <span class="etiqueta-filtro">Correo electrónico</span>
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div id="campos-pagina-web">
+                            <div class="campos-formulario-pagina-web">
+                                <div class="campo-individual">
+                                    <label for="nombre-referencia" class="etiqueta-formulario">Ingrese nombre de referencia</label>
+                                    <input type="text" id="nombre-referencia" name="nombre-referencia" class="campo-texto" placeholder="Ej: Panel OSDE, página de OSDE">
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="enlace-obra-social" class="etiqueta-formulario">Ingrese enlace directo de la página</label>
+                                    <input type="url" id="enlace-obra-social" name="enlace-obra-social" class="campo-texto" placeholder="Ej: https://www.pami.org.ar/">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="campos-correo-electronico" >
+                            <div class="campos-formulario-correo-electronico">
+                                <div class="campo-individual">
+                                    <label for="correo-electronico" class="etiqueta-formulario">Ingrese correo electronico</label>
+                                    <input type="email" id="correo-electronico" name="correo-electronico" class="campo-texto" placeholder="Ej: osde@gmail.com">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
             <div class="tarjeta">
-                <h2 class="titulo-seccion">Agregar obra social</h2>
-                <form class="formulario" id="formularioObraSocial">
+                <h2 class="titulo-seccion">Documentación requerida</h2>
+                <form class="formulario" id="formulario-canal-presentacion-obra-social">
+
                     <div class="campos-formulario">
                         <div class="campo-individual">
-                            <label for="nombreObraSocial" class="etiqueta-formulario">Nombre de la obra social</label>
-                            <input type="text" id="nombreObraSocial" name="nombreObraSocial" class="campo-texto">
+                            <label for="documentacion-requerida" class="etiqueta-formulario">¿Existe documentación requerida?</label>
+                            <div class="opciones-radio">
+                                <label class="opcion-radio">
+                                    <input type="radio" name="canal-presentacion" value="Si" class="campo-radio">
+                                    <span class="etiqueta-filtro">Si</span>
+                                </label>
+                                <label class="opcion-radio">
+                                    <input type="radio" name="canal-presentacion" value="No" class="campo-radio">
+                                    <span class="etiqueta-filtro">No</span>
+                                </label>
+                            </div>
                         </div>
                     </div>
-                    <div class="seccion-botones">
-                        <button type="submit" class="boton-primario">Guardar</button>
-                        <button type="button" class="boton-secundario" data-seccion="seccionVerObraSocial">
-                            Volver a obras sociales
-                        </button>
-                    </div>
                 </form>
-            </div>
+
+                <section class="si-hay-documentacion">
+                    <div class="contenedor-si-documentacion">
+                        <p class="subdescripcion-seccion">Ingrese documentación general de esta obra social sin incluir planilla de presupuesto o asistencia</p>
+                        <div class="tarjeta-documentacion">
+                            <p class="titulo-contenedor-documentacion">Documento #1</p>
+                            <form class="formulario" id="formulario-documentacion-requerida">
+
+                                <div class="campos-formulario-documentacion">
+                                    <div class="campo-individual">
+                                        <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de documentación</label>
+                                        <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="Ej: OSDE ficha médica">
+                                    </div>
+
+                                    <div class="campo-individual">
+                                        <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, foto, etc)</label>
+                                        <input type="file" id="nombre-documentacion" name="nombre-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="seccion-botones">
+                            <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
+                                + Agregar otra documentación
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tarjetas-documentacion">
+                        <div class="tarjeta-documentacion">
+                            <h2 class="titulo-seccion">Espacio exclusivo para la planilla de presupuesto</h2>
+                            <form class="formulario" id="formulario-documentacion-requerida">
+
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
+                                        <select id="tipo-ficha" name="tipo-ficha" class="campo-combo">
+                                            <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
+                                            <option value="ficha-obra-social">Ficha de obra social</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo-individual">
+                                        <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
+                                        <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de presupuesto OSDE, etc">
+                                    </div>
+
+                                    <div class="campo-individual">
+                                        <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                        <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tarjeta-documentacion">
+                            <h2 class="titulo-seccion">Espacio exclusivo para la planilla de asistencia</h2>
+                            <form class="formulario" id="formulario-documentacion-requerida">
+
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
+                                        <select id="tipo-ficha" name="tipo-ficha" class="campo-combo">
+                                            <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
+                                            <option value="ficha-obra-social">Ficha de obra social</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="campo-individual">
+                                        <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
+                                        <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de asistencia OSDE, etc">
+                                    </div>
+
+                                    <div class="campo-individual">
+                                        <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                        <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>     
+                </section> 
+            </div>          
         </section>
     </main>   
 </body>
