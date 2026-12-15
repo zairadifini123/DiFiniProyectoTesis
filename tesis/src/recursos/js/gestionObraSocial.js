@@ -1,35 +1,26 @@
-//Maneja los botones para que muestre solo la seccion que se tiene que mostrar
-function cambiarSeccionObraSocial(idSeccionActiva) {
-    const seccionVerObraSocial = document.getElementById("ver-obras-sociales");
-    const seccionAgregarObraSocial = document.getElementById("agregar-obra-social");
+import { alternarSecciones } from "./modulos/navegacionSecciones.js";
+import "./modulos/inicializarVistaComun.js";
 
-    if (!seccionVerObraSocial || !seccionAgregarObraSocial) {
-        return;
-    }
-
-    const mostrarAgregarObraSocial = idSeccionActiva === "agregar-obra-social";
-
-    seccionVerObraSocial.hidden = mostrarAgregarObraSocial;
-    seccionAgregarObraSocial.hidden = !mostrarAgregarObraSocial;
-}
-
+const seccionesObrasSociales = ["ver-obras-sociales", "agregar-obra-social"];
 
 document.addEventListener("DOMContentLoaded", () => {
-    const botonAgregarObraSocial = document.getElementById("btn-agregar-obra-social");
-    const vinculoVolverVerObraSocial = document.querySelector('#agregar-obra-social .vinculo-pre-cabecera[data-seccion="ver-obras-sociales"]');
+    alternarSecciones("ver-obras-sociales", seccionesObrasSociales);
 
-    if (botonAgregarObraSocial) {
-        botonAgregarObraSocial.addEventListener("click", () => {
-            const destino = botonAgregarObraSocial.dataset.seccion || "agregar-obra-social";
-            cambiarSeccionObraSocial(destino);
+    const botonAgregar = document.getElementById("btn-agregar-obra-social");
+    const vinculoVolver = document.querySelector(
+        '#agregar-obra-social [data-seccion="ver-obras-sociales"]'
+    );
+
+    if (botonAgregar) {
+        botonAgregar.addEventListener("click", () => {
+            alternarSecciones(botonAgregar.dataset.seccion || "agregar-obra-social", seccionesObrasSociales);
         });
     }
 
-    if (vinculoVolverVerObraSocial) {
-        vinculoVolverVerObraSocial.addEventListener("click", (evento) => {
+    if (vinculoVolver) {
+        vinculoVolver.addEventListener("click", (evento) => {
             evento.preventDefault();
-            const destino = vinculoVolverVerObraSocial.dataset.seccion || "ver-obras-sociales";
-            cambiarSeccionObraSocial(destino);
+            alternarSecciones(vinculoVolver.dataset.seccion || "ver-obras-sociales", seccionesObrasSociales);
         });
     }
 });

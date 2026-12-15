@@ -6,7 +6,6 @@
     <title>Mi cuenta</title>
     <link rel="stylesheet" href="./recursos/estilos/estilos.css">
     <link rel="stylesheet" href="./recursos/estilos/index.css">
-    <script type="module" src="./recursos/js/index.js"></script>
 </head>
 
 <!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
@@ -166,7 +165,7 @@
                         <div class="campos-formulario">
                             <div class="campo-individual">
                                 <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
-                                <select id="tipo-ficha" name="tipo-ficha" class="campo-combo">
+                                <select id="tipo-ficha" name="tipo-ficha" class="campo-combo" required>
                                     <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
                                     <option value="ficha-obra-social">Ficha de obra social</option>
                                 </select>
@@ -174,12 +173,12 @@
 
                             <div class="campo-individual">
                                 <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
-                                <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Ficha asistencia OSDE, etc">
+                                <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Ficha asistencia OSDE, etc" required>
                             </div>
 
                             <div class="campo-individual">
                                 <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
-                                <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                                <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
                             </div>
                         </div>
                     </div>
@@ -210,7 +209,7 @@
 
 
 
-        <section id="usuarios-y-permisos" data-role="operativo" >
+        <section id="usuarios-y-permisos" data-role="operativo" hidden>
             <div class="cabecera-principal"> 
                 <h1 class="titulo-principal">Usuarios y permisos</h1>
                 <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-secundario">
@@ -236,7 +235,7 @@
                     <div class="campos-formulario-usuarios">
                         <div class="campo-individual">
                             <label for="rol-sistema" class="etiqueta-formulario">Rol en el sistema</label>
-                                <select id="rol-sistema" name="rol-sistema" class="campo-combo">
+                                <select id="rol-sistema" name="rol-sistema" class="campo-combo" required>
                                     <option value="chofer">Chofer</option>
                                     <option value="Administrativo">Administrativo</option>
                                 </select>
@@ -244,7 +243,7 @@
 
                         <div class="campo-individual">
                             <label for="seleccionar-chofer" class="etiqueta-formulario">Seleccionar chofer</label>
-                                <select id="seleccionar-chofer" name="seleccionar-chofer" class="campo-combo">
+                                <select id="seleccionar-chofer" name="seleccionar-chofer" class="campo-combo" required>
                                     <option value="Jose Perez">Jose Perez</option>
                                     <option value="Marcos Lopez">Marcos Lopez</option>
                                 </select>
@@ -252,22 +251,22 @@
 
                         <div class="campo-individual">
                             <label for="nombre-completo" class="etiqueta-formulario">Nombre completo</label>
-                            <input type="text" id="nombre-completo" name="nombre-completo" class="campo-texto">
+                            <input type="text" id="nombre-completo" name="nombre-completo" class="campo-texto" required>
                         </div>
 
                         <div class="campo-individual">
                             <label for="nombre-usuario" class="etiqueta-formulario">Nombre de usuario</label>
-                            <input type="text" id="nombre-usuario" name="nombre-usuario" class="campo-texto">
+                            <input type="text" id="nombre-usuario" name="nombre-usuario" class="campo-texto" required>
                         </div>
 
                         <div class="campo-individual">
                             <label for="contrasena-inicial" class="etiqueta-formulario">Contraseña inicial/Nueva</label>
-                            <input type="password" id="contrasena-inicial" name="contrasena-inicial" class="campo-contrasena" placeholder="Ej: cho123">
+                            <input type="password" id="contrasena-inicial" name="contrasena-inicial" class="campo-contrasena" placeholder="Ej: cho123" required>
                         </div>
 
                         <div class="campo-individual">
                             <label for="estado-cuenta" class="etiqueta-formulario">Estado de la cuenta</label>
-                                <select id="estado-cuenta" name="estado-cuenta" class="campo-combo">
+                                <select id="estado-cuenta" name="estado-cuenta" class="campo-combo" required>
                                     <option value="Activo">Activo</option>
                                     <option value="Inactivo">Inactivo</option>
                                 </select>
@@ -410,5 +409,6 @@
             </section>
         </section>
     </main>   
+    <script type="module" src="./recursos/js/index.js"></script>
 </body>
 </html>
