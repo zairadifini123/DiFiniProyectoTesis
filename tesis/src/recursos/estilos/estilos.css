@@ -769,9 +769,9 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 }
 
 /*--------------ETIQUETA CANTIDAD-----------------------------------*/
-.etiqueta.cantidad {
+.etiqueta-cantidad {
     font-family: var(--fuente-base);
-    font-size: 43px;
+    font-size: 20px;
 }
 
 /*---------------DOCUMENTACION GUARDADA-----------------*/

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Panel de gestion/Choferes</title>
+    <title>Panel de gestion/Clientes</title>
     <link rel="stylesheet" href="./recursos/estilos/estilos.css">
     <link rel="stylesheet" href="./recursos/estilos/gestionClientes.css">
 </head>
@@ -91,7 +91,7 @@
     </header>
 
     <main class="contenido-principal">
-        <section id="ver-choferes" >
+        <section id="ver-clientes">
             <div class="cabecera-principal"> 
                 <div class="pre-cabecera">
                     <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
@@ -102,7 +102,7 @@
                 <h1 class="titulo-principal">Gestión de clientes</h1>
                 <img src="./recursos/imagenes/icono-usuario.png" alt="icono gestion de clientes" class="icono-secundario">
                 <p class="descripcion-principal">Agrega o consulta por un cliente</p>
-                <button type="button" id="btn-agregar-cliente" class="boton-primario" data-seccion="agregar-cliente" aria-label="Agregar cliente">
+                <button type="button" id="btn-agregar-cliente" class="boton-primario" data-seccion="agregar-clientes" aria-label="Agregar cliente">
                     + Agregar cliente
                 </button>
             </div>
@@ -119,53 +119,44 @@
             <!-- Filtros-->
             <fieldset class="filtros">
                 <legend class="titulo-filtros">Filtrar por:</legend>
-                    <label class="etiqueta-filtro">
-                        <select id="obras-sociales" name="obras-sociales" class="campo-combo">
-                            <option value="todas">Todos los choferes</option>
-                            <option value="osde">Marcos Lopez</option>
-                            <option value="ospe">Jose Gonzales</option>
-                            <option value="pami">Martin Lopez</option>
-                        </select>
-                    </label>
+                <div class="grupo-filtro">
+                    <label class="etiqueta-filtro" for="obras-sociales">Obra social</label>
+                    <select id="obras-sociales" name="obras-sociales" class="campo-combo">
+                        <option value="todos">Todas las obras sociales</option>
+                        <option value="osde">OSDE</option>
+                        <option value="ospe">OSPE</option>
+                        <option value="pami">PAMI</option>
+                    </select>
+                </div>
 
-                    <label class="etiqueta-filtro">
-                        <input type="radio" name="filtro-choferes" class="opcion" value="habilitados"> 
-                        Habilitados
-                    </label>
-                        
-                    <label class="etiqueta-filtro">
-                        <input type="radio" name="filtro-choferes" class="opcion" value="doc por vencer"> 
-                        Doc. por vencer
-                    </label>
-
-                    <label class="etiqueta-filtro">
-                        <input type="radio" name="filtro-choferes" class="opcion" value="bloqueados/vencidos"> 
-                        Bloqueados/Vencidos
-                    </label>
+                <div class="grupo-filtro">
+                    <label class="etiqueta-filtro" for="estado-traslado">Estado de traslado</label>
+                    <select id="estado-traslado" name="estado-traslado" class="campo-combo">
+                        <option value="activo">Activo</option>
+                        <option value="inactivo">Inactivo</option>
+                        <option value="pendiente">Pendiente</option>
+                    </select>
+                </div>
             </fieldset>
 
-            <section class="tabla-choferes">
+            <div class="tabla-clientes">
                 <table class="tabla">
                     <thead class="encabezado-tabla">
                         <tr class="fila-principal">
                             <th class="celda-principal">Nombre y apellido</th>
-                            <th class="celda-principal">Teléfono</th>
-                            <th class="celda-principal">Vehículo a utilizar</th>
-                            <th class="celda-principal">Estado documentación</th>
-                            <th class="celda-principal">Estado operativo</th>
+                            <th class="celda-principal">DNI</th>
+                            <th class="celda-principal">Obra social</th>
+                            <th class="celda-principal">Estado de traslado</th>
                             <th class="celda-principal">Acciones</th>
                         </tr>
                     </thead>
 
                     <tbody class="cuerpo-tabla">
                         <tr class="filas-datos">
-                            <td class="celda-datos">José Gonzalez</td>
-                            <td class="celda-datos">351344653</td>
-                            <td class="celda-datos">Propio de la empresa</td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-pendiente">Carnet vence en 12 días</span>
-                            </td>
-                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">Juan Perez</td>
+                            <td class="celda-datos">45344653</td>
+                            <td class="celda-datos">OSDE</td>
+                            <td class="celda-datos">Pendiente</td>
                             <td class="celda-datos">
                                 <div class="acciones-tabla">
                                     <button type="button" class="boton-circular" aria-label="Más opciones">
@@ -189,43 +180,10 @@
                         </tr>
 
                         <tr class="filas-datos">
-                            <td class="celda-datos">Marcos Perez</td>
-                            <td class="celda-datos">351342332</td>
-                            <td class="celda-datos">Personal</td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-activo">Vigente</span>
-                            </td>
-                            <td class="celda-datos">Activo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-                        
-                        <tr class="filas-datos">
-                            <td class="celda-datos">Martin Lopez</td>
-                            <td class="celda-datos">3513534653</td>
-                            <td class="celda-datos">Personal</td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-caducado">Carnet caducado</span>
-                            </td>
-                            <td class="celda-datos">Inactivo</td>
+                            <td class="celda-datos">Juan Perez</td>
+                            <td class="celda-datos">45344653</td>
+                            <td class="celda-datos">OSDE</td>
+                            <td class="celda-datos">Pendiente</td>
                             <td class="celda-datos">
                                 <div class="acciones-tabla">
                                     <button type="button" class="boton-circular" aria-label="Más opciones">
@@ -249,21 +207,29 @@
                         </tr>
                     </tbody>
                 </table>
-                <p class="etiqueta-cantidad">Mostrando 3 de 3 choferes</p>
+                <p class="etiqueta-cantidad">Mostrando 2 de 23 clientes</p>
 
                 <div class="tarjeta">
                     <div class="cabecera-tarjeta">
                         <h2 class="titulo-seccion titulo-documentacion-guardada">Documentación guardada</h2>
                         <div class="campo-individual campo-documentacion-guardada">
-                            <select id="obras-sociales" name="obras-sociales" class="campo-combo">
-                                <option value="todas">Todos los choferes</option>
-                                <option value="osde">Marcos Lopez</option>
-                                <option value="ospe">Jose Gonzales</option>
-                                <option value="pami">Martin Lopez</option>
+                            <select id="obras-sociales-documentacion" name="obras-sociales-documentacion" class="campo-combo">
+                                <option value="todas">Todas las obras sociales</option>
+                                <option value="osde">OSDE</option>
+                                <option value="ospe">OSPE</option>
+                                <option value="pami">PAMI</option>
+                            </select>
+                        </div>
+
+                        <div class="campo-individual campo-documentacion-guardada">
+                            <select id="clientes" name="clientes" class="campo-combo">
+                                <option value="todas">Todos los clientes</option>
+                                <option value="Juan perez">Juan Perez</option>
+                                <option value="Jose Perez">Jose Perez</option>
                             </select>
                         </div>
                         <div class="seccion-botones seccion-botones-documentacion">
-                            <button type="button" id="boton-agregar-documentacion" class="boton-primario">
+                            <button type="button" id="boton-agregar-documentacion-guardada" class="boton-primario">
                                 + Agregar otra documentación
                             </button>
                         </div>
@@ -271,200 +237,284 @@
                     
                     <div id="documentacion-guardada" class="documentacion-guardada">
                         <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Carnet de conducir - Marcos Lopez</a>        
+                            <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Fecha médica - Juan Perez</a>        
                             <button type="button" class="boton-secundario">Ver archivo</button>
                         </div>
                         <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Antecedentes penales - Marcos Lopez</a>
+                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">CUD - Juan Perez</a>
                             <button type="button" class="boton-secundario">Ver archivo</button>
                         </div>
                         <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Constancia de monotributo - Marcos Lopez</a>
+                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Historia clínica - Juan Perez</a>
                             <button type="button" class="boton-secundario">Ver archivo</button>
                         </div>
                     </div>
                 </div>
 
-                <span class="etiqueta-estado etiqueta-estado-pendiente">Atención: el carnet profesional de Marcos Perez vence en 12 días. Revisá su legajo y coordiná la renovación antes de que se bloquee su asignación en recorridos.</span>
-                <span class="etiqueta-estado etiqueta-estado-caducado">Bloqueo operativo: la documentación de Martin Lopez figura vencida (antecedentes penales). El sistema impide asignarlo a hojas de ruta activas hasta que cargues el comprobante vigente.</span>
-            </section>
+                <span class="etiqueta-estado etiqueta-estado-pendiente">Recordatorio de legajo: el CUD del paciente Juan Perez vence el mes próximo.</span>
+            </div>
         </section>
 
 
 
 
-
         <!-- Solo va aparecer cuando se apriete el boton-->
-        <section id="agregar-chofer" hidden >
+        <section id="agregar-clientes" hidden>
             <div class="cabecera-principal"> 
                 <div class="pre-cabecera">
                     <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
                         <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
                     </a>
                     <span class="texto-pre-cabecera" id="miga-pre-cabecera">
-                        / <a href="#ver-choferes" class="vinculo-pre-cabecera" data-seccion="ver-choferes"> Ver choferes</a> / Agregar chofer
+                        / <a href="#ver-clientes" class="vinculo-pre-cabecera" data-seccion="ver-clientes"> Ver clientes</a> / Agregar cliente
                     </span>
                 </div>
 
-                <h1 class="titulo-principal">Agregar nuevo chofer</h1>
+                <h1 class="titulo-principal">Agregar nuevo cliente</h1>
                 <img src="./recursos/imagenes/icono-signo-mas.png" alt="icono signo mas" class="icono-secundario">
-                <p class="descripcion-principal">Completa los datos del nuevo chofer</p>
+                <p class="descripcion-principal">Completa los datos del nuevo cliente</p>
             </div>
             
-            <div class="tarjeta">
-                <h2 class="titulo-seccion">Datos generales</h2>
-                <form class="formulario" id="formulario-datos-generales-chofer">
-                    <div class="campos-formulario-general">
-                        <div class="parte-izquierda">
-                            <div class="campo-individual">
-                                <label for="nombreChofer" class="etiqueta-formulario">Nombre</label>
-                                <input type="text" id="nombreChofer" name="nombreChofer" class="campo-texto" required>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="apellidoChofer" class="etiqueta-formulario">Apellido</label>
-                                <input type="text" id="apellidoChofer" name="apellidoChofer" class="campo-texto required">
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="telefonoChofer" class="etiqueta-formulario">Teléfono</label>
-                                <input type="tel" id="telefonoChofer" name="telefono-Chofer" placeholder="Ej: 333-3333-333" class="campo-texto" required>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="dniChofer" class="etiqueta-formulario">DNI</label>
-                                <input type="text" id="dniChofer" name="dniChofer" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" class="campo-texto" required>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="domicilioChofer" class="etiqueta-formulario">Domicilio</label>
-                                <input type="text" id="domicilioChofer" name="domicilioChofer" placeholder="Ej: Av. Colón 2450, Córdoba" class="campo-texto campo-texto-domicilio" required>
-                            </div>
-                        </div>
-                            
-                        <div class="parte-derecha">
-                            <div class="campo-individual">
-                                <label for="vehiculo" class="etiqueta-formulario">Vehículo a utilizar</label>
-                                <select id="vehiculo" name="vehiculo" class="campo-combo" required>
-                                    <option value="Vehiculo personal">Vehículo personal</option>
-                                    <option value="Propio de la empresa">Propio de la empresa</option>
-                                </select>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="estado-operativo" class="etiqueta-formulario">Estado operativo</label>
-                                <select id="estado-operativo" name="estado-operativo" class="campo-combo" required>
-                                    <option value="Activo">Activo</option>
-                                    <option value="Inactivo">Inactivo</option>
-                                </select>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="descripcionChofer" class="etiqueta-formulario">Observaciones/Comentarios</label>
-                                <textarea id="descripcionChofer" name="descripcionChofer" rows="4" placeholder="Ej: Disponible turno mañana y tarde. Zona Norte. Contacto alternativo: 351-5551234." class="campo-texto campo-texto-descripcion"></textarea>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-                
-            <div class="tarjeta tarjetas-documentacion">
-                <h2 class="titulo-seccion">Documentación requerida</h2>
-
-                <div class="documentacion-obligatoria">
-                    <div class="tarjeta tarjeta-documentacion">
-                        <h2 class="titulo-seccion">Carnet de conducir profesional</h2>
-
-                        <form class="formulario" id="formulario">
-                            <div class="campos-formulario">
+            <div class="tarjetas-agregar-cliente">
+                <div class="tarjeta">
+                    <h2 class="titulo-seccion">Datos personales</h2>
+                    <form class="formulario formulario-datos-personales" id="formulario-datos-personales-cliente">
+                        <div class="campos-formulario-personal">
+                            <div class="columna-personal-izquierda">
                                 <div class="campo-individual">
-                                    <label for="fechaVencimientoCarnet" class="etiqueta-formulario">Fecha de vencimiento</label>
-                                    <input type="date" id="fechaVencimientoCarnet" name="fechaVencimientoCarnet" class="campo-fecha" required>
+                                    <label for="nombreCliente" class="etiqueta-formulario">Nombre</label>
+                                    <input type="text" id="nombreCliente" name="nombreCliente" class="campo-texto" required>
                                 </div>
-                            </div>
-                            <div class="campos-formulario">
+
                                 <div class="campo-individual">
-                                    <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
-                                    <input type="file" id="archivoCarnet" name="archivoCarnet" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                    <label for="apellidoCliente" class="etiqueta-formulario">Apellido</label>
+                                    <input type="text" id="apellidoCliente" name="apellidoCliente" class="campo-texto" required>
                                 </div>
-                            </div>
-                        </form>
-                    </div>
 
-                    <div class="tarjeta tarjeta-documentacion">
-                        <h2 class="titulo-seccion">Antecedentes penales</h2>
-
-                        <form class="formulario" id="formulario">
-                            <div class="campos-formulario">
                                 <div class="campo-individual">
-                                    <label for="fechaVencimientoAntecedentes" class="etiqueta-formulario">Fecha de vencimiento</label>
-                                    <input type="date" id="fechaVencimientoAntecedentes" name="fechaVencimientoAntecedentes" class="campo-fecha" required>
+                                    <label for="dniCliente" class="etiqueta-formulario">DNI</label>
+                                    <input type="text" id="dniCliente" name="dniCliente" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" placeholder="Ej: 32456789" class="campo-texto" required>
                                 </div>
-                            </div>
-                            <div class="campos-formulario">
+
                                 <div class="campo-individual">
-                                    <label for="archivoAntecedentes" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
-                                    <input type="file" id="archivoAntecedentes" name="archivoAntecedentes" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div class="tarjeta tarjeta-documentacion">
-                        <h2 class="titulo-seccion">Constancia de monotributo</h2>
-
-                        <form class="formulario" id="formulario">
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
-                                    <input type="file" id="archivoMonotributo" name="archivoMonotributo" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-
-                <div class="tarjeta-mas-documentacion">
-                    <form class="formulario" id="formulario-documentacion-choferes">
-                        <div class="campos-formulario-choferes">
-                            <div class="campo-individual">
-                                <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
-                                <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de presupuesto OSDE, etc">
-                            </div>
-
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="fechaVencimiento" class="etiqueta-formulario">Fecha de vencimiento (Si lo requiere)</label>
-                                    <input type="date" id="fechaVencimiento" name="fechaVencimiento" class="campo-fecha">
+                                    <label for="cuilCliente" class="etiqueta-formulario">CUIL</label>
+                                    <input type="text" id="cuilCliente" name="cuilCliente" inputmode="numeric" pattern="[0-9]{2}-?[0-9]{8}-?[0-9]" maxlength="13" placeholder="Ej: 20-32456789-3" class="campo-texto" required>
                                 </div>
                             </div>
 
-                            <div class="campo-individual">
-                                <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
-                                <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                            <div class="columna-personal-derecha">
+                                <div class="campo-individual">
+                                    <label for="fechaNacimientoCliente" class="etiqueta-formulario">Fecha de nacimiento</label>
+                                    <input type="date" id="fechaNacimientoCliente" name="fechaNacimientoCliente" class="campo-fecha" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="nombreTutor" class="etiqueta-formulario">Nombre y apellido tutor</label>
+                                    <input type="text" id="nombreTutor" name="nombreTutor" class="campo-texto" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="telefonoTutor" class="etiqueta-formulario">Teléfono tutor</label>
+                                    <input type="tel" id="telefonoTutor" name="telefonoTutor" class="campo-texto" required>
+                                </div>
                             </div>
                         </div>
                     </form>
                 </div>
 
-                <div class="seccion-botones">
-                    <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
-                        + Agregar otra documentación
-                    </button>
+                <div class="tarjeta">
+                    <h2 class="titulo-seccion">Obra social</h2>
+                    <form class="formulario" id="formulario-datos-cliente-obra-social">
+                        <div class="campos-formulario-obra-social">
+                            <div class="columna-izquierda">
+                                <div class="campo-individual">
+                                    <label for="obraSocialCliente" class="etiqueta-formulario">Obra social</label>
+                                    <select id="obraSocialCliente" name="obraSocialCliente" class="campo-combo">
+                                        <option value="todas">Todas las obras sociales</option>
+                                        <option value="OSDE">OSDE</option>
+                                        <option value="OSPE">OSPE</option>
+                                        <option value="PAMI">PAMI</option>
+                                    </select>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="numeroCud" class="etiqueta-formulario">Número CUD</label>
+                                    <input type="number" id="numeroCud" name="numeroCud" class="campo-texto" required>
+                                </div>
+                            </div>
+
+                            <div class="columna-derecha">
+                                <div class="campo-individual">
+                                    <label for="numeroAfiliado" class="etiqueta-formulario">Número afiliado</label>
+                                    <input type="number" id="numeroAfiliado" name="numeroAfiliado" class="campo-texto" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="fechaVencimientoCud" class="etiqueta-formulario">Fecha de vencimiento de CUD</label>
+                                    <input type="date" id="fechaVencimientoCud" name="fechaVencimientoCud" class="campo-fecha" required>
+                                </div>
+
+                            </div>
+                        </div>
+                    </form>
                 </div>
-            </div>    
-            
+
+                <div class="tarjeta">
+                    <h2 class="titulo-seccion">Datos de traslado</h2>
+                    <form class="formulario" id="formulario-datos-traslado-clientes">
+                        <div class="campos-formulario-traslado">
+                            <div class="columna-izquierda">
+                                <div class="campo-individual">
+                                    <label for="direccionOrigenCliente" class="etiqueta-formulario">Dirección origen</label>
+                                    <input type="text" id="direccionOrigenCliente" name="direccionOrigenCliente" class="campo-texto" placeholder="Ej: Av. Chacabuco 350" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="direccionDestinoCliente" class="etiqueta-formulario">Dirección destino</label>
+                                    <input type="text" id="direccionDestinoCliente" name="direccionDestinoCliente" class="campo-texto" placeholder="Ej: Av. Chacabuco 350" required>
+                                </div>
+
+                                <div class="fila-horarios-traslado">
+                                    <div class="campo-individual">
+                                        <label for="horarioIda" class="etiqueta-formulario">Horario ida</label>
+                                        <input type="time" id="horarioIda" name="horarioIda" class="campo-fecha" required>
+                                    </div>
+
+                                    <div class="campo-individual">
+                                        <label for="horarioHasta" class="etiqueta-formulario">Horario hasta</label>
+                                        <input type="time" id="horarioHasta" name="horarioHasta" class="campo-fecha" required>
+                                    </div>
+                                </div>
+
+                                <div class="campo-individual fila-estado-traslado">
+                                    <label for="estadoTrasladoCliente" class="etiqueta-formulario">Estado traslado</label>
+                                    <select id="estadoTrasladoCliente" name="estadoTrasladoCliente" class="campo-combo">
+                                        <option value="Pendiente" selected>Pendiente</option>
+                                        <option value="Aprobado">Aprobado</option>
+                                        <option value="Rechazado">Rechazado</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="columna-derecha">
+                                <div class="campo-individual">
+                                    <label for="requerimientosEspecialesTraslado" class="etiqueta-formulario">Requerimientos especiales de traslado</label>
+                                    <textarea id="requerimientosEspecialesTraslado" name="requerimientosEspecialesTraslado" class="campo-descripcion" placeholder="Ej: Silla de ruedas, acompañante, ascensor..."></textarea>
+                                </div>
+
+                                <fieldset class="grupo-dias-traslado">
+                                    <legend class="etiqueta-formulario">Selecciona los días de la semana</legend>
+
+                                    <label class="opcion-dia-traslado" for="dia-lunes">
+                                        <input type="checkbox" id="dia-lunes" name="diasTraslado[]" value="lunes" class="campo-radio">
+                                        <span class="texto-dia-traslado">Lunes</span>
+                                    </label>
+
+                                    <label class="opcion-dia-traslado" for="dia-martes">
+                                        <input type="checkbox" id="dia-martes" name="diasTraslado[]" value="martes" class="campo-radio">
+                                        <span class="texto-dia-traslado">Martes</span>
+                                    </label>
+
+                                    <label class="opcion-dia-traslado" for="dia-miercoles">
+                                        <input type="checkbox" id="dia-miercoles" name="diasTraslado[]" value="miercoles" class="campo-radio">
+                                        <span class="texto-dia-traslado">Miércoles</span>
+                                    </label>
+
+                                    <label class="opcion-dia-traslado" for="dia-jueves">
+                                        <input type="checkbox" id="dia-jueves" name="diasTraslado[]" value="jueves" class="campo-radio">
+                                        <span class="texto-dia-traslado">Jueves</span>
+                                    </label>
+
+                                    <label class="opcion-dia-traslado" for="dia-viernes">
+                                        <input type="checkbox" id="dia-viernes" name="diasTraslado[]" value="viernes" class="campo-radio">
+                                        <span class="texto-dia-traslado">Viernes</span>
+                                    </label>
+
+                                    <label class="opcion-dia-traslado" for="dia-sabado">
+                                        <input type="checkbox" id="dia-sabado" name="diasTraslado[]" value="sabado" class="campo-radio">
+                                        <span class="texto-dia-traslado">Sábado</span>
+                                    </label>
+
+                                    <label class="opcion-dia-traslado" for="dia-domingo">
+                                        <input type="checkbox" id="dia-domingo" name="diasTraslado[]" value="domingo" class="campo-radio">
+                                        <span class="texto-dia-traslado">Domingo</span>
+                                    </label>
+                                </fieldset>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="tarjeta tarjeta-documentacion-cliente">
+                    <div class="cabecera-tarjeta">
+                        <h2 class="titulo-seccion titulo-documentacion-guardada">Documentación completada para:</h2>
+                        <div class="campo-individual campo-documentacion-guardada">
+                            <select id="obras-sociales-completada" name="obras-sociales-completada" class="campo-combo">
+                                <option value="todas">Todas las obras sociales</option>
+                                <option value="osde">OSDE</option>
+                                <option value="ospe">OSPE</option>
+                                <option value="pami">PAMI</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="documentacion-completada-cliente" class="documentacion-completada-cliente">
+                        <p class="titulo-documentacion">Documentación general</p>
+                        <form class="formulario" id="formulario-documentacion-cliente">
+                            <div class="campos-formulario">
+                                <div class="campo-individual fila-archivo-cliente">
+                                    <label for="documentacion-cud" class="etiqueta-formulario">CUD</label>
+                                    <input type="file" id="documentacion-cud" name="documentacion-cud" class="campo-archivo campo-archivo-pildora" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+
+                                <div class="campo-individual fila-archivo-cliente">
+                                    <label for="historia-clinica" class="etiqueta-formulario">Historia clínica</label>
+                                    <input type="file" id="historia-clinica" name="historia-clinica" class="campo-archivo campo-archivo-pildora" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+
+                                <div class="campo-individual fila-archivo-cliente">
+                                    <label for="autorizacion-padres" class="etiqueta-formulario">Autorización de padres</label>
+                                    <input type="file" id="autorizacion-padres" name="autorizacion-padres" class="campo-archivo campo-archivo-pildora" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+
+                                <div class="campo-individual fila-archivo-cliente">
+                                    <label for="certificado-discapacidad" class="etiqueta-formulario">Certificado de discapacidad</label>
+                                    <input type="file" id="certificado-discapacidad" name="certificado-discapacidad" class="campo-archivo campo-archivo-pildora" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+                            </div>
+                        </form>
+
+                        <p class="titulo-documentacion">Específica para obra social</p>
+                        <form class="formulario" id="formulario-documentacion-cliente-especifico">
+                            <div class="campos-formulario">
+                                <div class="campo-individual fila-archivo-cliente">
+                                    <label for="orden-medica" class="etiqueta-formulario">Orden médica</label>
+                                    <input type="file" id="orden-medica" name="orden-medica" class="campo-archivo campo-archivo-pildora" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+
+                                <div class="campo-individual fila-archivo-cliente">
+                                    <label for="planilla-presupuesto" class="etiqueta-formulario">Planilla completada de presupuesto</label>
+                                    <input type="file" id="planilla-presupuesto" name="planilla-presupuesto" class="campo-archivo campo-archivo-pildora" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+
             <div class="seccion-botones">
-                <button type="submit" id="boton-agregar-chofer" class="boton-primario">
-                    Agregar chofer
+                <button type="submit" id="boton-agregar-cliente" class="boton-primario">
+                    Agregar cliente
                 </button>
                 <button type="button" id="boton-cancelar" class="boton-secundario">
                     Cancelar
                 </button>
             </div>
+
         </section>
-    </main>   
-    <script type="module" src="./recursos/js/gestionChoferes.js"></script>
+    </main>
+
+    <script type="module" src="./recursos/js/gestionClientes.js"></script>
 </body>
 </html>

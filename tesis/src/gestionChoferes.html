@@ -251,11 +251,11 @@
                     <div class="cabecera-tarjeta">
                         <h2 class="titulo-seccion titulo-documentacion-guardada">Documentación guardada</h2>
                         <div class="campo-individual campo-documentacion-guardada">
-                            <select id="obras-sociales" name="obras-sociales" class="campo-combo">
-                                <option value="todas">Todos los choferes</option>
-                                <option value="osde">Marcos Lopez</option>
-                                <option value="ospe">Jose Gonzales</option>
-                                <option value="pami">Martin Lopez</option>
+                            <select id="choferes" name="choferes" class="campo-combo">
+                                <option value="todos">Todos los choferes</option>
+                                <option value="Marcos Lopez">Marcos Lopez</option>
+                                <option value="Jose Gonzales">Jose Gonzales</option>
+                                <option value="Martin Lopez">Martin Lopez</option>
                             </select>
                         </div>
                         <div class="seccion-botones seccion-botones-documentacion">
@@ -371,7 +371,7 @@
                     <div class="tarjeta tarjeta-documentacion">
                         <h2 class="titulo-seccion">Carnet de conducir profesional</h2>
 
-                        <form class="formulario" id="formulario">
+                        <form class="formulario" id="formulario-carnet-conducir">
                             <div class="campos-formulario">
                                 <div class="campo-individual">
                                     <label for="fechaVencimientoCarnet" class="etiqueta-formulario">Fecha de vencimiento</label>
@@ -390,7 +390,7 @@
                     <div class="tarjeta tarjeta-documentacion">
                         <h2 class="titulo-seccion">Antecedentes penales</h2>
 
-                        <form class="formulario" id="formulario">
+                        <form class="formulario" id="formulario-antecedentes-penales">
                             <div class="campos-formulario">
                                 <div class="campo-individual">
                                     <label for="fechaVencimientoAntecedentes" class="etiqueta-formulario">Fecha de vencimiento</label>
@@ -409,10 +409,10 @@
                     <div class="tarjeta tarjeta-documentacion">
                         <h2 class="titulo-seccion">Constancia de monotributo</h2>
 
-                        <form class="formulario" id="formulario">
+                        <form class="formulario" id="formulario-constancia-monotributo">
                             <div class="campos-formulario">
                                 <div class="campo-individual">
-                                    <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                    <label for="archivoMonotributo" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
                                     <input type="file" id="archivoMonotributo" name="archivoMonotributo" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
                                 </div>
                             </div>

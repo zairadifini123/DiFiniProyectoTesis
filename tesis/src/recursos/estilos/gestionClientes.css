@@ -1,0 +1,158 @@
+.filtros .grupo-filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.filtros .etiqueta-filtro {
+    white-space: nowrap;
+    font-size: 20px;
+}
+
+.filtros .campo-combo {
+    width: auto;
+    min-width: 155px;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+/*-------------FORMULARIOS---------------*/
+.campos-formulario-personal, .campos-formulario-obra-social, .campos-formulario-traslado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 28px;
+    align-items: start;
+}
+
+.columna-izquierda,
+.columna-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.fila-horarios-traslado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.fila-estado-traslado {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.fila-estado-traslado .etiqueta-formulario {
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.fila-estado-traslado .campo-combo {
+    width: auto;
+    min-width: 150px;
+}
+
+.grupo-dias-traslado {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.opcion-dia-traslado {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--fuente-base);
+    font-size: 14px;
+    color: var(--texto-principal);
+    cursor: pointer;
+}
+
+
+/*----Documentacion completada------*/
+.titulo-documentacion{
+    color: #981212;
+    font-weight: bold;
+    margin-top: 2px;
+    margin-bottom: 1px;
+}
+
+/*-------------Acomodar tarjetas*/
+.tarjetas-agregar-cliente {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    align-items: start;
+}
+
+.tarjetas-agregar-cliente .tarjeta {
+    margin-bottom: 0;
+    height: auto;
+}
+
+
+
+/*---------Diseño responsivo-------*/
+@media (max-width: 768px) {
+    .campos-formulario-personal {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 768px) {
+    .campos-formulario-traslado {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+}
+
+@media (max-width: 560px) {
+    .fila-horarios-traslado {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .fila-estado-traslado {
+        flex-wrap: wrap;
+    }
+
+    .fila-estado-traslado .campo-combo {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .filtros .etiqueta-filtro {
+        font-size: 16px;
+    }
+
+    .filtros .campo-combo {
+        min-width: 125px;
+    }
+}
+
+@media (max-width: 560px) {
+    .filtros .grupo-filtro {
+        justify-content: space-between;
+    }
+
+    .filtros .etiqueta-filtro {
+        white-space: normal;
+        font-size: 14px;
+    }
+
+    .filtros .campo-combo {
+        min-width: 0;
+        flex: 0 1 55%;
+    }
+}

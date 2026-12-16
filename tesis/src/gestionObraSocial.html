@@ -390,18 +390,18 @@
 
             <div class="tarjeta">
                 <h2 class="titulo-seccion">Documentación requerida</h2>
-                <form class="formulario" id="formulario-canal-presentacion-obra-social">
+                <form class="formulario" id="formulario-documentacion-requerida-general">
 
                     <div class="campos-formulario">
                         <div class="campo-individual">
                             <label for="documentacion-requerida" class="etiqueta-formulario">¿Existe documentación requerida?</label>
                             <div class="opciones-radio" required>
                                 <label class="opcion-radio">
-                                    <input type="radio" name="canal-presentacion" value="Si" class="campo-radio">
+                                    <input type="radio" name="existe-documentacion-requerida" value="Si" class="campo-radio">
                                     <span class="etiqueta-filtro">Si</span>
                                 </label>
                                 <label class="opcion-radio">
-                                    <input type="radio" name="canal-presentacion" value="No" class="campo-radio">
+                                    <input type="radio" name="existe-documentacion-requerida" value="No" class="campo-radio">
                                     <span class="etiqueta-filtro">No</span>
                                 </label>
                             </div>
@@ -414,23 +414,23 @@
                         <p class="subdescripcion-seccion">Ingrese documentación general de esta obra social sin incluir planilla de presupuesto o asistencia</p>
                         <div class="tarjeta-documentacion">
                             <p class="titulo-contenedor-documentacion">Documento #1</p>
-                            <form class="formulario" id="formulario-documentacion-requerida">
+                            <form class="formulario" id="formulario-documentacion-requerida-1">
 
                                 <div class="campos-formulario-documentacion">
                                     <div class="campo-individual">
-                                        <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de documentación</label>
-                                        <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="Ej: OSDE ficha médica" required>
+                                        <label for="nombre-documentacion-1" class="etiqueta-formulario">Nombre de documentación</label>
+                                        <input type="text" id="nombre-documentacion-1" name="nombre-documentacion" class="campo-texto" placeholder="Ej: OSDE ficha médica" required>
                                     </div>
 
                                     <div class="campo-individual">
-                                        <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, foto, etc)</label>
-                                        <input type="file" id="nombre-documentacion" name="nombre-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                        <label for="archivo-documentacion-1" class="etiqueta-formulario">Archivo (PDF, foto, etc)</label>
+                                        <input type="file" id="archivo-documentacion-1" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
                                     </div>
                                 </div>
                             </form>
                         </div>
                         <div class="seccion-botones">
-                            <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
+                            <button type="button" id="boton-agregar-documentacion-requerida" class="boton-contorno">
                                 + Agregar otra documentación
                             </button>
                         </div>
@@ -439,25 +439,25 @@
                     <div class="tarjetas-documentacion">
                         <div class="tarjeta-documentacion">
                             <h2 class="titulo-seccion">Espacio exclusivo para la planilla de presupuesto</h2>
-                            <form class="formulario" id="formulario-documentacion-requerida">
+                            <form class="formulario" id="formulario-planilla-presupuesto">
 
                                 <div class="campos-formulario">
                                     <div class="campo-individual">
-                                        <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
-                                        <select id="tipo-ficha" name="tipo-ficha" class="campo-combo" required>
+                                        <label for="tipo-ficha-presupuesto" class="etiqueta-formulario">Tipo de ficha</label>
+                                        <select id="tipo-ficha-presupuesto" name="tipo-ficha" class="campo-combo" required>
                                             <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
                                             <option value="ficha-obra-social">Ficha de obra social</option>
                                         </select>
                                     </div>
 
                                     <div class="campo-individual">
-                                        <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
-                                        <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de presupuesto OSDE, etc" required>
+                                        <label for="nombre-documentacion-presupuesto" class="etiqueta-formulario">Nombre de la documentación</label>
+                                        <input type="text" id="nombre-documentacion-presupuesto" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de presupuesto OSDE, etc" required>
                                     </div>
 
                                     <div class="campo-individual">
-                                        <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
-                                        <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                        <label for="archivo-documentacion-presupuesto" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                        <input type="file" id="archivo-documentacion-presupuesto" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
                                     </div>
                                 </div>
                             </form>
@@ -465,25 +465,25 @@
 
                         <div class="tarjeta-documentacion">
                             <h2 class="titulo-seccion">Espacio exclusivo para la planilla de asistencia</h2>
-                            <form class="formulario" id="formulario-documentacion-requerida">
+                            <form class="formulario" id="formulario-planilla-asistencia">
 
                                 <div class="campos-formulario">
                                     <div class="campo-individual">
-                                        <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
-                                        <select id="tipo-ficha" name="tipo-ficha" class="campo-combo" required>
+                                        <label for="tipo-ficha-asistencia" class="etiqueta-formulario">Tipo de ficha</label>
+                                        <select id="tipo-ficha-asistencia" name="tipo-ficha" class="campo-combo" required>
                                             <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
                                             <option value="ficha-obra-social">Ficha de obra social</option>
                                         </select>
                                     </div>
 
                                     <div class="campo-individual">
-                                        <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
-                                        <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de asistencia OSDE, etc" required>
+                                        <label for="nombre-documentacion-asistencia" class="etiqueta-formulario">Nombre de la documentación</label>
+                                        <input type="text" id="nombre-documentacion-asistencia" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de asistencia OSDE, etc" required>
                                     </div>
 
                                     <div class="campo-individual">
-                                        <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
-                                        <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                        <label for="archivo-documentacion-asistencia" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                        <input type="file" id="archivo-documentacion-asistencia" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
                                     </div>
                                 </div>
                             </form>
@@ -493,7 +493,7 @@
             </div> 
             
             <div class="seccion-botones">
-                <button type="submit" id="boton-agregar-obra-social" class="boton-primario">
+                <button type="submit" id="boton-confirmar-agregar-obra-social" class="boton-primario">
                     Agregar obra social
                 </button>
                 <button type="button" id="boton-cancelar" class="boton-secundario">
