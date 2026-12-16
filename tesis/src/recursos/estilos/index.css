@@ -57,40 +57,6 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/*------------------------Documentación guardada--------------------------------*/
-.documentacion-guardada {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 16px;
-}
-
-.item-documentacion {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    background-color: var(--etiquetas-estadisticas);
-    border: 1px solid var(--etiquetas-estadisticas-borde);
-}
-
-.item-documentacion-enlace {
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--texto-principal);
-    flex: 1;
-    min-width: 0;
-}
-
-.item-documentacion .boton-secundario,
-.item-documentacion .boton-primario,
-.item-documentacion .boton-contorno {
-    flex-shrink: 0;
-}
 
 /*-------------Seccion crear/Asignar cuenta de acceso---------------*/
 .campos-formulario-usuarios{
@@ -105,9 +71,14 @@
 }
 
 /*----------------------Diseño responsivo----------------*/
+/*----------------------Diseño responsivo----------------*/
 @media (max-width: 992px) {
     .campos-formulario {
         grid-template-columns: 1fr;
+    }
+
+    .campos-formulario-usuarios {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -121,18 +92,9 @@
         border-radius: 20px;
     }
 
-    .item-documentacion {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        gap: 10px;
-    }
-
-    .item-documentacion .boton-secundario,
-    .item-documentacion .boton-primario,
-    .item-documentacion .boton-contorno {
-        padding: 8px 14px;
-        font-size: 12px;
-        flex-shrink: 0;
+    .campos-formulario-usuarios {
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
 
@@ -143,24 +105,7 @@
         border-radius: 16px;
     }
 
-    .item-documentacion {
-        flex-direction: row;
-        flex-wrap: nowrap;
-        padding: 8px 10px;
-        gap: 8px;
-    }
-
-    .item-documentacion-enlace {
-        font-size: 12px;
-        flex: 1;
-        min-width: 0;
-    }
-
-    .item-documentacion .boton-secundario,
-    .item-documentacion .boton-primario,
-    .item-documentacion .boton-contorno {
-        padding: 7px 12px;
-        font-size: 11px;
-        flex-shrink: 0;
+    .campos-formulario-usuarios {
+        gap: 10px;
     }
 }

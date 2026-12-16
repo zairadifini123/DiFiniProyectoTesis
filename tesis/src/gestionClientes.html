@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de gestion/Choferes</title>
+    <link rel="stylesheet" href="./recursos/estilos/estilos.css">
+    <link rel="stylesheet" href="./recursos/estilos/gestionClientes.css">
+</head>
+
+<!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
+<body class="pagina-principal" data-vista="operativo">
+    <header class="encabezado-principal">
+        <!-- Espacio del logo -->
+        <a href="./index.html" aria-label="Ir al inicio">
+            <p class="texto-logo">ALMAS</p>
+            <img src="./recursos/imagenes/icono-transporte.png" alt="Logo almas" class="logo-principal"> 
+        </a> 
+
+        <!-- Espacio del menu-->
+        <section class="menu-principal">
+            <nav class="vinculos">
+
+               <!-- TODOS-->
+                <a href="./index.html" class="vinculo-inactivo" data-role="operativo,administrativo,chofer">
+                    <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
+                    <span class="texto-menu">Mi cuenta</span>
+                </a>
+
+                <!-- SOLO OPERATIVO-->
+                <a href="./panelGestion.html" class="vinculo-activo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
+                    <span class="texto-menu">Panel de gestión</span>
+                </a>
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
+                    <span class="texto-menu">Calcular presupuesto</span>
+                </a>
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
+                    <span class="texto-menu">Armado de recorridos</span>
+                </a>
+                <a href="./facturacion.html" class="vinculo-inactivo" data-role="operativo">
+                    <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
+                    <span class="texto-menu">Facturación</span>
+                </a>
+
+                <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
+                    <span class="texto-menu">Ver ingresos</span>
+                </a>
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
+                    <span class="texto-menu">Gastos y pagos</span>
+                </a>
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                    <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
+                    <span class="texto-menu">Alertas y reportes</span>
+                </a>
+
+                <!-- SOLO ADMINISTRATIVO-->
+                <a href="./combustibleMecanico.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono combustible y mecánico" class="icono-menu">
+                    <span class="texto-menu">Combustible y mecánico</span>
+                </a>
+                <a href="./gestionSueldos.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-gestion-sueldos.png" alt="icono gestión sueldos" class="icono-menu">
+                    <span class="texto-menu">Gestión de sueldos</span>
+                </a>
+                <a href="./exportacionContaduria.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-exportacion-contaduria.png" alt="icono exportación a contaduría" class="icono-menu">
+                    <span class="texto-menu">Exportación a contaduría</span>
+                </a>
+
+                <!-- SOLO CHOFERES-->
+                <a href="./misRecorridos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-mis-recorridos.png" alt="icono mis recorridos" class="icono-menu">
+                    <span class="texto-menu">Ver mis recorridos</span>
+                </a>
+                <a href="./cargaCombustible.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono carga combustible" class="icono-menu">
+                    <span class="texto-menu">Carga de combustible</span>
+                </a>
+                <a href="./verSueldos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-ver-sueldos.png" alt="icono ver sueldos" class="icono-menu">
+                    <span class="texto-menu">Mis sueldos</span>
+                </a>
+            </nav> 
+        </section>
+    </header>
+
+    <main class="contenido-principal">
+        <section id="ver-choferes" >
+            <div class="cabecera-principal"> 
+                <div class="pre-cabecera">
+                    <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
+                        <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
+                    </a>
+                    <span class="texto-pre-cabecera"> / Ver Clientes</span>
+                </div>
+                <h1 class="titulo-principal">Gestión de clientes</h1>
+                <img src="./recursos/imagenes/icono-usuario.png" alt="icono gestion de clientes" class="icono-secundario">
+                <p class="descripcion-principal">Agrega o consulta por un cliente</p>
+                <button type="button" id="btn-agregar-cliente" class="boton-primario" data-seccion="agregar-cliente" aria-label="Agregar cliente">
+                    + Agregar cliente
+                </button>
+            </div>
+
+            <!-- Buscador-->
+            <search class="seccion-buscador">
+                <form action="/buscar" method="get" class="formulario-buscador">
+                    <img src="./recursos/imagenes/icono-lupa.png" class="icono-buscador" alt="lupa de buscador">
+                    <input type="search" id="buscador" class="buscador" name="buscador" placeholder="Busca cliente por nombre"/>
+                    <button type="submit" id="boton-buscar-cliente" class="boton-primario">Buscar</button>
+                </form>
+            </search>
+
+            <!-- Filtros-->
+            <fieldset class="filtros">
+                <legend class="titulo-filtros">Filtrar por:</legend>
+                    <label class="etiqueta-filtro">
+                        <select id="obras-sociales" name="obras-sociales" class="campo-combo">
+                            <option value="todas">Todos los choferes</option>
+                            <option value="osde">Marcos Lopez</option>
+                            <option value="ospe">Jose Gonzales</option>
+                            <option value="pami">Martin Lopez</option>
+                        </select>
+                    </label>
+
+                    <label class="etiqueta-filtro">
+                        <input type="radio" name="filtro-choferes" class="opcion" value="habilitados"> 
+                        Habilitados
+                    </label>
+                        
+                    <label class="etiqueta-filtro">
+                        <input type="radio" name="filtro-choferes" class="opcion" value="doc por vencer"> 
+                        Doc. por vencer
+                    </label>
+
+                    <label class="etiqueta-filtro">
+                        <input type="radio" name="filtro-choferes" class="opcion" value="bloqueados/vencidos"> 
+                        Bloqueados/Vencidos
+                    </label>
+            </fieldset>
+
+            <section class="tabla-choferes">
+                <table class="tabla">
+                    <thead class="encabezado-tabla">
+                        <tr class="fila-principal">
+                            <th class="celda-principal">Nombre y apellido</th>
+                            <th class="celda-principal">Teléfono</th>
+                            <th class="celda-principal">Vehículo a utilizar</th>
+                            <th class="celda-principal">Estado documentación</th>
+                            <th class="celda-principal">Estado operativo</th>
+                            <th class="celda-principal">Acciones</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="cuerpo-tabla">
+                        <tr class="filas-datos">
+                            <td class="celda-datos">José Gonzalez</td>
+                            <td class="celda-datos">351344653</td>
+                            <td class="celda-datos">Propio de la empresa</td>
+                            <td class="celda-datos">
+                                <span class="etiqueta-estado-tabla etiqueta-estado-pendiente">Carnet vence en 12 días</span>
+                            </td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr class="filas-datos">
+                            <td class="celda-datos">Marcos Perez</td>
+                            <td class="celda-datos">351342332</td>
+                            <td class="celda-datos">Personal</td>
+                            <td class="celda-datos">
+                                <span class="etiqueta-estado-tabla etiqueta-estado-activo">Vigente</span>
+                            </td>
+                            <td class="celda-datos">Activo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        
+                        <tr class="filas-datos">
+                            <td class="celda-datos">Martin Lopez</td>
+                            <td class="celda-datos">3513534653</td>
+                            <td class="celda-datos">Personal</td>
+                            <td class="celda-datos">
+                                <span class="etiqueta-estado-tabla etiqueta-estado-caducado">Carnet caducado</span>
+                            </td>
+                            <td class="celda-datos">Inactivo</td>
+                            <td class="celda-datos">
+                                <div class="acciones-tabla">
+                                    <button type="button" class="boton-circular" aria-label="Más opciones">
+                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
+                                    </button>
+
+                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
+                                    <div class="menu-opciones" role="menu" hidden>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
+                                            Editar
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
+                                            Ver más
+                                        </button>
+                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
+                                            Eliminar
+                                        </button>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="etiqueta-cantidad">Mostrando 3 de 3 choferes</p>
+
+                <div class="tarjeta">
+                    <div class="cabecera-tarjeta">
+                        <h2 class="titulo-seccion titulo-documentacion-guardada">Documentación guardada</h2>
+                        <div class="campo-individual campo-documentacion-guardada">
+                            <select id="obras-sociales" name="obras-sociales" class="campo-combo">
+                                <option value="todas">Todos los choferes</option>
+                                <option value="osde">Marcos Lopez</option>
+                                <option value="ospe">Jose Gonzales</option>
+                                <option value="pami">Martin Lopez</option>
+                            </select>
+                        </div>
+                        <div class="seccion-botones seccion-botones-documentacion">
+                            <button type="button" id="boton-agregar-documentacion" class="boton-primario">
+                                + Agregar otra documentación
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="documentacion-guardada" class="documentacion-guardada">
+                        <div class="item-documentacion">
+                            <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Carnet de conducir - Marcos Lopez</a>        
+                            <button type="button" class="boton-secundario">Ver archivo</button>
+                        </div>
+                        <div class="item-documentacion">
+                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Antecedentes penales - Marcos Lopez</a>
+                            <button type="button" class="boton-secundario">Ver archivo</button>
+                        </div>
+                        <div class="item-documentacion">
+                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Constancia de monotributo - Marcos Lopez</a>
+                            <button type="button" class="boton-secundario">Ver archivo</button>
+                        </div>
+                    </div>
+                </div>
+
+                <span class="etiqueta-estado etiqueta-estado-pendiente">Atención: el carnet profesional de Marcos Perez vence en 12 días. Revisá su legajo y coordiná la renovación antes de que se bloquee su asignación en recorridos.</span>
+                <span class="etiqueta-estado etiqueta-estado-caducado">Bloqueo operativo: la documentación de Martin Lopez figura vencida (antecedentes penales). El sistema impide asignarlo a hojas de ruta activas hasta que cargues el comprobante vigente.</span>
+            </section>
+        </section>
+
+
+
+
+
+        <!-- Solo va aparecer cuando se apriete el boton-->
+        <section id="agregar-chofer" hidden >
+            <div class="cabecera-principal"> 
+                <div class="pre-cabecera">
+                    <a href="./panelGestion.html" class="enlace-pre-cabecera" aria-label="Volver al Panel de gestión">
+                        <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-pre-cabecera">
+                    </a>
+                    <span class="texto-pre-cabecera" id="miga-pre-cabecera">
+                        / <a href="#ver-choferes" class="vinculo-pre-cabecera" data-seccion="ver-choferes"> Ver choferes</a> / Agregar chofer
+                    </span>
+                </div>
+
+                <h1 class="titulo-principal">Agregar nuevo chofer</h1>
+                <img src="./recursos/imagenes/icono-signo-mas.png" alt="icono signo mas" class="icono-secundario">
+                <p class="descripcion-principal">Completa los datos del nuevo chofer</p>
+            </div>
+            
+            <div class="tarjeta">
+                <h2 class="titulo-seccion">Datos generales</h2>
+                <form class="formulario" id="formulario-datos-generales-chofer">
+                    <div class="campos-formulario-general">
+                        <div class="parte-izquierda">
+                            <div class="campo-individual">
+                                <label for="nombreChofer" class="etiqueta-formulario">Nombre</label>
+                                <input type="text" id="nombreChofer" name="nombreChofer" class="campo-texto" required>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="apellidoChofer" class="etiqueta-formulario">Apellido</label>
+                                <input type="text" id="apellidoChofer" name="apellidoChofer" class="campo-texto required">
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="telefonoChofer" class="etiqueta-formulario">Teléfono</label>
+                                <input type="tel" id="telefonoChofer" name="telefono-Chofer" placeholder="Ej: 333-3333-333" class="campo-texto" required>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="dniChofer" class="etiqueta-formulario">DNI</label>
+                                <input type="text" id="dniChofer" name="dniChofer" inputmode="numeric" pattern="[0-9]{7,8}" maxlength="8" class="campo-texto" required>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="domicilioChofer" class="etiqueta-formulario">Domicilio</label>
+                                <input type="text" id="domicilioChofer" name="domicilioChofer" placeholder="Ej: Av. Colón 2450, Córdoba" class="campo-texto campo-texto-domicilio" required>
+                            </div>
+                        </div>
+                            
+                        <div class="parte-derecha">
+                            <div class="campo-individual">
+                                <label for="vehiculo" class="etiqueta-formulario">Vehículo a utilizar</label>
+                                <select id="vehiculo" name="vehiculo" class="campo-combo" required>
+                                    <option value="Vehiculo personal">Vehículo personal</option>
+                                    <option value="Propio de la empresa">Propio de la empresa</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="estado-operativo" class="etiqueta-formulario">Estado operativo</label>
+                                <select id="estado-operativo" name="estado-operativo" class="campo-combo" required>
+                                    <option value="Activo">Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="descripcionChofer" class="etiqueta-formulario">Observaciones/Comentarios</label>
+                                <textarea id="descripcionChofer" name="descripcionChofer" rows="4" placeholder="Ej: Disponible turno mañana y tarde. Zona Norte. Contacto alternativo: 351-5551234." class="campo-texto campo-texto-descripcion"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+                
+            <div class="tarjeta tarjetas-documentacion">
+                <h2 class="titulo-seccion">Documentación requerida</h2>
+
+                <div class="documentacion-obligatoria">
+                    <div class="tarjeta tarjeta-documentacion">
+                        <h2 class="titulo-seccion">Carnet de conducir profesional</h2>
+
+                        <form class="formulario" id="formulario">
+                            <div class="campos-formulario">
+                                <div class="campo-individual">
+                                    <label for="fechaVencimientoCarnet" class="etiqueta-formulario">Fecha de vencimiento</label>
+                                    <input type="date" id="fechaVencimientoCarnet" name="fechaVencimientoCarnet" class="campo-fecha" required>
+                                </div>
+                            </div>
+                            <div class="campos-formulario">
+                                <div class="campo-individual">
+                                    <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                    <input type="file" id="archivoCarnet" name="archivoCarnet" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta tarjeta-documentacion">
+                        <h2 class="titulo-seccion">Antecedentes penales</h2>
+
+                        <form class="formulario" id="formulario">
+                            <div class="campos-formulario">
+                                <div class="campo-individual">
+                                    <label for="fechaVencimientoAntecedentes" class="etiqueta-formulario">Fecha de vencimiento</label>
+                                    <input type="date" id="fechaVencimientoAntecedentes" name="fechaVencimientoAntecedentes" class="campo-fecha" required>
+                                </div>
+                            </div>
+                            <div class="campos-formulario">
+                                <div class="campo-individual">
+                                    <label for="archivoAntecedentes" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                    <input type="file" id="archivoAntecedentes" name="archivoAntecedentes" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta tarjeta-documentacion">
+                        <h2 class="titulo-seccion">Constancia de monotributo</h2>
+
+                        <form class="formulario" id="formulario">
+                            <div class="campos-formulario">
+                                <div class="campo-individual">
+                                    <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                    <input type="file" id="archivoMonotributo" name="archivoMonotributo" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+
+                <div class="tarjeta-mas-documentacion">
+                    <form class="formulario" id="formulario-documentacion-choferes">
+                        <div class="campos-formulario-choferes">
+                            <div class="campo-individual">
+                                <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
+                                <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Planilla de presupuesto OSDE, etc">
+                            </div>
+
+                            <div class="campos-formulario">
+                                <div class="campo-individual">
+                                    <label for="fechaVencimiento" class="etiqueta-formulario">Fecha de vencimiento (Si lo requiere)</label>
+                                    <input type="date" id="fechaVencimiento" name="fechaVencimiento" class="campo-fecha">
+                                </div>
+                            </div>
+
+                            <div class="campo-individual">
+                                <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="seccion-botones">
+                    <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
+                        + Agregar otra documentación
+                    </button>
+                </div>
+            </div>    
+            
+            <div class="seccion-botones">
+                <button type="submit" id="boton-agregar-chofer" class="boton-primario">
+                    Agregar chofer
+                </button>
+                <button type="button" id="boton-cancelar" class="boton-secundario">
+                    Cancelar
+                </button>
+            </div>
+        </section>
+    </main>   
+    <script type="module" src="./recursos/js/gestionChoferes.js"></script>
+</body>
+</html>

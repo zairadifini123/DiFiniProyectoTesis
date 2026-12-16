@@ -239,6 +239,41 @@
                     </tbody>
                 </table>
                 <p class="etiqueta-cantidad">Mostrando 3 de 13 obras sociales</p>
+
+                <div class="tarjeta">
+                    <div class="cabecera-tarjeta">
+                        <h2 class="titulo-seccion titulo-documentacion-guardada">Documentación guardada</h2>
+                        <div class="campo-individual campo-documentacion-guardada">
+                            <select id="obras-sociales" name="obras-sociales" class="campo-combo">
+                                <option value="todas">Todas las obras sociales</option>
+                                <option value="osde">OSDE</option>
+                                <option value="ospe">OSPE</option>
+                                <option value="pami">PAMI</option>
+                            </select>
+                        </div>
+                        <div class="seccion-botones seccion-botones-documentacion">
+                            <button type="button" id="boton-agregar-documentacion" class="boton-primario">
+                                + Agregar otra documentación
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="documentacion-guardada" class="documentacion-guardada">
+                        <div class="item-documentacion">
+                            <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">OSDE - Planilla de presupuesto</a>        
+                            <button type="button" class="boton-secundario">Ver archivo</button>
+                        </div>
+                        <div class="item-documentacion">
+                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">OSDE - Planilla de asistencia</a>
+                            <button type="button" class="boton-secundario">Ver archivo</button>
+                        </div>
+                        <div class="item-documentacion">
+                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">OSDE - Planilla de ficha médica</a>
+                            <button type="button" class="boton-secundario">Ver archivo</button>
+                        </div>
+                    </div>
+                </div>
+
                 <span class="etiqueta-estado etiqueta-estado-caducado">Cobranza demorada: la facturación de OSDE del período anterior superó los 60 días sin acreditación registrada.</span>
             </section>
         </section>
