@@ -1,5 +1,4 @@
-/*---------------------#AGREGAR CHOFER----------------------------*/
-/*--------------------DATOS GENERALES-----------------------------*/
+/*-------------Datos generales chofer---------------*/
 .campos-formulario-general {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -8,13 +7,7 @@
     margin-bottom: 23px;
 }
 
-.parte-izquierda {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    min-width: 0;
-}
-
+.parte-izquierda,
 .parte-derecha {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -27,26 +20,26 @@
     grid-column: 1 / -1;
 }
 
-.campo-texto-domicilio {
+.campo-texto-domicilio,
+.campo-texto-descripcion {
     width: 100%;
     max-width: 100%;
 }
 
 .campo-texto-descripcion {
-    width: 100%;
-    max-width: 100%;
     height: 112px;
     min-height: 90px;
 }
 
-/*---------DOCUMENTACION REQUERIDA---------------*/
-.tarjeta-documentacion {
+/*-------------Documentación requerida chofer---------------*/
+.tarjeta-documentacion-chofer {
     margin-top: 20px;
     box-shadow: none;
 }
 
-.tarjeta-documentacion .titulo-seccion {
+.tarjeta-documentacion-chofer .titulo-seccion {
     color: var(--color-principal);
+    font-size: 20px;
 }
 
 .tarjeta-mas-documentacion {
@@ -59,30 +52,24 @@
     margin-bottom: 15px;
 }
 
-.campos-formulario-choferes {
+.campos-formulario-choferes,
+.documentacion-obligatoria {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
+
+.documentacion-obligatoria {
+    gap: 16px;
 }
 
 .seccion-botones {
     margin-bottom: 5px;
 }
 
-.documentacion-obligatoria {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    width: 100%;
-    min-width: 0;
-}
-
-.titulo-seccion {
-    font-size: 20px;
-}
-
-/*-----------------RESPONSIVO CABECERA Y CHOFERES----------------*/
-.cabecera-principal .boton-primario,
+/*-------------Responsivo choferes---------------*/
 .tarjeta-mas-documentacion,
 .campos-formulario-general,
 .parte-izquierda,
@@ -93,15 +80,6 @@
 }
 
 @media (max-width: 1200px) {
-    .cabecera-principal .titulo-principal {
-        font-size: 42px;
-    }
-
-    .cabecera-principal .boton-primario {
-        padding: 14px 26px;
-        font-size: 18px;
-    }
-
     .campos-formulario-general,
     .documentacion-obligatoria,
     .campos-formulario-choferes {
@@ -110,15 +88,6 @@
 }
 
 @media (max-width: 992px) {
-    .cabecera-principal .titulo-principal {
-        font-size: 34px;
-    }
-
-    .cabecera-principal .boton-primario {
-        padding: 12px 20px;
-        font-size: 15px;
-    }
-
     .campos-formulario-general {
         grid-template-columns: 1fr;
         gap: 14px;
@@ -138,42 +107,8 @@
 }
 
 @media (max-width: 768px) {
-    .cabecera-principal {
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto auto auto auto;
-    }
-
-    .cabecera-principal .icono-secundario {
-        grid-column: 1;
-        grid-row: 1 / 4;
-    }
-
-    .cabecera-principal .titulo-principal {
-        grid-column: 2;
-        grid-row: 2;
-        font-size: 26px;
-    }
-
-    .cabecera-principal .descripcion-principal {
-        grid-column: 2;
-        grid-row: 3;
-    }
-
-    .cabecera-principal .boton-primario {
-        grid-column: 1 / -1;
-        grid-row: 4;
-        justify-self: flex-start;
-        margin-top: 8px;
-        padding: 10px 18px;
-        font-size: 13px;
-    }
-
     .parte-izquierda,
-    .parte-derecha {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
+    .parte-derecha,
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: 1fr;
@@ -187,15 +122,6 @@
 }
 
 @media (max-width: 560px) {
-    .cabecera-principal .titulo-principal {
-        font-size: 20px;
-    }
-
-    .cabecera-principal .boton-primario {
-        padding: 8px 14px;
-        font-size: 12px;
-    }
-
     .campos-formulario-general {
         gap: 10px;
         margin-bottom: 14px;

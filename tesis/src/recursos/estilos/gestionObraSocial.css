@@ -1,44 +1,4 @@
-/*----------------CABECERA Y PRE-CABECERA----------------------*/
-
-.cabecera-principal {
-    grid-template-rows: auto auto auto;
-    align-items: center;
-}
-
-.cabecera-principal .icono-secundario {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    align-self: center;
-    margin: 0;
-}
-
-.cabecera-principal .titulo-principal {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: center;
-    margin: 0;
-    font-size: 50px;
-}
-
-.cabecera-principal .descripcion-principal {
-    grid-column: 2;
-    grid-row: 3;
-    align-self: start;
-    margin: 0;
-}
-
-.cabecera-principal .boton-primario {
-    grid-column: 3;
-    grid-row: 1 / 4;
-    align-self: center;
-    padding: 18px 34px;
-    font-size: 22px;
-    border-radius: 50px;
-}
-
-/*---------------------#AGREGAR OBRA SOCIAL----------------------------*/
-
-/*Para acomodar las tarjetas*/
+/*-------------Tarjetas superiores lado a lado---------------*/
 .parte-superior {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -46,25 +6,42 @@
     align-items: start;
 }
 
+.parte-superior .tarjeta {
+    margin-bottom: 0;
+}
+
+/*-------------Grupos de campos---------------*/
 .campos-formulario-correo-electronico {
     display: grid;
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 16px;
 }
 
-.campos-formulario-general, .campos-formulario-pagina-web{
+.campos-formulario-pagina-web {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
-/*----------------------OPCIONES----------------------------------------*/
-.campos-formulario-opciones .campos-formulario{
+.campos-formulario-opciones .campos-formulario {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
+.campos-formulario-documentacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.campos-formulario {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/*-------------Opciones radio (presentación / documentación)---------------*/
 .opciones-radio {
     display: flex;
     flex-direction: row;
@@ -86,10 +63,11 @@
     color: var(--texto-principal);
     font-size: 13px;
     font-weight: bold;
+    cursor: pointer;
 }
 
 .opcion-radio .etiqueta-filtro {
-    color: inherit; /*hace que el texto tome exactamente el mismo color que tenga .opcion-radio en ese momento*/
+    color: inherit;
     font-size: inherit;
 }
 
@@ -109,26 +87,24 @@
     display: grid;
 }
 
-/*---------------------DOCUMENTACION REQUERIDA-------------------------*/
+/*-------------Documentación requerida obra social---------------*/
 .contenedor-si-documentacion {
     width: 100%;
     background-color: var(--color-secciones);
-    border-style: dotted; /*Para hacer borde punteado*/
-    border-width: 4px;
-    border-color: var(--borde-punteado);
+    border: 4px dotted var(--borde-punteado);
     border-radius: 26px;
     padding: 20px;
-    margin-bottom: 15px;
     margin-top: 10px;
+    margin-bottom: 15px;
 }
 
 .subdescripcion-seccion {
-    margin-top: 0px;
+    margin-top: 0;
     margin-bottom: 10px;
 }
 
 .titulo-contenedor-documentacion {
-    margin-top: 0px;
+    margin-top: 0;
     margin-bottom: 3px;
     font-size: 22px;
     font-weight: bold;
@@ -145,43 +121,21 @@
     box-shadow: 4px 5px 12px #565656;
 }
 
-.campos-formulario-documentacion {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-}
-
 .seccion-botones {
-    margin-top: 0px;
+    margin-top: 0;
     margin-bottom: 3px;
 }
 
-.campos-formulario {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-}
-
-.boton-contorno{
-    margin-top: 0px;
+.boton-contorno {
+    margin-top: 0;
     margin-bottom: 15px;
 }
 
-
-/*--------------Diseño responsivo-----------------*/
-
+/*-------------Responsivo obra social---------------*/
 @media (max-width: 992px) {
     .parte-superior {
         grid-template-columns: 1fr;
-    }
-
-    .cabecera-principal .boton-primario {
-        grid-column: 3;
-        grid-row: 1 / 4;
-        align-self: center;
-        justify-self: end;
-        padding: 14px 24px;
-        font-size: 16px;
+        gap: 16px;
     }
 
     .campos-formulario {
@@ -190,68 +144,12 @@
 }
 
 @media (max-width: 768px) {
-    .cabecera-principal {
-        column-gap: 12px;
-    }
-
-    .cabecera-principal .boton-primario {
-        grid-column: 3;
-        grid-row: 1 / 4;
-        align-self: center;
-        justify-self: end;
-        padding: 10px 16px;
-        font-size: 13px;
-    }
-
-    .campos-formulario-general,
-    .campos-formulario-opciones,
-    .campos-formulario-pagina-web,
     .campos-formulario-correo-electronico,
+    .campos-formulario-pagina-web,
+    .campos-formulario-opciones .campos-formulario,
     .campos-formulario-documentacion,
     .campos-formulario {
         grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 560px) {
-    .cabecera-principal {
-        grid-template-columns: auto 1fr;
-        grid-template-rows: auto auto auto auto;
-        column-gap: 10px;
-        row-gap: 6px;
-    }
-
-    .cabecera-principal .icono-secundario {
-        grid-column: 1;
-        grid-row: 1 / 4;
-        width: 56px;
-        height: 56px;
-        align-self: center;
-    }
-
-    .cabecera-principal .titulo-principal {
-        grid-column: 2;
-        grid-row: 2;
-        font-size: 22px;
-        line-height: 1.15;
-        align-self: center;
-    }
-
-    .cabecera-principal .descripcion-principal {
-        grid-column: 2;
-        grid-row: 3;
-        font-size: 12px;
-        line-height: 1.25;
-        align-self: start;
-    }
-
-    .cabecera-principal .boton-primario {
-        grid-column: 1 / -1;
-        grid-row: 4;
-        justify-self: end;
-        align-self: auto;
-        width: fit-content;
-        padding: 10px 16px;
-        font-size: 12px;
+        gap: 12px;
     }
 }
