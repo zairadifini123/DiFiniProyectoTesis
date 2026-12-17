@@ -723,7 +723,8 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 
 /*-----------------ETIQUETAS DE ESTADO------------------------*/
 .etiqueta-estado {
-    display: inline-block;
+    display: table;
+    width: fit-content;
     max-width: 100%;
     min-width: 0;
     padding: 8px 18px;
@@ -735,7 +736,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     white-space: normal;
     text-align: left;
     overflow-wrap: break-word;
-    margin-top: 6px;
+    margin-top: 8px;
 }
 
 .etiqueta-estado-pendiente {

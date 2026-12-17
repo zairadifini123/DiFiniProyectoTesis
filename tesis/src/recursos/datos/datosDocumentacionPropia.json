@@ -1,0 +1,15 @@
+
+[
+    {
+        "id": 1,
+        "tipoFicha": "Ficha propia de la empresa",
+        "nombreDocumentacion": "Planilla de presupuesto predeterminada",
+        "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminada.pdf"
+    },
+    {
+        "id": 2,
+        "tipoFicha": "Ficha propia de la empresa",
+        "nombreDocumentacion": "Planilla de asistencia predeterminada",
+        "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+    }
+]

@@ -1,0 +1,159 @@
+/*----------------Formulario general-------------*/
+.campos-formulario-general{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 4px;
+    margin-bottom: 23px;
+}
+
+.parte-uno,
+.parte-dos,
+.parte-tres {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+/*-------------Documentación requerida vehiculo---------------*/
+.tarjeta-documentacion {
+    margin-top: 23px;
+}
+
+.documentacion-obligatoria .tarjeta-documentacion {
+    margin-top: 0;
+    margin-bottom: 0;
+    box-shadow: none;
+}
+
+.tarjeta-documentacion .titulo-seccion {
+    color: var(--color-principal);
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.tarjeta-mas-documentacion {
+    width: 100%;
+    min-width: 0;
+    background-color: var(--color-secciones);
+    border: 3px dotted #8d0909f5;
+    border-radius: 26px;
+    padding: 15px;
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.campos-formulario-vehiculo,
+.documentacion-obligatoria {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
+
+.documentacion-obligatoria {
+    gap: 24px;
+    margin-bottom: 18px;
+    margin-top: 23px;
+}
+
+.seccion-botones {
+    margin-bottom: 5px;
+}
+
+/*-------------Responsivo vehiculos---------------*/
+.tarjeta-mas-documentacion,
+.formulario-datos-generales-vehiculo .campos-formulario,
+.parte-uno,
+.parte-dos,
+.parte-tres,
+.documentacion-obligatoria,
+.campos-formulario-vehiculo,
+.campos-formulario-vehiculos {
+    transition: width 0.2s ease, padding 0.2s ease, gap 0.2s ease, font-size 0.2s ease;
+}
+
+@media (max-width: 1200px) {
+    .formulario-datos-generales-vehiculo .campos-formulario,
+    .documentacion-obligatoria,
+    .campos-formulario-vehiculo,
+    .campos-formulario-vehiculos {
+        gap: 14px;
+    }
+
+    .documentacion-obligatoria {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 992px) {
+    .formulario-datos-generales-vehiculo .campos-formulario {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
+        margin-bottom: 18px;
+    }
+
+    .parte-tres {
+        grid-column: 1 / -1;
+    }
+
+    .documentacion-obligatoria,
+    .campos-formulario-vehiculo,
+    .campos-formulario-vehiculos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .tarjeta-mas-documentacion {
+        padding: 14px;
+        border-radius: 22px;
+    }
+}
+
+@media (max-width: 768px) {
+    .formulario-datos-generales-vehiculo .campos-formulario {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .parte-tres {
+        grid-column: auto;
+    }
+
+    .parte-uno,
+    .parte-dos,
+    .documentacion-obligatoria,
+    .campos-formulario-vehiculo,
+    .campos-formulario-vehiculos {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .tarjeta-mas-documentacion {
+        padding: 12px;
+        border-radius: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .formulario-datos-generales-vehiculo .campos-formulario {
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .parte-uno,
+    .parte-dos,
+    .parte-tres,
+    .documentacion-obligatoria,
+    .campos-formulario-vehiculo,
+    .campos-formulario-vehiculos {
+        gap: 14px;
+    }
+
+    .tarjeta-mas-documentacion {
+        padding: 10px;
+        border-radius: 16px;
+    }
+}

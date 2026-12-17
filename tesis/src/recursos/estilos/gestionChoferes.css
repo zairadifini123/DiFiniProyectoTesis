@@ -32,14 +32,14 @@
 }
 
 /*-------------Documentación requerida chofer---------------*/
-.tarjeta-documentacion-chofer {
-    margin-top: 20px;
-    box-shadow: none;
+.tarjeta-documentacion{
+    margin-top: 23px;
 }
 
-.tarjeta-documentacion-chofer .titulo-seccion {
+.tarjeta-documentacion .titulo-seccion {
     color: var(--color-principal);
     font-size: 20px;
+    margin-bottom: 18px;
 }
 
 .tarjeta-mas-documentacion {
@@ -49,7 +49,8 @@
     border: 3px dotted #8d0909f5;
     border-radius: 26px;
     padding: 15px;
-    margin-bottom: 15px;
+    margin-top: 18px;
+    margin-bottom: 18px;
 }
 
 .campos-formulario-choferes,
@@ -62,7 +63,13 @@
 }
 
 .documentacion-obligatoria {
-    gap: 16px;
+    gap: 24px;
+    margin-bottom: 18px;
+
+}
+
+.documentacion-obligatoria .tarjeta {
+    margin-bottom: 0;
 }
 
 .seccion-botones {
@@ -85,6 +92,10 @@
     .campos-formulario-choferes {
         gap: 14px;
     }
+
+    .documentacion-obligatoria {
+        gap: 20px;
+    }
 }
 
 @media (max-width: 992px) {
@@ -97,7 +108,7 @@
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        gap: 16px;
     }
 
     .tarjeta-mas-documentacion {
@@ -112,7 +123,7 @@
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 16px;
     }
 
     .tarjeta-mas-documentacion {
@@ -131,7 +142,7 @@
     .parte-derecha,
     .documentacion-obligatoria,
     .campos-formulario-choferes {
-        gap: 10px;
+        gap: 14px;
     }
 
     .tarjeta-mas-documentacion {

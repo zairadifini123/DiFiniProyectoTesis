@@ -1,0 +1,86 @@
+[
+    {
+        "id": 1,
+        "datosGenerales": {
+            "nombre": "OSDE",
+            "plazoHabitualCobroDias": 30,
+            "modalidad": "Por mes",
+            "estadoPago": "Pendiente",
+            "estadoActividad": "Activo",
+            "cantidadPacientes": 6
+        },
+        "canalPresentacion": {
+            "tipo": "Página web de la obra social",
+            "nombreReferencia": "Portal Prestadores OSDE",
+            "enlaceDirecto": "https://www.osde.com.ar/prestadores"
+        },
+        "documentacionRequerida": {
+            "existeDocumentacion": true,
+            "documentos": [
+                {
+                    "nombre": "CUD",
+                    "tipoFicha": "Ficha propia de la obra social",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "cud_osde.pdf"
+                },
+                {
+                    "nombre": "Orden médica",
+                    "tipoFicha": "Ficha propia de la obra social",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "orden_medica_osde.pdf"
+                }
+            ],
+            "planillaPresupuesto": {
+                "tipoFicha": "Ficha propia de la empresa",
+                "documentacionPredeterminadaId": 1,
+                "nombreDocumentacion": "Planilla de presupuesto predeterminada",
+                "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminada.pdf"
+            },
+            "planillaAsistencia": {
+                "tipoFicha": "Ficha propia de la empresa",
+                "documentacionPredeterminadaId": 2,
+                "nombreDocumentacion": "Planilla de asistencia predeterminada",
+                "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+            }
+        }
+    },
+    {
+        "id": 2,
+        "datosGenerales": {
+            "nombre": "OSPE",
+            "plazoHabitualCobroDias": 45,
+            "modalidad": "Por día",
+            "estadoPago": "No pagado",
+            "estadoActividad": "Inactivo",
+            "cantidadPacientes": 4
+        },
+        "canalPresentacion": {
+            "tipo": "Correo electrónico",
+            "nombreReferencia": "Autorizaciones OSPE Córdoba",
+            "enlaceDirecto": "autorizaciones@ospe.org.ar"
+        },
+        "documentacionRequerida": {
+            "existeDocumentacion": true,
+            "documentos": [
+                {
+                    "nombre": "Certificado de discapacidad",
+                    "tipoFicha": "Ficha propia de la obra social",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "certificado_discapacidad_ospe.pdf"
+                }
+            ],
+            "planillaPresupuesto": {
+                "tipoFicha": "Ficha propia de la empresa",
+                "documentacionPredeterminadaId": 1,
+                "nombreDocumentacion": "Planilla de presupuesto predeterminada",
+                "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminada.pdf"
+            },
+            "planillaAsistencia": {
+                "tipoFicha": "Ficha propia de la empresa",
+                "documentacionPredeterminadaId": 2,
+                "nombreDocumentacion": "Planilla de asistencia predeterminada",
+                "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+            }
+        }
+    }
+]
