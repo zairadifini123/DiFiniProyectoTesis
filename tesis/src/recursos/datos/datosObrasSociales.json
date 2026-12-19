@@ -3,11 +3,9 @@
         "id": 1,
         "datosGenerales": {
             "nombre": "OSDE",
-            "plazoHabitualCobroDias": 30,
-            "modalidad": "Por mes",
             "estadoPago": "Pendiente",
-            "estadoActividad": "Activo",
-            "cantidadPacientes": 6
+            "modalidad": "Módulo completo",
+            "estadoActividad": "Activo"
         },
         "canalPresentacion": {
             "tipo": "Página web de la obra social",
@@ -19,26 +17,20 @@
             "documentos": [
                 {
                     "nombre": "CUD",
-                    "tipoFicha": "Ficha propia de la obra social",
-                    "documentacionPredeterminadaId": null,
                     "archivo": "cud_osde.pdf"
                 },
                 {
                     "nombre": "Orden médica",
-                    "tipoFicha": "Ficha propia de la obra social",
-                    "documentacionPredeterminadaId": null,
                     "archivo": "orden_medica_osde.pdf"
                 }
             ],
             "planillaPresupuesto": {
-                "tipoFicha": "Ficha propia de la empresa",
-                "documentacionPredeterminadaId": 1,
+                "tipoFicha": "ficha-propia-empresa",
                 "nombreDocumentacion": "Planilla de presupuesto predeterminada",
                 "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminada.pdf"
             },
             "planillaAsistencia": {
-                "tipoFicha": "Ficha propia de la empresa",
-                "documentacionPredeterminadaId": 2,
+                "tipoFicha": "ficha-propia-empresa",
                 "nombreDocumentacion": "Planilla de asistencia predeterminada",
                 "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
             }
@@ -48,15 +40,13 @@
         "id": 2,
         "datosGenerales": {
             "nombre": "OSPE",
-            "plazoHabitualCobroDias": 45,
-            "modalidad": "Por día",
             "estadoPago": "No pagado",
-            "estadoActividad": "Inactivo",
-            "cantidadPacientes": 4
+            "modalidad": "Por día asistido",
+            "estadoActividad": "Inactivo"
         },
         "canalPresentacion": {
             "tipo": "Correo electrónico",
-            "nombreReferencia": "Autorizaciones OSPE Córdoba",
+            "nombreReferencia": null,
             "enlaceDirecto": "autorizaciones@ospe.org.ar"
         },
         "documentacionRequerida": {
@@ -64,23 +54,76 @@
             "documentos": [
                 {
                     "nombre": "Certificado de discapacidad",
-                    "tipoFicha": "Ficha propia de la obra social",
-                    "documentacionPredeterminadaId": null,
                     "archivo": "certificado_discapacidad_ospe.pdf"
                 }
             ],
             "planillaPresupuesto": {
-                "tipoFicha": "Ficha propia de la empresa",
-                "documentacionPredeterminadaId": 1,
+                "tipoFicha": "ficha-propia-empresa",
                 "nombreDocumentacion": "Planilla de presupuesto predeterminada",
                 "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminada.pdf"
             },
             "planillaAsistencia": {
-                "tipoFicha": "Ficha propia de la empresa",
-                "documentacionPredeterminadaId": 2,
+                "tipoFicha": "ficha-propia-empresa",
                 "nombreDocumentacion": "Planilla de asistencia predeterminada",
                 "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
             }
+        }
+    },
+    {
+        "id": 3,
+        "datosGenerales": {
+            "nombre": "PAMI",
+            "estadoPago": "Pagado",
+            "modalidad": "Módulo completo",
+            "estadoActividad": "Activo"
+        },
+        "canalPresentacion": {
+            "tipo": "Página web de la obra social",
+            "nombreReferencia": "Sistema Interactivo PAMI",
+            "enlaceDirecto": "https://www.pami.org.ar/"
+        },
+        "documentacionRequerida": {
+            "existeDocumentacion": true,
+            "documentos": [
+                {
+                    "nombre": "Orden médica electrónica",
+                    "archivo": "orden_medica_pami.pdf"
+                },
+                {
+                    "nombre": "Credencial de afiliado",
+                    "archivo": "credencial_pami.pdf"
+                }
+            ],
+            "planillaPresupuesto": {
+                "tipoFicha": "ficha-obra-social",
+                "nombreDocumentacion": "Planilla presupuesto oficial PAMI",
+                "archivo": "./recursos/enlaces/planillaPresupuestoPami.pdf"
+            },
+            "planillaAsistencia": {
+                "tipoFicha": "ficha-propia-empresa",
+                "nombreDocumentacion": "Planilla de asistencia predeterminada",
+                "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+            }
+        }
+    },
+    {
+        "id": 4,
+        "datosGenerales": {
+            "nombre": "APROSS",
+            "estadoPago": "Pendiente",
+            "modalidad": "Por día asistido",
+            "estadoActividad": "Activo"
+        },
+        "canalPresentacion": {
+            "tipo": "Correo electrónico",
+            "nombreReferencia": null,
+            "enlaceDirecto": "traslados@apross.gov.ar"
+        },
+        "documentacionRequerida": {
+            "existeDocumentacion": false,
+            "documentos": [],
+            "planillaPresupuesto": null,
+            "planillaAsistencia": null
         }
     }
 ]

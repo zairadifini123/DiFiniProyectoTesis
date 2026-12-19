@@ -112,7 +112,6 @@
                 <form action="/buscar" method="get" class="formulario-buscador">
                     <img src="./recursos/imagenes/icono-lupa.png" class="icono-buscador" alt="lupa de buscador">
                     <input type="search" id="buscador" class="buscador" name="buscador" placeholder="Buscar vehículo por patente, marca, etc"/>
-                    <button type="submit" id="boton-buscar-vehiculo" class="boton-primario">Buscar</button>
                 </form>
             </search>
 
@@ -156,94 +155,24 @@
                     </thead>
 
                     <tbody class="cuerpo-tabla">
-                        <tr class="filas-datos">
-                            <td class="celda-datos">AF 412 KL</td>
-                            <td class="celda-datos">Peugeot</td>
-                            <td class="celda-datos">40000</td>
-                            <td class="celda-datos">Propio de la empresa</td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-activo">Vigente</span>
-                            </td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-pendiente">Vence en 12 días</span>
-                            </td>
-                            <td class="celda-datos">Activo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr class="filas-datos">
-                            <td class="celda-datos">AF 423 KL</td>
-                            <td class="celda-datos">Fiat</td>
-                            <td class="celda-datos">40300</td>
-                            <td class="celda-datos">Propio del chofer</td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-caducado">Caducado</span>
-                            </td>
-                            <td class="celda-datos">
-                                <span class="etiqueta-estado-tabla etiqueta-estado-pendiente">Vence en 12 días</span>
-                            </td>
-                            <td class="celda-datos">Inactivo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                        
                     </tbody>
                 </table>
 
-                <p class="etiqueta-cantidad">Mostrando 2 de 3 vehículos</p>
+                <p class="etiqueta-cantidad">Mostrando 0 de 0 vehículos</p>
 
                 <div class="tarjeta">
                     <div class="cabecera-tarjeta">
                         <h2 class="titulo-seccion titulo-documentacion-guardada">Documentación guardada</h2>
                         <div class="campo-individual campo-documentacion-guardada">
-                            <select id="choferes" name="choferes" class="campo-combo">
+                            <select id="vehiculos-documentacion" name="vehiculos-documentacion" class="campo-combo js-combo-vehiculos">
                                 <option value="todos">Todos los vehículos</option>
-                                <option value="Marcos Lopez">Peugeot</option>
-                                <option value="Jose Gonzales">Fiat</option>
                             </select>
                         </div>
 
                         <div class="campo-individual campo-documentacion-guardada">
-                            <select id="choferes" name="choferes" class="campo-combo">
+                            <select id="patentes-documentacion" name="patentes-documentacion" class="campo-combo js-combo-patentes">
                                 <option value="todos">Todas las patentes</option>
-                                <option value="Marcos Lopez">AF 412 KL</option>
-                                <option value="Jose Gonzales">AF 122 KL</option>
                             </select>
                         </div>
 
@@ -296,156 +225,157 @@
                 <p class="descripcion-principal">Completa los datos del nuevo vehículo</p>
             </div>
             
-            <div class="tarjeta">
-                <h2 class="titulo-seccion">Datos generales</h2>
-                <form class="formulario formulario-datos-generales-vehiculo" id="formulario-datos-generales-vehiculo">
-                    <div class="campos-formulario-general">
-                        <div class="parte-uno">
-                            <div class="campo-individual">
-                                <label for="patenteAuto" class="etiqueta-formulario">Patente</label>
-                                <input type="text" id="patenteAuto" name="patenteAuto" class="campo-texto" placeholder="Ej: AF 412 KL" maxlength="10" autocapitalize="characters" required>
+            <form class="formulario formulario-vehiculo-completo" id="formulario-vehiculo-completo">
+                <div class="tarjeta">
+                    <h2 class="titulo-seccion">Datos generales</h2>
+                    <div class="formulario formulario-datos-generales-vehiculo" id="formulario-datos-generales-vehiculo">
+                        <div class="campos-formulario-general">
+                            <div class="parte-uno">
+                                <div class="campo-individual">
+                                    <label for="patenteAuto" class="etiqueta-formulario">Patente</label>
+                                    <input type="text" id="patenteAuto" name="patenteAuto" class="campo-texto" placeholder="Ej: AF 412 KL" maxlength="10" autocapitalize="characters" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="titularidadAuto" class="etiqueta-formulario">Titularidad</label>
+                                    <select id="titularidadAuto" name="titularidadAuto" class="campo-combo" required>
+                                        <option value="Propio del chofer">Propio del chofer</option>
+                                        <option value="Propio de la empresa">Propio de la empresa</option>
+                                    </select>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="estadoUnidad" class="etiqueta-formulario">Estado de unidad</label>
+                                    <select id="estadounidad" name="estadoUnidad" class="campo-combo" required>
+                                        <option value="Activo">Activo</option>
+                                        <option value="Disponible">Disponible para recorrido</option>
+                                        <option value="Inactivo">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                                
+                            <div class="parte-dos">
+                                <div class="campo-individual">
+                                    <label for="marcaAuto" class="etiqueta-formulario">Marca/modelo</label>
+                                    <input type="text" id="marcaAuto" name="marcaAuto" class="campo-texto" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="cantidadPasajerosAuto" class="etiqueta-formulario">Cantidad de pasajeros/asientos disponibles</label>
+                                    <input type="number" id="cantidadPasajerosAuto" name="cantidadPasajerosAuto" class="campo-texto" required>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="kilometrajeActualAuto" class="etiqueta-formulario">Kilometraje actual</label>
+                                    <input type="number" id="kilometrajeActualAuto" name="kilometrajeActualAuto" class="campo-texto" required>
+                                </div>
                             </div>
 
-                            <div class="campo-individual">
-                                <label for="titularidadAuto" class="etiqueta-formulario">Titularidad</label>
-                                <select id="titularidadAuto" name="titularidadAuto" class="campo-combo" required>
-                                    <option value="Propio del chofer">Propio del chofer</option>
-                                    <option value="Propio de la empresa">Propio de la empresa</option>
-                                </select>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="estadoUnidad" class="etiqueta-formulario">Estado de unidad</label>
-                                <select id="estadounidad" name="estadoUnidad" class="campo-combo" required>
-                                    <option value="Activo">Activo</option>
-                                    <option value="Disponible">Disponible para recorrido</option>
-                                    <option value="Inactivo">Inactivo</option>
-                                </select>
-                            </div>
-                        </div>
-                            
-                        <div class="parte-dos">
-                            <div class="campo-individual">
-                                <label for="marcaAuto" class="etiqueta-formulario">Marca/modelo</label>
-                                <input type="text" id="marcaAuto" name="marcaAuto" class="campo-texto" required>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="cantidadPasajerosAuto" class="etiqueta-formulario">Cantidad de pasajeros/asientos disponibles</label>
-                                <input type="number" id="cantidadPasajerosAuto" name="cantidadPasajerosAuto" class="campo-texto" required>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="kilometrajeActualAuto" class="etiqueta-formulario">Kilometraje actual</label>
-                                <input type="number" id="kilometrajeActualAuto" name="kilometrajeActualAuto" class="campo-texto" required>
-                            </div>
-                        </div>
-
-                        <div class="parte-tres">
-                            <div class="campo-individual">
-                                <label for="descripcionVehiculo" class="etiqueta-formulario">Observaciones/Comentarios</label>
-                                <textarea id="descripcionVehiculo" name="descripcionVehiculo" rows="4" placeholder="Ej: Detalles de estado general, equipamiento especial o aclaraciones de mantenimiento." class="campo-texto"></textarea>
+                            <div class="parte-tres">
+                                <div class="campo-individual">
+                                    <label for="descripcionVehiculo" class="etiqueta-formulario">Observaciones/Comentarios</label>
+                                    <textarea id="descripcionVehiculo" name="descripcionVehiculo" rows="4" placeholder="Ej: Detalles de estado general, equipamiento especial o aclaraciones de mantenimiento." class="campo-texto"></textarea>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </form>
-            </div>
+                </div>
+                    
+                <div class="tarjeta tarjetas-documentacion">
+                    <h2 class="titulo-seccion">Documentación requerida</h2>
+
+                    <div class="documentacion-obligatoria">
+                        <div class="tarjeta tarjeta-documentacion">
+                            <h2 class="titulo-seccion">ITV/VTV</h2>
+
+                            <div class="formulario" id="formulario-itv-vehiculo">
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="fechaVencimientoItv" class="etiqueta-formulario">Fecha de vencimiento</label>
+                                        <input type="date" id="fechaVencimientoItv" name="fechaVencimientoCItv" class="campo-fecha" required>
+                                    </div>
+                                </div>
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                        <input type="file" id="archivoItv" name="archivoItv" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tarjeta tarjeta-documentacion">
+                            <h2 class="titulo-seccion">Póliza de seguro de transporte de pasajeros</h2>
+
+                            <div class="formulario" id="formulario-seguro-vehiculo">
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="fechaVencimientoSeguro" class="etiqueta-formulario">Fecha de vencimiento</label>
+                                        <input type="date" id="fechaVencimientoSeguro" name="fechaVencimientoSeguro" class="campo-fecha" required>
+                                    </div>
+                                </div>
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="archivoSeguro" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                        <input type="file" id="archivoSeguro" name="archivoSeguro" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tarjeta tarjeta-documentacion">
+                            <h2 class="titulo-seccion">Tarjeta verde/azul</h2>
+
+                            <div class="formulario" id="formulario-tarjeta-vehiculo">
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="archivoTarjetaVehiculo" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
+                                        <input type="file" id="archivoTarjeta" name="archivoTarjeta" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tarjeta-mas-documentacion">
+                        <div class="formulario" id="formulario-documentacion-vehiculos">
+                            <div class="campos-formulario-vehiculo">
+                                <div class="campo-individual">
+                                    <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
+                                    <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="Ej:Certificado adicional">
+                                </div>
+
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="fechaVencimiento" class="etiqueta-formulario">Fecha de vencimiento (Si lo requiere)</label>
+                                        <input type="date" id="fechaVencimiento" name="fechaVencimiento" class="campo-fecha">
+                                    </div>
+                                </div>
+
+                                <div class="campo-individual">
+                                    <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
+                                    <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="seccion-botones">
+                        <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
+                            + Agregar otra documentación
+                        </button>
+                    </div>
+                </div>    
                 
-            <div class="tarjeta tarjetas-documentacion">
-                <h2 class="titulo-seccion">Documentación requerida</h2>
-
-                <div class="documentacion-obligatoria">
-                    <div class="tarjeta tarjeta-documentacion">
-                        <h2 class="titulo-seccion">ITV/VTV</h2>
-
-                        <form class="formulario" id="formulario-itv-vehiculo">
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="fechaVencimientoItv" class="etiqueta-formulario">Fecha de vencimiento</label>
-                                    <input type="date" id="fechaVencimientoItv" name="fechaVencimientoCItv" class="campo-fecha" required>
-                                </div>
-                            </div>
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="archivoCarnet" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
-                                    <input type="file" id="archivoItv" name="archivoItv" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div class="tarjeta tarjeta-documentacion">
-                        <h2 class="titulo-seccion">Póliza de seguro de transporte de pasajeros</h2>
-
-                        <form class="formulario" id="formulario-seguro-vehiculo">
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="fechaVencimientoSeguro" class="etiqueta-formulario">Fecha de vencimiento</label>
-                                    <input type="date" id="fechaVencimientoSeguro" name="fechaVencimientoSeguro" class="campo-fecha" required>
-                                </div>
-                            </div>
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="archivoSeguro" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
-                                    <input type="file" id="archivoSeguro" name="archivoSeguro" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-
-                    <div class="tarjeta tarjeta-documentacion">
-                        <h2 class="titulo-seccion">Tarjeta verde/azul</h2>
-
-                        <form class="formulario" id="formulario-tarjeta-vehiculo">
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="archivoTarjetaVehiculo" class="etiqueta-formulario">Archivo(PDF,foto,etc)</label>
-                                    <input type="file" id="archivoTarjeta" name="archivoTarjeta" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-
-                <div class="tarjeta-mas-documentacion">
-                    <form class="formulario" id="formulario-documentacion-vehiculos">
-                        <div class="campos-formulario-vehiculo">
-                            <div class="campo-individual">
-                                <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
-                                <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="Ej:Certificado adicional">
-                            </div>
-
-                            <div class="campos-formulario">
-                                <div class="campo-individual">
-                                    <label for="fechaVencimiento" class="etiqueta-formulario">Fecha de vencimiento (Si lo requiere)</label>
-                                    <input type="date" id="fechaVencimiento" name="fechaVencimiento" class="campo-fecha">
-                                </div>
-                            </div>
-
-                            <div class="campo-individual">
-                                <label for="archivo-documentacion" class="etiqueta-formulario">Archivo (PDF, etc)</label>
-                                <input type="file" id="archivo-documentacion" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
-                            </div>
-                        </div>
-                    </form>
-                </div>
-
                 <div class="seccion-botones">
-                    <button type="button" id="boton-agregar-documentacion" class="boton-contorno">
-                        + Agregar otra documentación
+                    <button type="submit" id="boton-agregar-vehículo" class="boton-primario">
+                        Agregar vehículo
+                    </button>
+                    <button type="button" id="boton-cancelar" class="boton-secundario">
+                        Cancelar
                     </button>
                 </div>
-            </div>    
-            
-            <div class="seccion-botones">
-                <button type="submit" id="boton-agregar-vehículo" class="boton-primario">
-                    Agregar vehículo
-                </button>
-                <button type="button" id="boton-cancelar" class="boton-secundario">
-                    Cancelar
-                </button>
-            </div>
+            </form>
         </section>
     </main>   
     <script type="module" src="./recursos/js/gestionVehiculos.js"></script>

@@ -94,7 +94,7 @@
             "direccionDestino": "Hospital Privado, Córdoba",
             "horarioIda": "07:30",
             "horarioHasta": "11:00",
-            "estadoTraslado": "Aprobado",
+            "estadoTraslado": "Activo",
             "requerimientosEspeciales": "Acompañante terapéutico",
             "diasSemana": [
                 "Martes",
@@ -140,81 +140,6 @@
                     "nombreDocumentacion": "Planilla completada de presupuesto",
                     "documentacionPredeterminadaId": 1,
                     "archivo": "planilla_presupuesto_lucia_gomez.pdf"
-                }
-            ]
-        }
-    },
-    {
-        "id": 3,
-        "datosPersonales": {
-            "nombre": "Mateo",
-            "apellido": "Ríos",
-            "dni": "47102938",
-            "fechaNacimiento": "2018-03-04",
-            "nombreApellidoTutor": "Claudia Ríos",
-            "telefonoTutor": "351-4892031"
-        },
-        "obraSocial": {
-            "obraSocialId": 2,
-            "nombre": "OSPE",
-            "numeroAfiliado": "665544332",
-            "numeroCud": "CUD-990312",
-            "fechaVencimientoCud": "2027-02-10"
-        },
-        "datosTraslado": {
-            "direccionOrigen": "Av. Rafael Núñez 1820, Córdoba",
-            "direccionDestino": "Escuela Especial del Sol, Córdoba",
-            "horarioIda": "13:00",
-            "horarioHasta": "17:30",
-            "estadoTraslado": "Rechazado",
-            "requerimientosEspeciales": null,
-            "diasSemana": [
-                "Lunes",
-                "Martes",
-                "Miércoles",
-                "Jueves",
-                "Viernes"
-            ]
-        },
-        "documentacionCompletada": {
-            "obraSocialId": 2,
-            "obraSocial": "OSPE",
-            "documentos": [
-                {
-                    "grupoDocumentacion": "Documentación general",
-                    "nombreDocumentacion": "CUD",
-                    "documentacionPredeterminadaId": null,
-                    "archivo": "cud_mateo_rios.pdf"
-                },
-                {
-                    "grupoDocumentacion": "Documentación general",
-                    "nombreDocumentacion": "Historia clínica",
-                    "documentacionPredeterminadaId": null,
-                    "archivo": "historia_clinica_mateo_rios.pdf"
-                },
-                {
-                    "grupoDocumentacion": "Documentación general",
-                    "nombreDocumentacion": "Autorización de padres",
-                    "documentacionPredeterminadaId": null,
-                    "archivo": "autorizacion_padres_mateo_rios.pdf"
-                },
-                {
-                    "grupoDocumentacion": "Documentación general",
-                    "nombreDocumentacion": "Certificado de discapacidad",
-                    "documentacionPredeterminadaId": null,
-                    "archivo": "certificado_discapacidad_mateo_rios.pdf"
-                },
-                {
-                    "grupoDocumentacion": "Específica para obra social",
-                    "nombreDocumentacion": "Orden médica",
-                    "documentacionPredeterminadaId": null,
-                    "archivo": "orden_medica_mateo_rios.pdf"
-                },
-                {
-                    "grupoDocumentacion": "Específica para obra social",
-                    "nombreDocumentacion": "Planilla completada de presupuesto",
-                    "documentacionPredeterminadaId": 1,
-                    "archivo": "planilla_presupuesto_mateo_rios.pdf"
                 }
             ]
         }

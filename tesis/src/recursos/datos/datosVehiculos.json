@@ -1,0 +1,95 @@
+[
+    {
+        "id": 1,
+        "datosGenerales": {
+            "patente": "AF 412 KL",
+            "titularidad": "Propio de la empresa",
+            "estadoUnidad": "Activo",
+            "marcaModelo": "Renault Kangoo Stepway",
+            "cantidadPasajeros": 5,
+            "kilometrajeActual": 84200,
+            "descripcion": "Unidad habilitada para traslado programado, aire acondicionado funcionando."
+        },
+        "documentacion": {
+            "itv": {
+                "fechaVencimiento": "2027-05-15",
+                "archivo": "itv_af412kl.pdf",
+                "estado": "Vigente"
+            },
+            "seguro": {
+                "fechaVencimiento": "2027-03-01",
+                "archivo": "poliza_transporte_af412kl.pdf",
+                "estado": "Vigente"
+            },
+            "tarjetaVehiculo": {
+                "archivo": "tarjeta_verde_af412kl.pdf",
+                "estado": "Vigente"
+            }
+        },
+        "documentacionAdicional": [
+            {
+                "nombre": "Habilitación municipal transporte",
+                "fechaVencimiento": "2027-08-20",
+                "archivo": "habilitacion_cordoba_af412kl.pdf"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "datosGenerales": {
+            "patente": "AE 908 MN",
+            "titularidad": "Propio del chofer",
+            "estadoUnidad": "Disponible para recorrido",
+            "marcaModelo": "Peugeot Partner Patagónica",
+            "cantidadPasajeros": 5,
+            "kilometrajeActual": 112600,
+            "descripcion": "Rampa plegable y cinturones reforzados."
+        },
+        "documentacion": {
+            "itv": {
+                "fechaVencimiento": "2027-01-10",
+                "archivo": "itv_ae908mn.pdf",
+                "estado": "Por vencer"
+            },
+            "seguro": {
+                "fechaVencimiento": "2027-09-30",
+                "archivo": "poliza_transporte_ae908mn.pdf",
+                "estado": "Vigente"
+            },
+            "tarjetaVehiculo": {
+                "archivo": "tarjeta_azul_ae908mn.pdf",
+                "estado": "Vigente"
+            }
+        },
+        "documentacionAdicional": []
+    },
+    {
+        "id": 3,
+        "datosGenerales": {
+            "patente": "AC 319 OP",
+            "titularidad": "Propio de la empresa",
+            "estadoUnidad": "Inactivo",
+            "marcaModelo": "Citroën Berlingo Multispace",
+            "cantidadPasajeros": 4,
+            "kilometrajeActual": 156400,
+            "descripcion": "En revisión mecánica general antes de volver a ruta."
+        },
+        "documentacion": {
+            "itv": {
+                "fechaVencimiento": "2026-10-05",
+                "archivo": "itv_ac319op.pdf",
+                "estado": "Vencido"
+            },
+            "seguro": {
+                "fechaVencimiento": "2027-02-18",
+                "archivo": "poliza_transporte_ac319op.pdf",
+                "estado": "Vigente"
+            },
+            "tarjetaVehiculo": {
+                "archivo": "tarjeta_verde_ac319op.pdf",
+                "estado": "Vigente"
+            }
+        },
+        "documentacionAdicional": []
+    }
+]

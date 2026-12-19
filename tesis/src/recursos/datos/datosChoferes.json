@@ -1,0 +1,125 @@
+{
+  "choferes": [
+    {
+      "id": 1,
+      "nombre": "José",
+      "apellido": "Gonzalez",
+      "telefono": "351344653",
+      "dni": "28451902",
+      "domicilio": "Av. Sabattini 1820, Córdoba",
+      "vehiculo": "Propio de la empresa",
+      "estadoOperativo": "Activo",
+      "estadoDocumentacion": "Carnet vence en 12 días",
+      "observaciones": "Disponible turno mañana. Zona Sur.",
+      "documentacion": {
+        "carnetConducir": {
+          "fechaVencimiento": "2026-12-31",
+          "archivo": "carnet_jose_gonzalez.pdf"
+        },
+        "antecedentesPenales": {
+          "fechaVencimiento": "2027-06-15",
+          "archivo": "antecedentes_jose_gonzalez.pdf"
+        },
+        "constanciaMonotributo": {
+          "archivo": "monotributo_jose_gonzalez.pdf"
+        },
+        "documentacionAdicional": [
+          {
+            "nombre": "Planilla de habilitación municipal",
+            "fechaVencimiento": "2027-03-01",
+            "archivo": "habilitacion_jose_gonzalez.pdf"
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "nombre": "Marcos",
+      "apellido": "Perez",
+      "telefono": "351342332",
+      "dni": "31904512",
+      "domicilio": "Bv. San Juan 940, Córdoba",
+      "vehiculo": "Personal",
+      "estadoOperativo": "Activo",
+      "estadoDocumentacion": "Vigente",
+      "observaciones": "Turno tarde y recorridos programados.",
+      "documentacion": {
+        "carnetConducir": {
+          "fechaVencimiento": "2027-11-20",
+          "archivo": "carnet_marcos_perez.pdf"
+        },
+        "antecedentesPenales": {
+          "fechaVencimiento": "2027-08-10",
+          "archivo": "antecedentes_marcos_perez.pdf"
+        },
+        "constanciaMonotributo": {
+          "archivo": "monotributo_marcos_perez.pdf"
+        },
+        "documentacionAdicional": []
+      }
+    },
+    {
+      "id": 3,
+      "nombre": "Martin",
+      "apellido": "Lopez",
+      "telefono": "3513534653",
+      "dni": "26781234",
+      "domicilio": "Av. Colón 2450, Córdoba",
+      "vehiculo": "Personal",
+      "estadoOperativo": "Inactivo",
+      "estadoDocumentacion": "Carnet caducado",
+      "observaciones": "Bloqueado por antecedentes penales vencidos.",
+      "documentacion": {
+        "carnetConducir": {
+          "fechaVencimiento": "2026-09-01",
+          "archivo": "carnet_martin_lopez.pdf"
+        },
+        "antecedentesPenales": {
+          "fechaVencimiento": "2026-10-15",
+          "archivo": "antecedentes_martin_lopez.pdf"
+        },
+        "constanciaMonotributo": {
+          "archivo": "monotributo_martin_lopez.pdf"
+        },
+        "documentacionAdicional": []
+      }
+    }
+  ],
+  "documentacionGuardada": [
+    {
+      "id": "doc-1",
+      "choferId": 2,
+      "choferNombre": "Marcos Lopez",
+      "titulo": "Carnet de conducir - Marcos Lopez",
+      "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminado.pdf"
+    },
+    {
+      "id": "doc-2",
+      "choferId": 2,
+      "choferNombre": "Marcos Lopez",
+      "titulo": "Antecedentes penales - Marcos Lopez",
+      "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+    },
+    {
+      "id": "doc-3",
+      "choferId": 2,
+      "choferNombre": "Marcos Lopez",
+      "titulo": "Constancia de monotributo - Marcos Lopez",
+      "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+    }
+  ],
+  "alertas": [
+    {
+      "id": "alerta-1",
+      "tipo": "pendiente",
+      "choferId": 2,
+      "mensaje": "Atención: el carnet profesional de Marcos Perez vence en 12 días. Revisá su legajo y coordiná la renovación antes de que se bloquee su asignación en recorridos."
+    },
+    {
+      "id": "alerta-2",
+      "tipo": "caducado",
+      "choferId": 3,
+      "mensaje": "Bloqueo operativo: la documentación de Martin Lopez figura vencida (antecedentes penales). El sistema impide asignarlo a hojas de ruta activas hasta que cargues el comprobante vigente."
+    }
+  ]
+}

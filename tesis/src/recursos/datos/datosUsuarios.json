@@ -1,0 +1,49 @@
+{
+    "usuarios": [
+        {
+            "id": 1,
+            "nombreCompleto": "Paula Moyano",
+            "nombreUsuario": "paulamoyano",
+            "contrasena": "ope123",
+            "rol": "Operativo",
+            "estado": "Activo",
+            "choferId": null
+        },
+        {
+            "id": 2,
+            "nombreCompleto": "Javier Gonzalez",
+            "nombreUsuario": "javiergonzalez",
+            "contrasena": "adm123",
+            "rol": "Administrativo",
+            "estado": "Activo",
+            "choferId": null
+        },
+        {
+            "id": 3,
+            "nombreCompleto": "José Gonzalez",
+            "nombreUsuario": "josegonzalez",
+            "contrasena": "cho123",
+            "rol": "Chofer",
+            "estado": "Activo",
+            "choferId": 1
+        },
+        {
+            "id": 4,
+            "nombreCompleto": "Marcos Perez",
+            "nombreUsuario": "marcosperez",
+            "contrasena": "cho123",
+            "rol": "Chofer",
+            "estado": "Activo",
+            "choferId": 2
+        },
+        {
+            "id": 5,
+            "nombreCompleto": "Martin Lopez",
+            "nombreUsuario": "martinlopez",
+            "contrasena": "cho123",
+            "rol": "Chofer",
+            "estado": "Inactivo",
+            "choferId": 3
+        }
+    ]
+}
