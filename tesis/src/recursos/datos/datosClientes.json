@@ -35,6 +35,12 @@
             "documentos": [
                 {
                     "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Fecha médica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "fecha_medica_juan_perez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
                     "nombreDocumentacion": "CUD",
                     "documentacionPredeterminadaId": null,
                     "archivo": "cud_juan_perez.pdf"
@@ -68,6 +74,12 @@
                     "nombreDocumentacion": "Planilla completada de presupuesto",
                     "documentacionPredeterminadaId": 1,
                     "archivo": "planilla_presupuesto_juan_perez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Planilla completada de asistencia",
+                    "documentacionPredeterminadaId": 2,
+                    "archivo": "planilla_asistencia_juan_perez.pdf"
                 }
             ]
         }
@@ -107,6 +119,12 @@
             "documentos": [
                 {
                     "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Fecha médica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "fecha_medica_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
                     "nombreDocumentacion": "CUD",
                     "documentacionPredeterminadaId": null,
                     "archivo": "cud_lucia_gomez.pdf"
@@ -140,6 +158,183 @@
                     "nombreDocumentacion": "Planilla completada de presupuesto",
                     "documentacionPredeterminadaId": 1,
                     "archivo": "planilla_presupuesto_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Planilla completada de asistencia",
+                    "documentacionPredeterminadaId": 2,
+                    "archivo": null
+                }
+            ]
+        }
+    },
+    {
+        "id": 3,
+        "datosPersonales": {
+            "nombre": "Mateo",
+            "apellido": "Ríos",
+            "dni": "47102938",
+            "fechaNacimiento": "2018-03-04",
+            "nombreApellidoTutor": "Claudia Ríos",
+            "telefonoTutor": "351-4892031"
+        },
+        "obraSocial": {
+            "obraSocialId": 2,
+            "nombre": "OSPE",
+            "numeroAfiliado": "665544332",
+            "numeroCud": "CUD-990312",
+            "fechaVencimientoCud": "2027-02-10"
+        },
+        "datosTraslado": {
+            "direccionOrigen": "Av. Rafael Núñez 1820, Córdoba",
+            "direccionDestino": "Escuela Especial del Sol, Córdoba",
+            "horarioIda": "13:00",
+            "horarioHasta": "17:30",
+            "estadoTraslado": "Rechazado",
+            "requerimientosEspeciales": null,
+            "diasSemana": [
+                "Lunes",
+                "Martes",
+                "Miércoles",
+                "Jueves",
+                "Viernes"
+            ]
+        },
+        "documentacionCompletada": {
+            "obraSocialId": 2,
+            "obraSocial": "OSPE",
+            "documentos": [
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Fecha médica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "fecha_medica_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "CUD",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "cud_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Historia clínica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "historia_clinica_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Autorización de padres",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "autorizacion_padres_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Certificado de discapacidad",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "certificado_discapacidad_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Orden médica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "orden_medica_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Planilla completada de presupuesto",
+                    "documentacionPredeterminadaId": 1,
+                    "archivo": "planilla_presupuesto_mateo_rios.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Planilla completada de asistencia",
+                    "documentacionPredeterminadaId": 2,
+                    "archivo": "planilla_asistencia_mateo_rios.pdf"
+                }
+            ]
+        }
+    },
+    {
+        "id": 4,
+        "datosPersonales": {
+            "nombre": "Luz",
+            "apellido": "Gómez",
+            "dni": "38912150",
+            "fechaNacimiento": "1989-09-22",
+            "nombreApellidoTutor": "Claudia Ríos",
+            "telefonoTutor": "351-2323232"
+        },
+        "obraSocial": {
+            "obraSocialId": null,
+            "nombre": "PAMI",
+            "numeroAfiliado": "1122334455",
+            "numeroCud": "CUD-734120",
+            "fechaVencimientoCud": "2026-11-15"
+        },
+        "datosTraslado": {
+            "direccionOrigen": "Bv. San Juan 450, Córdoba",
+            "direccionDestino": "Hospital Privado, Córdoba",
+            "horarioIda": "07:30",
+            "horarioHasta": "11:00",
+            "estadoTraslado": "Activo",
+            "requerimientosEspeciales": "Acompañante terapéutico",
+            "diasSemana": [
+                "Martes",
+                "Jueves"
+            ]
+        },
+        "documentacionCompletada": {
+            "obraSocialId": null,
+            "obraSocial": "PAMI",
+            "documentos": [
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Fecha médica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "fecha_medica_luz_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "CUD",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "cud_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Historia clínica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "historia_clinica_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Autorización de padres",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "autorizacion_padres_luz_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Documentación general",
+                    "nombreDocumentacion": "Certificado de discapacidad",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "certificado_discapacidad_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Orden médica",
+                    "documentacionPredeterminadaId": null,
+                    "archivo": "orden_medica_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Planilla completada de presupuesto",
+                    "documentacionPredeterminadaId": 1,
+                    "archivo": "planilla_presupuesto_lucia_gomez.pdf"
+                },
+                {
+                    "grupoDocumentacion": "Específica para obra social",
+                    "nombreDocumentacion": "Planilla completada de asistencia",
+                    "documentacionPredeterminadaId": 2,
+                    "archivo": null
                 }
             ]
         }

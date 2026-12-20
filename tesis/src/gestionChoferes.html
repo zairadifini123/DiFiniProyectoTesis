@@ -129,12 +129,12 @@
 
                 <label class="etiqueta-filtro">
                     <input type="radio" name="filtro-choferes" class="opcion" value="doc por vencer">
-                    Doc. por vencer
+                        Carnet o antecedentes por vencer
                 </label>
 
                 <label class="etiqueta-filtro">
                     <input type="radio" name="filtro-choferes" class="opcion" value="bloqueados/vencidos">
-                    Bloqueados/Vencidos
+                    Carnet o antecedentes Bloqueados/Vencidos
                 </label>
             </fieldset>
 
@@ -145,7 +145,8 @@
                             <th class="celda-principal">Nombre y apellido</th>
                             <th class="celda-principal">Teléfono</th>
                             <th class="celda-principal">Vehículo a utilizar</th>
-                            <th class="celda-principal">Estado documentación</th>
+                            <th class="celda-principal">Estado carnet</th>
+                            <th class="celda-principal">Estado antecedentes penales</th>
                             <th class="celda-principal">Estado operativo</th>
                             <th class="celda-principal">Acciones</th>
                         </tr>
@@ -155,7 +156,7 @@
                         
                     </tbody>
                 </table>
-                <p class="etiqueta-cantidad">Mostrando 0 de  choferes</p>
+                <p class="etiqueta-cantidad">Mostrando 0 de 0 choferes</p>
 
                 <div class="tarjeta">
                     <div class="cabecera-tarjeta">
@@ -163,6 +164,12 @@
                         <div class="campo-individual campo-documentacion-guardada">
                             <select id="choferes" name="choferes" class="campo-combo js-combo-choferes">
                                 <option value="todos">Todos los choferes</option>
+                            </select>
+                        </div>
+                        <div class="campo-individual campo-documentacion-guardada">
+                            <select id="estadoDocumentos" name="estadoDocumentos" class="campo-combo">
+                                <option value="todos">Todos los documentos</option>
+                                <option value="vencidos">Documentos vencidos</option>
                             </select>
                         </div>
                         <div class="seccion-botones seccion-botones-documentacion">
@@ -188,8 +195,10 @@
                     </div>
                 </div>
 
-                <span class="etiqueta-estado etiqueta-estado-pendiente">Atención: el carnet profesional de Marcos Perez vence en 12 días. Revisá su legajo y coordiná la renovación antes de que se bloquee su asignación en recorridos.</span>
-                <span class="etiqueta-estado etiqueta-estado-caducado">Bloqueo operativo: la documentación de Martin Lopez figura vencida (antecedentes penales). El sistema impide asignarlo a hojas de ruta activas hasta que cargues el comprobante vigente.</span>
+                
+                <div id="alertas-estado" class="alertas-estado" aria-live="polite">
+                    <!-- Para las alertas -->
+                </div>
             </section>
         </section>
 

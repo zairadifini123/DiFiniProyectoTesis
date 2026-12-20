@@ -130,7 +130,7 @@
                     <select id="estado-traslado" name="estado-traslado" class="campo-combo">
                         <option value="todos">Todos los estados</option>
                         <option value="activo">Activo</option>
-                        <option value="inactivo">Inactivo</option>
+                        <option value="rechazado">Rechazado</option>
                         <option value="pendiente">Pendiente</option>
                     </select>
                 </div>
@@ -178,22 +178,14 @@
                     </div>
                     
                     <div id="documentacion-guardada" class="documentacion-guardada">
-                        <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Fecha médica - Juan Perez</a>        
-                            <button type="button" class="boton-secundario">Ver archivo</button>
-                        </div>
-                        <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">CUD - Juan Perez</a>
-                            <button type="button" class="boton-secundario">Ver archivo</button>
-                        </div>
-                        <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Historia clínica - Juan Perez</a>
-                            <button type="button" class="boton-secundario">Ver archivo</button>
-                        </div>
+                        
                     </div>
                 </div>
 
-                <span class="etiqueta-estado etiqueta-estado-pendiente">Recordatorio de legajo: el CUD del paciente Juan Perez vence el mes próximo.</span>
+                <div id="alertas-estado" class="alertas-estado" aria-live="polite">
+                    <!-- Para las alertas -->
+                </div>
+                
             </div>
         </section>
 

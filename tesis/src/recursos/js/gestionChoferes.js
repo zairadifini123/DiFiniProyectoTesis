@@ -4,17 +4,19 @@ import "./modulos/inicializarVistaComun.js";
 import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
 import { cargarInicialJson, sincronizarJsonConStorage } from "./modulos/almacenamientoLocal.js";
 import { URL_CHOFERES } from "./config.js";
-import { buscarPorTexto, filtrarPorRadio } from "./modulos/buscadorYFiltros.js";
+import { buscarPorTexto, filtrarPorCombo, filtrarPorRadio } from "./modulos/buscadorYFiltros.js";
 import { rellenarCombos } from "./modulos/rellenarCombos.js";
+import { normalizarTexto, esOpcionTodos } from "./modulos/texto.js";
+import { estaVencida, estadoDocumento, diasHastaVencimiento } from "./modulos/fechasVencimiento.js";
+import { renderizarFilaVaciaTabla, renderizarEtiquetaEstado, crearCeldaAccionesComun } from "./modulos/renderizarTablaComun.js";
+import { renderizarListaDocumentacion } from "./modulos/documentacionGuardada.js";
+import { renderizarAlertasEstado } from "./modulos/alertasEstado.js";
 
 //------------VARIABLES-----------------------
 const seccionesChoferes = ["ver-choferes", "agregar-chofer"];
 const CLAVE_CHOFERES = "choferes";
 let choferesCargados = [];
-
-function normalizarTexto(texto) {
-    return String(texto ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
+let documentacionChoferes = [];
 
 //------------NAVEGACIÓN----------------------
 function inicializarNavegacionChoferes() {
@@ -29,14 +31,12 @@ function inicializarNavegacionChoferes() {
             alternarSecciones(botonAgregar.dataset.seccion || "agregar-chofer", seccionesChoferes);
         });
     }
-
     if (vinculoVolver) {
         vinculoVolver.addEventListener("click", (evento) => {
             evento.preventDefault();
             alternarSecciones(vinculoVolver.dataset.seccion || "ver-choferes", seccionesChoferes);
         });
     }
-
     if (botonCancelar) {
         botonCancelar.addEventListener("click", () => {
             alternarSecciones(botonCancelar.dataset.seccion || "ver-choferes", seccionesChoferes);
@@ -52,98 +52,40 @@ async function cargarDatosChoferes() {
 }
 
 //------------RENDERIZADO TABLA---------------
-function obtenerClaseEstadoDocumentacion(estadoTexto) {
-    const texto = normalizarTexto(estadoTexto);
-
-    if (
-        texto.includes("caduc") ||
-        texto.includes("vencid") ||
-        texto.includes("bloque") ||
-        texto.includes("inactiv") ||
-        texto.includes("baja")
-    ) {
-        return "etiqueta-estado-caducado";
-    }
-    if (
-        texto.includes("vence") ||
-        texto.includes("pendiente") ||
-        texto.includes("por vencer") ||
-        texto.includes("revision")
-    ) {
-        return "etiqueta-estado-pendiente";
-    }
-    return "etiqueta-estado-activo";
-}
-
-function crearCeldaAcciones(chofer) {
-    const celda = document.createElement("td");
-    celda.className = "celda-datos";
-
-    celda.innerHTML = `
-        <div class="acciones-tabla">
-            <button type="button" class="boton-circular" aria-label="Más opciones">
-                <span class="mas-opciones" aria-hidden="true">⋮</span>
-            </button>
-            <div class="menu-opciones" role="menu" hidden>
-                <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">Editar</button>
-                <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">Ver más</button>
-                <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">Eliminar</button>
-            </div>
-        </div>
-    `;
-
-    celda.dataset.idChofer = chofer.id ?? "";
-    return celda;
-}
-
 function renderizarTablaChoferes(choferes) {
     const cuerpoTabla = document.querySelector(".cuerpo-tabla");
     const etiquetaCantidad = document.querySelector(".etiqueta-cantidad");
-
     if (!cuerpoTabla || !Array.isArray(choferes)) return;
 
     cuerpoTabla.innerHTML = "";
 
     if (choferes.length === 0) {
-        cuerpoTabla.innerHTML = `
-            <tr class="filas-datos">
-                <td class="celda-datos" colspan="6" style="text-align: center;">
-                    No se encontraron choferes con los filtros seleccionados.
-                </td>
-            </tr>
-        `;
+        renderizarFilaVaciaTabla(cuerpoTabla, 7, "No se encontraron choferes con los filtros seleccionados.");
     } else {
-        for (let i = 0; i < choferes.length; i++) {
-            const chofer = choferes[i] || {};
-            const datosPersonales = chofer.datosPersonales || {};
-            const datosOperativos = chofer.datosOperativos || {};
-            const documentacion = chofer.documentacion || {};
+        for (const chofer of choferes) {
+            const personal = chofer.datosPersonales || {};
+            const operativos = chofer.datosOperativos || {};
+            const doc = chofer.documentacion || {};
 
-            const nombre = chofer.nombre || datosPersonales.nombre || "";
-            const apellido = chofer.apellido || datosPersonales.apellido || "";
-            const nombreCompleto = `${nombre} ${apellido}`.trim() || "Sin nombre";
-
-            const telefono = chofer.telefono || datosPersonales.telefono || "-";
-            const vehiculo = chofer.vehiculo || datosOperativos.vehiculo || "-";
-            const estadoDocumentacion = chofer.estadoDocumentacion || documentacion.estado || "Vigente";
-            const estadoOperativo = chofer.estadoOperativo || datosOperativos.estadoOperativo || "-";
-            const claseEstado = obtenerClaseEstadoDocumentacion(estadoDocumentacion);
+            const nombreCompleto = `${chofer.nombre || personal.nombre || ""} ${chofer.apellido || personal.apellido || ""}`.trim() || "Sin nombre";
+            const telefono = chofer.telefono || personal.telefono || "-";
+            const vehiculo = chofer.vehiculo || operativos.vehiculo || "-";
+            const carnet = estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion);
+            const antecedentes = estadoDocumento(doc.antecedentesPenales);
+            const estadoOp = chofer.estadoOperativo || operativos.estadoOperativo || "-";
 
             const fila = document.createElement("tr");
             fila.className = "filas-datos";
             fila.dataset.id = chofer.id ?? "";
-
             fila.innerHTML = `
                 <td class="celda-datos">${nombreCompleto}</td>
                 <td class="celda-datos">${telefono}</td>
                 <td class="celda-datos">${vehiculo}</td>
-                <td class="celda-datos">
-                    <span class="etiqueta-estado-tabla ${claseEstado}">${estadoDocumentacion}</span>
-                </td>
-                <td class="celda-datos">${estadoOperativo}</td>
+                <td class="celda-datos">${renderizarEtiquetaEstado(carnet)}</td>
+                <td class="celda-datos">${renderizarEtiquetaEstado(antecedentes)}</td>
+                <td class="celda-datos">${estadoOp}</td>
             `;
-
-            fila.appendChild(crearCeldaAcciones(chofer));
+            fila.appendChild(crearCeldaAccionesComun(chofer.id, "idChofer"));
             cuerpoTabla.appendChild(fila);
         }
     }
@@ -155,89 +97,146 @@ function renderizarTablaChoferes(choferes) {
 
 //------------BUSCADOR Y FILTROS--------------
 function obtenerCamposChofer(chofer) {
-    const datosPersonales = chofer.datosPersonales || {};
-    const datosOperativos = chofer.datosOperativos || {};
-    const nombre = chofer.nombre || datosPersonales.nombre || "";
-    const apellido = chofer.apellido || datosPersonales.apellido || "";
-
+    const personal = chofer.datosPersonales || {};
+    const operativos = chofer.datosOperativos || {};
+    const doc = chofer.documentacion || {};
     return [
-        `${nombre} ${apellido}`,
-        chofer.dni || datosPersonales.dni,
-        chofer.telefono || datosPersonales.telefono,
-        chofer.vehiculo || datosOperativos.vehiculo,
+        `${chofer.nombre || personal.nombre || ""} ${chofer.apellido || personal.apellido || ""}`,
+        chofer.dni || personal.dni,
+        chofer.telefono || personal.telefono,
+        chofer.vehiculo || operativos.vehiculo,
+        estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion),
+        estadoDocumento(doc.antecedentesPenales),
         chofer.estadoDocumentacion,
-        chofer.estadoOperativo || datosOperativos.estadoOperativo
+        chofer.estadoOperativo || operativos.estadoOperativo
     ];
 }
 
 function evaluarFiltroChofer(chofer, valorFiltro) {
-    const estadoDoc = normalizarTexto(chofer.estadoDocumentacion || chofer.documentacion?.estado);
+    const filtro = normalizarTexto(valorFiltro);
+    const doc = chofer.documentacion || {};
+    const carnet = estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion);
+    const antecedentes = estadoDocumento(doc.antecedentesPenales);
     const estadoOp = normalizarTexto(chofer.estadoOperativo || chofer.datosOperativos?.estadoOperativo);
+    const estadoGeneral = normalizarTexto(chofer.estadoDocumentacion || doc.estado);
 
-    if (valorFiltro === "habilitados") {
-        return estadoOp === "activo" && !estadoDoc.includes("caduc") && !estadoDoc.includes("vencid") && !estadoDoc.includes("bloque");
-    }
-    if (valorFiltro === "doc por vencer" || valorFiltro === "doc. por vencer") {
-        return estadoDoc.includes("vence") || estadoDoc.includes("por vencer") || estadoDoc.includes("pendiente");
-    }
-    if (valorFiltro === "bloqueados/vencidos" || valorFiltro === "bloqueados vencidos") {
-        return estadoDoc.includes("caduc") || estadoDoc.includes("vencid") || estadoDoc.includes("bloque") || estadoOp === "inactivo";
-    }
+    if (filtro === "habilitados") return estadoOp === "activo" && carnet !== "Vencido" && antecedentes !== "Vencido";
+    if (filtro.includes("vencer") || filtro.includes("pendiente")) return carnet === "Por vencer" || antecedentes === "Por vencer" || estadoGeneral.includes("vence");
+    if (filtro.includes("bloquead") || filtro.includes("vencid") || filtro.includes("caduc")) return carnet === "Vencido" || antecedentes === "Vencido" || estadoOp === "inactivo";
     return true;
 }
 
 function actualizarTablaChoferes() {
-    const input = document.getElementById("buscador");
-    const texto = input ? input.value : "";
-
+    const texto = document.getElementById("buscador")?.value || "";
     const porFiltro = filtrarPorRadio(choferesCargados, "filtro-choferes", evaluarFiltroChofer);
-    const visibles = buscarPorTexto(porFiltro, texto, obtenerCamposChofer);
-
-    renderizarTablaChoferes(visibles);
+    renderizarTablaChoferes(buscarPorTexto(porFiltro, texto, obtenerCamposChofer));
 }
 
 function inicializarBuscadorYFiltrosChoferes() {
-    const formulario = document.querySelector(".formulario-buscador");
-    const input = document.getElementById("buscador");
-    const radios = document.querySelectorAll('input[name="filtro-choferes"]');
+    document.querySelector(".formulario-buscador")?.addEventListener("submit", (e) => e.preventDefault());
+    document.getElementById("buscador")?.addEventListener("input", actualizarTablaChoferes);
+    for (const radio of document.querySelectorAll('input[name="filtro-choferes"]')) {
+        radio.addEventListener("change", actualizarTablaChoferes);
+    }
+}
 
-    if (formulario) {
-        formulario.addEventListener("submit", (evento) => {
-            evento.preventDefault();
-        });
+//------------ALERTAS DE ESTADO---------------
+function describirAlertaDocumento(nombreDoc, datosDoc, respaldo = "") {
+    const estado = estadoDocumento(datosDoc, respaldo);
+    const dias = diasHastaVencimiento(datosDoc?.fechaVencimiento);
+
+    if (estado === "Vencido") {
+        return { nivel: "caducado", texto: `${nombreDoc} vencido` };
     }
-    if (input) {
-        input.addEventListener("input", actualizarTablaChoferes);
+    if (estado === "Por vencer") {
+        if (typeof dias === "number" && dias >= 0) {
+            return { nivel: "pendiente", texto: `${nombreDoc} vence en ${dias} días` };
+        }
+        return { nivel: "pendiente", texto: `${nombreDoc} por vencer` };
     }
-    for (let i = 0; i < radios.length; i++) {
-        radios[i].addEventListener("change", actualizarTablaChoferes);
+    if (estado === "Sin vencimiento" && datosDoc && !datosDoc.fechaVencimiento) {
+        return { nivel: "pendiente", texto: `${nombreDoc} sin fecha de vencimiento registrada` };
     }
+    return null;
+}
+
+function construirAlertasChoferes(choferes) {
+    const alertas = [];
+
+    for (const chofer of Array.isArray(choferes) ? choferes : []) {
+        const personal = chofer?.datosPersonales || {};
+        const doc = chofer?.documentacion || {};
+        const nombreCompleto = `${chofer?.nombre || personal.nombre || ""} ${chofer?.apellido || personal.apellido || ""}`.trim() || "Sin nombre";
+        const estadoOp = normalizarTexto(chofer?.estadoOperativo || chofer?.datosOperativos?.estadoOperativo);
+
+        const carnetInfo = describirAlertaDocumento("el carnet de conducir", doc.carnetConducir, chofer.estadoDocumentacion);
+        const antecedentesInfo = describirAlertaDocumento("antecedentes penales", doc.antecedentesPenales);
+
+        if (carnetInfo && carnetInfo.nivel === "caducado" && antecedentesInfo && antecedentesInfo.nivel === "caducado") {
+            alertas.push({
+                tipo: "caducado",
+                mensaje: `Bloqueo preventivo: ${nombreCompleto} tiene el carnet de conducir y antecedentes penales vencidos.`
+            });
+        } else {
+            if (carnetInfo) {
+                alertas.push({
+                    tipo: carnetInfo.nivel,
+                    mensaje: carnetInfo.nivel === "caducado"
+                        ? `Bloqueo: ${nombreCompleto} tiene ${carnetInfo.texto}.`
+                        : `Atención: Para ${nombreCompleto}, ${carnetInfo.texto}.`
+                });
+            }
+            if (antecedentesInfo) {
+                alertas.push({
+                    tipo: antecedentesInfo.nivel,
+                    mensaje: antecedentesInfo.nivel === "caducado"
+                        ? `Bloqueo: ${nombreCompleto} tiene ${antecedentesInfo.texto}.`
+                        : `Atención: Para ${nombreCompleto}, ${antecedentesInfo.texto}.`
+                });
+            }
+        }
+
+        for (const extra of Array.isArray(doc.documentacionAdicional) ? doc.documentacionAdicional : []) {
+            const extraInfo = describirAlertaDocumento(extra?.nombre || "Documentación adicional", extra);
+            if (extraInfo) {
+                alertas.push({
+                    tipo: extraInfo.nivel,
+                    mensaje: `Atención: Para ${nombreCompleto}, ${extraInfo.texto}.`
+                });
+            }
+        }
+
+        if (estadoOp === "inactivo") {
+            alertas.push({
+                tipo: "caducado",
+                mensaje: `Aviso: El chofer ${nombreCompleto} se encuentra inactivo.`
+            });
+        }
+    }
+
+    return alertas;
+}
+
+function actualizarAlertasChoferes() {
+    renderizarAlertasEstado("alertas-estado", construirAlertasChoferes(choferesCargados));
 }
 
 //------------ACCIONES------------------------
-function verChofer(chofer) {
-    console.log("Ver chofer:", chofer);
-}
-
-function editarChofer(chofer) {
-    console.log("Editar chofer:", chofer);
-}
-
 function inicializarAccionesChoferes() {
     inicializarAccionesTabla({
         claveAlmacenamiento: CLAVE_CHOFERES,
         dibujarTabla: (listaActualizada) => {
-            if (Array.isArray(listaActualizada)) {
-                choferesCargados = listaActualizada;
-            } else {
-                const guardados = JSON.parse(localStorage.getItem(CLAVE_CHOFERES) || "[]");
-                choferesCargados = Array.isArray(guardados) ? guardados : (guardados.choferes || []);
-            }
+            choferesCargados = Array.isArray(listaActualizada)
+                ? listaActualizada
+                : (JSON.parse(localStorage.getItem(CLAVE_CHOFERES) || "[]").choferes || JSON.parse(localStorage.getItem(CLAVE_CHOFERES) || "[]"));
+            documentacionChoferes = construirDocumentacionChoferes(choferesCargados);
             actualizarComboChoferes();
             actualizarTablaChoferes();
+            actualizarDocumentacionChoferes();
+            actualizarAlertasChoferes();
         },
-        alVer: verChofer,
-        alEditar: editarChofer
+        alVer: (chofer) => console.log("Ver chofer:", chofer),
+        alEditar: (chofer) => console.log("Editar chofer:", chofer)
     });
 }
 
@@ -252,13 +251,99 @@ function actualizarComboChoferes() {
     );
 }
 
+//------------DOCUMENTACIÓN GUARDADA-----------
+function construirDocumentacionChoferes(choferes) {
+    const items = [];
+    for (const chofer of Array.isArray(choferes) ? choferes : []) {
+        const personal = chofer?.datosPersonales || {};
+        const doc = chofer?.documentacion;
+        if (!doc) continue;
+
+        const choferId = String(chofer?.id ?? "");
+        const choferNombre = `${chofer?.nombre || personal.nombre || ""} ${chofer?.apellido || personal.apellido || ""}`.trim();
+
+        const fijos = [
+            { tipo: "carnetConducir", nombre: "Carnet de conducir", datos: doc.carnetConducir, respaldo: chofer.estadoDocumentacion },
+            { tipo: "antecedentesPenales", nombre: "Antecedentes penales", datos: doc.antecedentesPenales },
+            { tipo: "constanciaMonotributo", nombre: "Constancia de monotributo", datos: doc.constanciaMonotributo }
+        ];
+
+        for (const f of fijos) {
+            if (!f.datos?.archivo) continue;
+            const estado = estadoDocumento(f.datos, f.respaldo);
+            items.push({
+                choferId,
+                choferNombre,
+                tipo: f.tipo,
+                nombreDocumentacion: f.nombre,
+                fechaVencimiento: f.datos.fechaVencimiento || null,
+                estaVencido: estado === "Vencido" || estaVencida(f.datos.fechaVencimiento),
+                porVencer: estado === "Por vencer",
+                archivo: f.datos.archivo
+            });
+        }
+
+        for (const extra of Array.isArray(doc.documentacionAdicional) ? doc.documentacionAdicional : []) {
+            if (!extra?.archivo) continue;
+            const estado = estadoDocumento(extra);
+            items.push({
+                choferId,
+                choferNombre,
+                tipo: "documentacionAdicional",
+                nombreDocumentacion: extra.nombre || "Documentación adicional",
+                fechaVencimiento: extra.fechaVencimiento || null,
+                estaVencido: estado === "Vencido" || estaVencida(extra.fechaVencimiento),
+                porVencer: estado === "Por vencer",
+                archivo: extra.archivo
+            });
+        }
+    }
+    return items;
+}
+
+function actualizarDocumentacionChoferes() {
+    const choferSel = document.getElementById("choferes")?.value || "todos";
+    const estadoSel = document.getElementById("estadoDocumentos")?.value || "todos";
+    const texto = document.getElementById("buscador-documentacion")?.value || "";
+
+    const porChofer = esOpcionTodos(choferSel)
+        ? documentacionChoferes
+        : filtrarPorCombo(documentacionChoferes, choferSel, (item) => item.choferNombre);
+
+    let porEstado = porChofer;
+    if (estadoSel === "vencidos") porEstado = porChofer.filter((item) => item.estaVencido);
+    if (estadoSel === "por-vencer" || estadoSel === "por vencer") porEstado = porChofer.filter((item) => item.porVencer);
+
+    const campos = (item) => [item.choferNombre, item.tipo, item.nombreDocumentacion, item.fechaVencimiento, item.archivo];
+    const visibles = buscarPorTexto(porEstado, texto, campos);
+
+    renderizarListaDocumentacion(
+        "documentacion-guardada",
+        visibles,
+        (item) => `${item.nombreDocumentacion} - ${item.choferNombre}`
+    );
+}
+
+function inicializarFiltrosDocumentacionChoferes() {
+    for (const id of ["choferes", "estadoDocumentos", "buscador-documentacion"]) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        el.addEventListener(id === "buscador-documentacion" ? "input" : "change", actualizarDocumentacionChoferes);
+    }
+}
+
 //------------INICIALIZACIÓN------------------
 document.addEventListener("DOMContentLoaded", async () => {
     inicializarNavegacionChoferes();
     inicializarAccionesChoferes();
     inicializarBuscadorYFiltrosChoferes();
+    inicializarFiltrosDocumentacionChoferes();
 
     choferesCargados = await cargarDatosChoferes();
+    documentacionChoferes = construirDocumentacionChoferes(choferesCargados);
+
     actualizarComboChoferes();
     actualizarTablaChoferes();
+    actualizarDocumentacionChoferes();
+    actualizarAlertasChoferes();
 });

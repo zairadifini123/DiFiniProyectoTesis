@@ -130,12 +130,12 @@
                         
                     <label class="etiqueta-filtro">
                         <input type="radio" name="filtro-vehiculos" class="opcion" value="doc por vencer"> 
-                        Doc. por vencer
+                        ITV o seguro por vencer
                     </label>
 
                     <label class="etiqueta-filtro">
                         <input type="radio" name="filtro-vehiculos" class="opcion" value="bloqueados/vencidos"> 
-                        Bloqueados/Vencidos
+                        ITV o seguro Bloqueados/Vencidos
                     </label>
             </fieldset>
 
@@ -199,8 +199,10 @@
                     </div>
                 </div>
 
-                <span class="etiqueta-estado etiqueta-estado-pendiente">Atención: La ITV/VTV de la unidad AF 412 RT vence en 10 días.</span>
-                <span class="etiqueta-estado etiqueta-estado-caducado">Bloqueo preventivo: La unidad AF 488 KL tiene la ITV y el seguro vencida y no puede asignarse a recorridos hasta renovarla.</span>
+                <div id="alertas-estado" class="alertas-estado" aria-live="polite">
+                    <!-- Para las alertas -->
+                </div>
+                
             </section>
         </section>
 
