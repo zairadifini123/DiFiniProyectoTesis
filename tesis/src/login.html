@@ -18,37 +18,32 @@
             </div>
 
             <section class="tarjeta-interior-sesion">
-                <form id="formulario-roles" class="formulario">
+                <form id="formulario-sesion" class="formulario" novalidate>
                     <div class="campos-formulario">
                         <div class="campo-individual">
                             <label for="nombre-usuario" class="etiqueta-formulario">Nombre de usuario</label>
-                            <input type="text" id="nombre-usuario" name="nombre-usuario" class="campo-texto">
+                            <input type="text" id="nombre-usuario" name="nombre-usuario" class="campo-texto" required>
+                            <div class="mensaje-error" id="error-usuario" role="alert"></div>
                         </div>
 
                         <div class="campo-individual">
                             <label for="contrasena-sesion" class="etiqueta-formulario">Contraseña</label>
-                            <input type="password" id="contrasena-sesion" name="contrasena-sesion" class="campo-contrasena">
-                        </div>
-
-                        <div class="campo-individual">
-                            <label for="rol-prueba" class="etiqueta-formulario">Rol de prueba (sin BD)</label>
-                            <select id="rol-prueba" name="rol-prueba" class="campo-combo">
-                                <option value="operativo">Operativo</option>
-                                <option value="administrativo">Administrativo</option>
-                                <option value="chofer">Chofer</option>
-                            </select>
+                            <input type="password" id="contrasena-sesion" name="contrasena-sesion" class="campo-contrasena" required>
+                            <div class="mensaje-error" id="error-contrasena" role="alert"></div>
                         </div>
                     </div>
 
+                    <div class="mensaje-error" id="error-general" role="alert"></div>
+
                     <div class="seccion-botones">
-                        <a href="index.html" id="boton-inicio-sesion" class="boton-primario boton-inicio-sesion">
+                        <button type="submit" id="boton-inicio-sesion" class="boton-primario boton-inicio-sesion">
                             Iniciar sesión
-                        </a>
+                        </button>
                     </div>
                 </form>
             </section> 
         </section>
     </main>   
-    <script src="./recursos/js/login.js"></script>
+    <script type="module" src="./recursos/js/login.js"></script>
 </body>
 </html>

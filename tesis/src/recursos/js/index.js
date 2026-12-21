@@ -1,254 +1,135 @@
 //------IMPORTACIONES--------
-import { alternarSecciones, actualizarEstadoBotones } from "./modulos/navegacionSecciones.js";
-import "./modulos/inicializarVistaComun.js";
-import { aplicarFiltroRoles } from "./modulos/filtrosRoles.js";
-import { cargarInicialJson, sincronizarJsonConStorage } from "./modulos/almacenamientoLocal.js";
-import { URL_CHOFERES, URL_USUARIOS } from "./config.js";
-import { rellenarCombos } from "./modulos/rellenarCombos.js";
-import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
+import { obtenerSesionActual } from "./modulos/inicializarVistaComun.js";
+import { cargarInicialJson, guardarEnStorage } from "./modulos/almacenamientoLocal.js";
+import { capitalizarTexto } from "./modulos/texto.js";
+import { URL_USUARIOS } from "./config.js";
 
 //------------VARIABLES-----------------------
-const seccionesIndex = ["mi-cuenta", "usuarios-y-permisos"];
-const botonesIndex = ".subpestanas [data-seccion]";
-const CLAVE_CHOFERES = "choferes";
 const CLAVE_USUARIOS = "usuarios";
+const CLAVE_SESION = "sesionActual";
 let usuariosCargados = [];
 
-function normalizarTexto(texto) {
-    return String(texto ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-
-//------------NAVEGACIÓN----------------------
-function mostrarSeccionIndex(idSeccionActiva) {
-    alternarSecciones(idSeccionActiva, seccionesIndex);
-    actualizarEstadoBotones(botonesIndex, idSeccionActiva);
-    aplicarFiltroRoles();
-}
-
-function inicializarNavegacionIndex() {
-    mostrarSeccionIndex("mi-cuenta");
-
-    const botonesSeccion = document.querySelectorAll(botonesIndex);
-    for (let i = 0; i < botonesSeccion.length; i++) {
-        botonesSeccion[i].addEventListener("click", () => {
-            if (botonesSeccion[i].dataset.seccion) {
-                mostrarSeccionIndex(botonesSeccion[i].dataset.seccion);
-            }
-        });
-    }
-}
-
-//------------CARGA DE DATOS------------------
-async function cargarDatosChoferes() {
-    await cargarInicialJson(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
-    const choferes = await sincronizarJsonConStorage(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
-    return Array.isArray(choferes) ? choferes : [];
-}
-
+//Obtiene los datos cargados en el json de usuarios
 async function cargarDatosUsuarios() {
-    await cargarInicialJson(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
-    const usuarios = await sincronizarJsonConStorage(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
+    const usuarios = await cargarInicialJson(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
     return Array.isArray(usuarios) ? usuarios : [];
 }
 
-//------------RENDERIZADO TABLA CUENTAS-------
-function obtenerClaseEstadoUsuario(estadoTexto) {
-    const texto = normalizarTexto(estadoTexto);
+//Busca y devuelve los datos completos del usuario que tiene la sesión iniciada
+function obtenerUsuarioActivo() {
+    const sesion = obtenerSesionActual();
+    if (!sesion) return null;
 
-    if (texto.includes("inactiv") || texto.includes("bloque") || texto.includes("baja")) {
-        return "etiqueta-estado-caducado";
-    }
-    if (texto.includes("pend")) {
-        return "etiqueta-estado-pendiente";
-    }
-    return "etiqueta-estado-activo";
+    return usuariosCargados.find((u) => Number(u.id) === Number(sesion.id)) || sesion;
 }
 
-function crearCeldaAcciones(usuario) {
-    const celda = document.createElement("td");
-    celda.className = "celda-datos";
+//Rellena las etiquetas de la tarjeta con los datos de la sesion encontrada
+function rellenarDatosMiSesion() {
+    const usuario = obtenerUsuarioActivo();
+    if (!usuario) return;
 
-    celda.innerHTML = `
-        <div class="acciones-tabla">
-            <button type="button" class="boton-circular" aria-label="Más opciones">
-                <span class="mas-opciones" aria-hidden="true">⋮</span>
-            </button>
-            <div class="menu-opciones" role="menu" hidden>
-                <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">Editar</button>
-                <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">Ver más</button>
-                <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">Eliminar</button>
-            </div>
-        </div>
-    `;
+    const datoNombre = document.getElementById("dato-nombre-completo");
+    const datoRol = document.getElementById("dato-rol-asignado");
+    const datoUsuario = document.getElementById("dato-nombre-usuario");
+    const datoContrasena = document.getElementById("dato-contrasena");
 
-    celda.dataset.idUsuario = usuario.id ?? "";
-    return celda;
+    const editableNombre = document.getElementById("editable-nombre-completo");
+    const editableUsuario = document.getElementById("editable-nombre-usuario");
+    const editableContrasena = document.getElementById("editable-contrasena");
+
+    if (datoNombre) datoNombre.textContent = usuario.nombreCompleto || "";
+    if (datoRol) datoRol.textContent = capitalizarTexto(usuario.rol);
+    if (datoUsuario) datoUsuario.textContent = usuario.nombreUsuario || "";
+    if (datoContrasena) {
+        const largo = (usuario.contrasena || "").length || 8;
+        datoContrasena.textContent = "•".repeat(largo);
+    }
+
+    if (editableNombre) editableNombre.value = usuario.nombreCompleto || "";
+    if (editableUsuario) editableUsuario.value = usuario.nombreUsuario || "";
+    if (editableContrasena) editableContrasena.value = usuario.contrasena || "";
 }
 
-function renderizarTablaUsuarios(usuarios) {
-    const cuerpoTabla = document.querySelector("#usuarios-y-permisos .cuerpo-tabla");
-    if (!cuerpoTabla || !Array.isArray(usuarios)) return;
+//LAPIZ DE EDICION: Cambia la tarjeta entre el modo de solo lectura (las etiquetas) y el modo edición (los campos de input que estaban ocultos)
+function alternarModoEdicion(enEdicion) {
+    const camposPares = [
+        ["dato-nombre-completo", "editable-nombre-completo"],
+        ["dato-nombre-usuario", "editable-nombre-usuario"],
+        ["dato-contrasena", "editable-contrasena"],
+    ];
 
-    cuerpoTabla.innerHTML = "";
+    for (let i = 0; i < camposPares.length; i++) {
+        const vistaTexto = document.getElementById(camposPares[i][0]);
+        const campoEditable = document.getElementById(camposPares[i][1]);
 
-    if (usuarios.length === 0) {
-        cuerpoTabla.innerHTML = `
-            <tr class="filas-datos">
-                <td class="celda-datos" colspan="5" style="text-align: center;">
-                    No hay cuentas registradas.
-                </td>
-            </tr>
-        `;
-        return;
+        if (vistaTexto) vistaTexto.hidden = enEdicion;
+        if (campoEditable) campoEditable.hidden = !enEdicion;
     }
 
-    for (let i = 0; i < usuarios.length; i++) {
-        const usuario = usuarios[i] || {};
-        const fila = document.createElement("tr");
-        fila.className = "filas-datos";
-        fila.dataset.id = usuario.id ?? "";
+    const botonesEdicion = document.getElementById("botones-edicion");
+    const botonEditar = document.getElementById("boton-editar-datos");
 
-        const nombreCompleto = usuario.nombreCompleto || usuario.nombre || "";
-        const nombreUsuario = usuario.nombreUsuario || usuario.usuario || "";
-        const rol = usuario.rol || "";
-        const estado = usuario.estado || "Activo";
-        const claseEstado = obtenerClaseEstadoUsuario(estado);
-
-        fila.innerHTML = `
-            <td class="celda-datos">${nombreCompleto}</td>
-            <td class="celda-datos">${nombreUsuario}</td>
-            <td class="celda-datos">${rol}</td>
-            <td class="celda-datos">
-                <span class="etiqueta-estado-tabla ${claseEstado}">${estado}</span>
-            </td>
-        `;
-
-        fila.appendChild(crearCeldaAcciones(usuario));
-        cuerpoTabla.appendChild(fila);
-    }
+    if (botonesEdicion) botonesEdicion.hidden = !enEdicion;
+    if (botonEditar) botonEditar.hidden = enEdicion;
 }
 
-//------------FORMULARIO Y COMBOS-------------
-function alternarCampoChoferPorRol() {
-    const selectRol = document.getElementById("rol-sistema");
-    const selectChofer = document.getElementById("seleccionar-chofer");
-    const contenedorChofer = selectChofer ? selectChofer.closest(".campo-individual") : null;
+//GUARDAR: Guarda los datos editados
+function guardarCambiosMiSesion() {
+    const sesion = obtenerSesionActual();
+    if (!sesion) return;
 
-    if (!selectRol || !selectChofer || !contenedorChofer) return;
+    const nuevoNombre = (document.getElementById("editable-nombre-completo")?.value || "").trim();
+    const nuevoUsuario = (document.getElementById("editable-nombre-usuario")?.value || "").trim().toLowerCase();
+    const nuevaContrasena = (document.getElementById("editable-contrasena")?.value || "").trim();
 
-    const esChofer = normalizarTexto(selectRol.value) === "chofer";
-    contenedorChofer.hidden = !esChofer;
-    selectChofer.required = esChofer;
+    if (!nuevoNombre || !nuevoUsuario || !nuevaContrasena) return;
 
-    if (!esChofer) {
-        selectChofer.value = "";
+    const indice = usuariosCargados.findIndex((u) => Number(u.id) === Number(sesion.id));
+    if (indice !== -1) {
+        usuariosCargados[indice].nombreCompleto = nuevoNombre;
+        usuariosCargados[indice].nombreUsuario = nuevoUsuario;
+        usuariosCargados[indice].contrasena = nuevaContrasena;
+
+        guardarEnStorage(CLAVE_USUARIOS, usuariosCargados);
     }
+
+    sesion.nombreCompleto = nuevoNombre;
+    sesion.nombreUsuario = nuevoUsuario;
+    sessionStorage.setItem(CLAVE_SESION, JSON.stringify(sesion));
+
+    rellenarDatosMiSesion();
+    alternarModoEdicion(false);
 }
 
-async function inicializarFormularioUsuarios() {
-    const choferes = await cargarDatosChoferes();
+//Conecta los eventos de clic de los tres botones de la tarjeta "Mi datos de sesión"
+function inicializarEdicionMiSesion() {
+    const botonEditar = document.getElementById("boton-editar-datos");
+    const botonCancelar = document.getElementById("boton-cancelar-edicion");
+    const botonGuardar = document.getElementById("boton-guardar-edicion");
 
-    rellenarCombos(
-        "#seleccionar-chofer, .js-combo-choferes",
-        choferes,
-        (ch) => `${ch.nombre || ch.datosPersonales?.nombre || ""} ${ch.apellido || ch.datosPersonales?.apellido || ""}`.trim(),
-        "Seleccionar chofer",
-        ""
-    );
-
-    const formulario = document.getElementById("formulario-roles");
-    const selectRol = document.getElementById("rol-sistema");
-    const selectChofer = document.getElementById("seleccionar-chofer");
-    const inputNombre = document.getElementById("nombre-completo");
-    const inputUsuario = document.getElementById("nombre-usuario");
-    const inputContrasena = document.getElementById("contrasena-inicial");
-    const selectEstado = document.getElementById("estado-cuenta");
-    const botonCancelar = document.getElementById("boton-cancelar-cuenta");
-
-    if (selectRol) {
-        selectRol.addEventListener("change", alternarCampoChoferPorRol);
-        alternarCampoChoferPorRol();
-    }
-
-    if (selectChofer) {
-        selectChofer.addEventListener("change", () => {
-            const nombreSeleccionado = selectChofer.value;
-            if (!nombreSeleccionado) return;
-
-            if (inputNombre) inputNombre.value = nombreSeleccionado;
-            if (inputUsuario) {
-                inputUsuario.value = normalizarTexto(nombreSeleccionado).replace(/\s+/g, "");
-            }
+    if (botonEditar) {
+        botonEditar.addEventListener("click", () => {
+            rellenarDatosMiSesion();
+            alternarModoEdicion(true);
+            document.getElementById("editable-nombre-completo")?.focus();
         });
     }
 
-    if (botonCancelar && formulario) {
+    if (botonCancelar) {
         botonCancelar.addEventListener("click", () => {
-            formulario.reset();
-            alternarCampoChoferPorRol();
+            rellenarDatosMiSesion();
+            alternarModoEdicion(false);
         });
     }
 
-    if (formulario) {
-        formulario.addEventListener("submit", (evento) => {
-            evento.preventDefault();
-
-            const rolTexto = selectRol?.value === "chofer" ? "Chofer" : (selectRol?.value || "");
-            const nuevoId = usuariosCargados.length > 0
-                ? Math.max(...usuariosCargados.map((u) => Number(u.id) || 0)) + 1
-                : 1;
-
-            const nuevoUsuario = {
-                id: nuevoId,
-                nombreCompleto: (inputNombre?.value || "").trim(),
-                nombreUsuario: (inputUsuario?.value || "").trim(),
-                contrasena: inputContrasena?.value || "",
-                rol: rolTexto,
-                estado: selectEstado?.value || "Activo"
-            };
-
-            usuariosCargados.push(nuevoUsuario);
-            localStorage.setItem(CLAVE_USUARIOS, JSON.stringify(usuariosCargados));
-
-            renderizarTablaUsuarios(usuariosCargados);
-            formulario.reset();
-            alternarCampoChoferPorRol();
-        });
+    if (botonGuardar) {
+        botonGuardar.addEventListener("click", guardarCambiosMiSesion);
     }
-}
-
-//------------ACCIONES TABLA------------------
-function verUsuario(usuario) {
-    console.log("Ver usuario:", usuario);
-}
-
-function editarUsuario(usuario) {
-    console.log("Editar usuario:", usuario);
-}
-
-function inicializarAccionesUsuarios() {
-    inicializarAccionesTabla({
-        claveAlmacenamiento: CLAVE_USUARIOS,
-        dibujarTabla: (listaActualizada) => {
-            if (Array.isArray(listaActualizada)) {
-                usuariosCargados = listaActualizada;
-            } else {
-                const guardados = JSON.parse(localStorage.getItem(CLAVE_USUARIOS) || "[]");
-                usuariosCargados = Array.isArray(guardados) ? guardados : (guardados.usuarios || []);
-            }
-            renderizarTablaUsuarios(usuariosCargados);
-        },
-        alVer: verUsuario,
-        alEditar: editarUsuario
-    });
 }
 
 //------------INICIALIZACIÓN------------------
 document.addEventListener("DOMContentLoaded", async () => {
-    inicializarNavegacionIndex();
-    inicializarAccionesUsuarios();
-    await inicializarFormularioUsuarios();
-
     usuariosCargados = await cargarDatosUsuarios();
-    renderizarTablaUsuarios(usuariosCargados);
+    rellenarDatosMiSesion();
+    inicializarEdicionMiSesion();
 });

@@ -3,7 +3,8 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
-    align-items: start;
+    align-items: stretch;
+    margin-bottom: 25px;
 }
 
 .parte-superior .tarjeta {
@@ -11,6 +12,12 @@
 }
 
 /*-------------Grupos de campos---------------*/
+.campos-formulario-general {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
 .campos-formulario-correo-electronico {
     display: grid;
     grid-template-columns: 1fr;
@@ -23,10 +30,10 @@
     gap: 16px;
 }
 
-.campos-formulario-opciones .campos-formulario {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+.campos-formulario-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .campos-formulario-documentacion {
@@ -35,7 +42,13 @@
     gap: 16px;
 }
 
-.campos-formulario {
+#formulario-documentacion-requerida-general .campos-formulario {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+}
+
+.tarjetas-documentacion .campos-formulario {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
@@ -48,8 +61,7 @@
     flex-wrap: wrap;
     gap: 10px 12px;
     align-items: center;
-    border-radius: 32px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
 }
 
 .opcion-radio {
@@ -60,7 +72,7 @@
     border-radius: 32px;
     border: 2px solid var(--color-principal);
     background-color: #848383;
-    color: var(--texto-principal);
+    color: var(--color-claro);
     font-size: 13px;
     font-weight: bold;
     cursor: pointer;
@@ -73,6 +85,7 @@
 
 .opcion-radio:has(.campo-radio:checked) {
     background-color: var(--opcion-activa-presentacion-documentacion);
+    color: var(--texto-principal);
     border-color: var(--color-principal);
 }
 
@@ -80,11 +93,8 @@
     width: 16px;
     height: 16px;
     margin: 0;
-    border-radius: 50%;
-    background-color: var(--color-claro);
-    border: none;
+    accent-color: var(--color-principal);
     flex-shrink: 0;
-    display: grid;
 }
 
 /*-------------Documentación requerida obra social---------------*/
@@ -95,20 +105,26 @@
     border-radius: 26px;
     padding: 20px;
     margin-top: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 20px;
 }
 
 .subdescripcion-seccion {
     margin-top: 0;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .titulo-contenedor-documentacion {
     margin-top: 0;
-    margin-bottom: 3px;
-    font-size: 22px;
+    margin-bottom: 6px;
+    font-size: 20px;
     font-weight: bold;
     color: #8d0909f5;
+}
+
+.tarjetas-documentacion {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
 .tarjeta-documentacion {
@@ -116,19 +132,13 @@
     background-color: var(--color-secciones);
     border: 3px solid #8d0909f5;
     border-radius: 26px;
-    padding: 15px;
-    margin-bottom: 25px;
+    padding: 15px 18px;
+    margin-bottom: 16px;
     box-shadow: 4px 5px 12px #565656;
 }
 
-.seccion-botones {
-    margin-top: 0;
-    margin-bottom: 3px;
-}
-
-.boton-contorno {
-    margin-top: 0;
-    margin-bottom: 15px;
+.tarjetas-documentacion .tarjeta-documentacion {
+    margin-bottom: 0;
 }
 
 /*-------------Responsivo obra social---------------*/
@@ -138,7 +148,7 @@
         gap: 16px;
     }
 
-    .campos-formulario {
+    .tarjetas-documentacion .campos-formulario {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -146,9 +156,8 @@
 @media (max-width: 768px) {
     .campos-formulario-correo-electronico,
     .campos-formulario-pagina-web,
-    .campos-formulario-opciones .campos-formulario,
     .campos-formulario-documentacion,
-    .campos-formulario {
+    .tarjetas-documentacion .campos-formulario {
         grid-template-columns: 1fr;
         gap: 12px;
     }

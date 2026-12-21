@@ -83,6 +83,32 @@
         },
         "documentacionAdicional": []
       }
+    },
+    {
+      "id": 4,
+      "nombre": "Lucas",
+      "apellido": "Fernandez",
+      "telefono": "3516789012",
+      "dni": "34120876",
+      "domicilio": "Av. Rafael Núñez 4120, Córdoba",
+      "vehiculo": "Propio de la empresa",
+      "estadoOperativo": "Activo",
+      "estadoDocumentacion": "Vigente",
+      "observaciones": "Disponible turno mañana y tarde. Zona Norte.",
+      "documentacion": {
+        "carnetConducir": {
+          "fechaVencimiento": "2028-04-18",
+          "archivo": "carnet_lucas_fernandez.pdf"
+        },
+        "antecedentesPenales": {
+          "fechaVencimiento": "2027-09-30",
+          "archivo": "antecedentes_lucas_fernandez.pdf"
+        },
+        "constanciaMonotributo": {
+          "archivo": "monotributo_lucas_fernandez.pdf"
+        },
+        "documentacionAdicional": []
+      }
     }
   ],
   "documentacionGuardada": [

@@ -4,8 +4,8 @@
             "id": 1,
             "nombreCompleto": "Paula Moyano",
             "nombreUsuario": "paulamoyano",
-            "contrasena": "ope123",
-            "rol": "Operativo",
+            "contrasena": "add123",
+            "rol": "administrador",
             "estado": "Activo",
             "choferId": null
         },
@@ -44,6 +44,15 @@
             "rol": "Chofer",
             "estado": "Inactivo",
             "choferId": 3
+        },
+        {
+            "id": 6,
+            "nombreCompleto": "Jose Ramirez",
+            "nombreUsuario": "joseramirez",
+            "contrasena": "cho123",
+            "rol": "chofer",
+            "estado": "Activo",
+            "choferId": null
         }
     ]
 }

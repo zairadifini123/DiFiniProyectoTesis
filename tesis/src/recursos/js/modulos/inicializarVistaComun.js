@@ -1,15 +1,36 @@
 import { aplicarFiltroRoles } from "./filtrosRoles.js";
 
-// Manejo de roles de usuario
-function obtenerRolActual() {
-    const rolGuardado = sessionStorage.getItem("rolUsuario");
-    if (rolGuardado) {
-        document.body.dataset.vista = rolGuardado;
-    }
-    return document.body.dataset.vista;
+const CLAVE_SESION = "sesionActual";
+const PAGINA_LOGIN = "./login.html";
+
+export function obtenerSesionActual() {
+    const textoSesion = sessionStorage.getItem(CLAVE_SESION);
+    if (!textoSesion) return null;
+    return JSON.parse(textoSesion);
+}
+
+export function cerrarSesion() {
+    sessionStorage.removeItem(CLAVE_SESION);
+    sessionStorage.removeItem("rolUsuario");
+    window.location.href = PAGINA_LOGIN;
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-    const rolActivo = obtenerRolActual();
-    aplicarFiltroRoles(rolActivo);
+    const sesion = obtenerSesionActual();
+
+    if (!sesion) {
+        window.location.href = PAGINA_LOGIN;
+        return;
+    }
+
+    document.body.dataset.vista = sesion.rol;
+    aplicarFiltroRoles(sesion.rol);
+
+    const botonCerrarSesion = document.getElementById("boton-cerrar-sesion");
+    if (botonCerrarSesion) {
+        botonCerrarSesion.addEventListener("click", (evento) => {
+            evento.preventDefault();
+            cerrarSesion();
+        });
+    }
 });

@@ -4,7 +4,7 @@
         "tipoFicha": "Ficha propia de la empresa",
         "grupoDocumentacion": "Específica para obra social",
         "nombreDocumentacion": "Planilla de presupuesto predeterminada",
-        "archivo": "./recursos/enlaces/planillaPresupuestoPredeterminada.pdf"
+        "archivo": "planillaPresupuestoPredeterminado.pdf"
     },
     {
         "id": 2,
@@ -12,5 +12,12 @@
         "grupoDocumentacion": "Específica para obra social",
         "nombreDocumentacion": "Planilla de asistencia predeterminada",
         "archivo": "./recursos/enlaces/planillaAsistenciaPredeterminada.pdf"
+    },
+    {
+        "id": 3,
+        "tipoFicha": "Ficha propia de la empresa",
+        "grupoDocumentacion": "Específica para obra social",
+        "nombreDocumentacion": "Planilla de ficha medica predeterminada",
+        "archivo": "planillaFichaMedicaPredeterminada.pdf"
     }
 ]

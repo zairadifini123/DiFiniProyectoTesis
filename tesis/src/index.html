@@ -9,7 +9,7 @@
 </head>
 
 <!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
-<body class="pagina-principal" data-vista="operativo">
+<body class="pagina-principal" data-vista="administrador">
     <header class="encabezado-principal">
         <!-- Espacio del logo -->
         <a href="./index.html" aria-label="Ir al inicio">
@@ -22,39 +22,39 @@
             <nav class="vinculos">
 
                <!-- TODOS-->
-                <a href="./index.html" class="vinculo-activo" data-role="operativo,administrativo,chofer">
+                <a href="./index.html" class="vinculo-activo" data-role="administrador,administrativo,chofer">
                     <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
                     <span class="texto-menu">Mi cuenta</span>
                 </a>
 
                 <!-- SOLO OPERATIVO-->
-                <a href="./panelGestion.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./panelGestion.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
                     <span class="texto-menu">Panel de gestión</span>
                 </a>
-                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
                     <span class="texto-menu">Calcular presupuesto</span>
                 </a>
-                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
                     <span class="texto-menu">Armado de recorridos</span>
                 </a>
-                <a href="./facturacion.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./facturacion.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
                     <span class="texto-menu">Facturación</span>
                 </a>
 
                 <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
-                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="administrador,administrativo">
                     <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
                     <span class="texto-menu">Ver ingresos</span>
                 </a>
-                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="administrador,administrativo">
                     <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
                     <span class="texto-menu">Gastos y pagos</span>
                 </a>
-                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="administrador,administrativo">
                     <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
                     <span class="texto-menu">Alertas y reportes</span>
                 </a>
@@ -104,9 +104,9 @@
                 </a>
             </div>
 
-            <!-- Secciones de mi cuenta que solo ve operativo-->
+            <!-- Secciones de mi cuenta que solo ve admin-->
             <!-- BOTONES DE LAS SUBSECCIONES-->
-            <div class="subpestanas" data-role="operativo">
+            <div class="subpestanas" data-role="administrador">
                 <button type="button" id="btn-mi-cuenta" class="boton-primario" data-seccion="mi-cuenta" aria-label="Mi cuenta">
                     Mi cuenta
                 </button>
@@ -116,10 +116,10 @@
             </div>
 
             <!-- Datos de usuario (Lo ven todos) -->
-            <section class="tarjeta" data-role="operativo,administrativo,chofer">
+            <section class="tarjeta" data-role="administrador,administrativo,chofer">
                 <div class="cabecera-tarjeta">
                     <h2 class="titulo-seccion">Mi datos de sesión</h2>
-                    <button type="button" id="boton-editar-datos" class="boton-imagen" data-role="operativo,chofer,administrativo" aria-label="Editar datos de sesión">
+                    <button type="button" id="boton-editar-datos" class="boton-imagen" data-role="administrador,chofer,administrativo" aria-label="Editar datos de sesión">
                         <img src="./recursos/imagenes/icono-lapiz.png" alt="lapiz de edicion" class="icono-lapiz">
                     </button>
                 </div>
@@ -147,15 +147,15 @@
                     </div>
                     <!-- Botones que se van a mostrar solo al editar -->
                     <div class="seccion-botones" id="botones-edicion" hidden>
-                        <button type="button" id="boton-cancelar-edicion" class="boton-secundario">Cancelar</button>
                         <button type="button" id="boton-guardar-edicion" class="boton-primario">Guardar</button>
+                        <button type="button" id="boton-cancelar-edicion" class="boton-secundario">Cancelar</button>
                     </div>
                 </div>
             </section>
 
-            <!-- Solo lo ve operativo -->
-            <section class="tarjeta" data-role="operativo">
-                <h2 class="titulo-seccion">Documentación predeterminada</h2>
+            <!-- Solo lo ve admin -->
+            <section class="tarjeta" data-role="administrador">
+                <h2 class="titulo-seccion">Documentación predeterminada de la empresa</h2>
                 <p class="subdescripcion-seccion">Ingresa documentación extra que necesites guardar</p>
 
                 <!-- Formulario para agregar documentación -->
@@ -163,14 +163,6 @@
                     <div id="contenedor-filas-documentacion" class="contenedor-filas-documentacion">
 
                         <div class="campos-formulario">
-                            <div class="campo-individual">
-                                <label for="tipo-ficha" class="etiqueta-formulario">Tipo de ficha</label>
-                                <select id="tipo-ficha" name="tipo-ficha" class="campo-combo" required>
-                                    <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
-                                    <option value="ficha-obra-social">Ficha de obra social</option>
-                                </select>
-                            </div>
-
                             <div class="campo-individual">
                                 <label for="nombre-documentacion" class="etiqueta-formulario">Nombre de la documentación</label>
                                 <input type="text" id="nombre-documentacion" name="nombre-documentacion" class="campo-texto" placeholder="ej: Ficha asistencia OSDE, etc" required>
@@ -195,21 +187,14 @@
 
                 <!-- Donde se van a mostrar los archivos reales, ahora hay de prueba -->
                 <div id="documentacion-guardada" class="documentacion-guardada">
-                    <div class="item-documentacion">
-                        <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">Planilla de presupuesto predeterminada</a>        
-                        <button type="button" class="boton-secundario">Borrar</button>
-                    </div>
-                    <div class="item-documentacion">
-                        <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">Planilla de asistencia predeterminada</a>
-                        <button type="button" class="boton-secundario">Borrar</button>
-                    </div>
+                    
                 </div>
             </section>
         </section>
 
 
 
-        <section id="usuarios-y-permisos" data-role="operativo" hidden>
+        <section id="usuarios-y-permisos" data-role="administrador" hidden>
             <div class="cabecera-principal"> 
                 <h1 class="titulo-principal">Usuarios y permisos</h1>
                 <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-secundario">
@@ -218,7 +203,7 @@
 
             <!-- Secciones de mi cuenta que solo ve operativo-->
             <!-- BOTONES DE LAS SUBSECCIONES-->
-            <div class="subpestanas" data-role="operativo">
+            <div class="subpestanas" data-role="administrador">
                 <button type="button" id="btn-mi-cuenta-permisos" class="boton-contorno" data-seccion="mi-cuenta" aria-label="Mi cuenta">
                     Mi cuenta
                 </button>
@@ -227,7 +212,7 @@
                 </button>
             </div>
 
-            <section class="tarjeta" data-role="operativo">
+            <section class="tarjeta" data-role="administrador">
                 <h2 class="titulo-seccion">Crear/Asignar cuenta de acceso</h2>
 
                 <!-- Formulario para asignar roles -->
@@ -283,7 +268,7 @@
                 </form>
             </section>
 
-            <section class="tarjeta" data-role="operativo">
+            <section class="tarjeta" data-role="administrador">
                 <h2 class="titulo-seccion">Cuentas registradas</h2>
 
                 <table class="tabla">
@@ -299,115 +284,13 @@
                     </thead>
 
                     <tbody class="cuerpo-tabla">
-                        <tr class="filas-datos">
-                            <td class="celda-datos">Paula Moyano</td>
-                            <td class="celda-datos">paulamoyano</td>
-                            <td class="celda-datos">Operativo</td>
-                            <td class="celda-datos">Activo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <!-- Las opciones que aparecerian al apretar el boton de ⋮ -->
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr class="filas-datos">
-                            <td class="celda-datos">Javier Gonzalez</td>
-                            <td class="celda-datos">javiergonzalez</td>
-                            <td class="celda-datos">Administrativo</td>
-                            <td class="celda-datos">Activo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr class="filas-datos">
-                            <td class="celda-datos">Jose Perez</td>
-                            <td class="celda-datos">joseperez</td>
-                            <td class="celda-datos">Chofer</td>
-                            <td class="celda-datos">Activo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr class="filas-datos">
-                            <td class="celda-datos">Marcos Lopez</td>
-                            <td class="celda-datos">marcoslopez</td>
-                            <td class="celda-datos">Chofer</td>
-                            <td class="celda-datos">Activo</td>
-                            <td class="celda-datos">
-                                <div class="acciones-tabla">
-                                    <button type="button" class="boton-circular" aria-label="Más opciones">
-                                        <span class="mas-opciones" aria-hidden="true">⋮</span>
-                                    </button>
-
-                                    <div class="menu-opciones" role="menu" hidden>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="editar">
-                                            Editar
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="ver-mas">
-                                            Ver más
-                                        </button>
-                                        <button type="button" class="opcion-menu" role="menuitem" data-accion="eliminar">
-                                            Eliminar
-                                        </button>
-                                    </div>
-                                </div>
-                            </td>
-                        </tr>
+                        
                     </tbody>
                 </table>
             </section>
         </section>
     </main>   
     <script type="module" src="./recursos/js/index.js"></script>
+    <script type="module" src="./recursos/js/indexAdmin.js"></script>
 </body>
 </html>

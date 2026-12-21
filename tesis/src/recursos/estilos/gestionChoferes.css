@@ -2,17 +2,22 @@
 .campos-formulario-general {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 4px;
-    margin-bottom: 23px;
+    gap: 24px 28px;
+    margin-top: 12px;
+    margin-bottom: 26px;
 }
 
 .parte-izquierda,
 .parte-derecha {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+    gap: 20px 22px;
     min-width: 0;
+}
+
+.parte-izquierda .campo-individual,
+.parte-derecha .campo-individual {
+    gap: 6px;
 }
 
 .parte-izquierda .campo-individual:has(.campo-texto-domicilio),
@@ -27,19 +32,19 @@
 }
 
 .campo-texto-descripcion {
-    height: 112px;
-    min-height: 90px;
+    height: 120px;
+    min-height: 96px;
 }
 
 /*-------------Documentación requerida chofer---------------*/
-.tarjeta-documentacion{
-    margin-top: 23px;
+.tarjeta-documentacion {
+    margin-top: 26px;
 }
 
 .tarjeta-documentacion .titulo-seccion {
     color: var(--color-principal);
     font-size: 20px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .tarjeta-mas-documentacion {
@@ -48,32 +53,32 @@
     background-color: var(--color-secciones);
     border: 3px dotted #8d0909f5;
     border-radius: 26px;
-    padding: 15px;
-    margin-top: 18px;
-    margin-bottom: 18px;
+    padding: 20px;
+    margin-top: 22px;
+    margin-bottom: 22px;
 }
 
 .campos-formulario-choferes,
 .documentacion-obligatoria {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
+    gap: 20px 22px;
     width: 100%;
     min-width: 0;
 }
 
 .documentacion-obligatoria {
-    gap: 24px;
-    margin-bottom: 18px;
-
+    gap: 26px;
+    margin-bottom: 22px;
 }
 
 .documentacion-obligatoria .tarjeta {
     margin-bottom: 0;
+    padding: 18px;
 }
 
 .seccion-botones {
-    margin-bottom: 5px;
+    margin-bottom: 8px;
 }
 
 /*-------------Responsivo choferes---------------*/
@@ -88,31 +93,35 @@
 
 @media (max-width: 1200px) {
     .campos-formulario-general,
-    .documentacion-obligatoria,
     .campos-formulario-choferes {
-        gap: 14px;
+        gap: 18px 20px;
+    }
+
+    .parte-izquierda,
+    .parte-derecha {
+        gap: 16px 18px;
     }
 
     .documentacion-obligatoria {
-        gap: 20px;
+        gap: 22px;
     }
 }
 
 @media (max-width: 992px) {
     .campos-formulario-general {
         grid-template-columns: 1fr;
-        gap: 14px;
-        margin-bottom: 18px;
+        gap: 20px;
+        margin-bottom: 22px;
     }
 
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
+        gap: 18px 20px;
     }
 
     .tarjeta-mas-documentacion {
-        padding: 14px;
+        padding: 16px;
         border-radius: 22px;
     }
 }
@@ -123,30 +132,38 @@
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 18px;
+    }
+
+    .documentacion-obligatoria .tarjeta {
+        padding: 16px;
     }
 
     .tarjeta-mas-documentacion {
-        padding: 12px;
+        padding: 14px;
         border-radius: 18px;
     }
 }
 
 @media (max-width: 560px) {
     .campos-formulario-general {
-        gap: 10px;
-        margin-bottom: 14px;
+        gap: 16px;
+        margin-bottom: 18px;
     }
 
     .parte-izquierda,
     .parte-derecha,
     .documentacion-obligatoria,
     .campos-formulario-choferes {
-        gap: 14px;
+        gap: 16px;
+    }
+
+    .documentacion-obligatoria .tarjeta {
+        padding: 14px;
     }
 
     .tarjeta-mas-documentacion {
-        padding: 10px;
+        padding: 12px;
         border-radius: 16px;
     }
 }

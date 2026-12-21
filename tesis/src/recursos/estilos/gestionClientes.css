@@ -18,17 +18,17 @@
     border-radius: 6px;
 }
 
-/*-------------Tarjetas lado a lado adaptadas a su contenido---------------*/
 .tarjetas-agregar-cliente {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px 24px;
+    gap: 28px 32px;
     align-items: start;
 }
 
 .tarjetas-agregar-cliente .tarjeta {
     margin-bottom: 0;
     height: auto;
+    padding: 20px 22px;
 }
 
 /*-------------FORMULARIOS---------------*/
@@ -37,29 +37,45 @@
 .campos-formulario-traslado {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px 28px;
+    gap: 20px 32px;
     align-items: start;
+    margin-top: 12px;
 }
 
 .columna-izquierda,
 .columna-derecha {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 18px;
     min-width: 0;
+}
+
+.columna-izquierda .campos-formulario,
+.columna-derecha .campos-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.columna-izquierda .campo-individual,
+.columna-derecha .campo-individual {
+    width: 100%;
+    gap: 6px;
 }
 
 .fila-horarios-traslado {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 18px;
 }
 
 .fila-estado-traslado {
     flex-direction: row;
     align-items: center;
-    gap: 12px;
-    margin-top: 4px;
+    gap: 14px;
+    margin-top: 8px;
 }
 
 .fila-estado-traslado .etiqueta-formulario {
@@ -76,8 +92,8 @@
 .grupo-dias-traslado {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    margin: 0;
+    gap: 10px;
+    margin: 4px 0 0 0;
     padding: 0;
     border: none;
 }
@@ -96,15 +112,23 @@
 .titulo-documentacion {
     color: #981212;
     font-weight: bold;
-    margin-top: 2px;
-    margin-bottom: 1px;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+.formulario-documentacion-cliente,
+.formulario-documentacion-cliente-especifico {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 8px;
 }
 
 .formulario-documentacion-cliente .campo-individual,
 .formulario-documentacion-cliente-especifico .campo-individual {
     flex-direction: row;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
 }
 
 .formulario-documentacion-cliente .etiqueta-formulario,
@@ -124,6 +148,7 @@
 @media (max-width: 992px) {
     .tarjetas-agregar-cliente {
         grid-template-columns: 1fr;
+        gap: 22px;
     }
 }
 
@@ -132,7 +157,7 @@
     .campos-formulario-obra-social,
     .campos-formulario-traslado {
         grid-template-columns: 1fr;
-        gap: 14px;
+        gap: 16px;
     }
 
     .filtros .etiqueta-filtro {
@@ -150,9 +175,13 @@
 }
 
 @media (max-width: 560px) {
+    .tarjetas-agregar-cliente .tarjeta {
+        padding: 16px;
+    }
+
     .fila-horarios-traslado {
         grid-template-columns: 1fr;
-        gap: 12px;
+        gap: 14px;
     }
 
     .fila-estado-traslado {
@@ -182,7 +211,7 @@
     .formulario-documentacion-cliente-especifico .campo-individual {
         flex-direction: column;
         align-items: stretch;
-        gap: 6px;
+        gap: 8px;
     }
 
     .formulario-documentacion-cliente .etiqueta-formulario,

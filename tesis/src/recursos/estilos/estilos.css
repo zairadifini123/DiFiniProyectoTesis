@@ -366,7 +366,11 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 .cabecera-principal .pre-cabecera {
     grid-column: 2 / -1;
     grid-row: 1;
+    display: flex;
+    align-items: center;
     align-self: end;
+    gap: 8px;
+    margin: 0;
 }
 
 .cabecera-principal .titulo-principal {
@@ -396,6 +400,29 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     padding: 18px 34px;
     font-size: 22px;
     border-radius: 50px;
+}
+
+/* Cuando NO hay .pre-cabecera (ej: Mi cuenta), centra título y descripción */
+.cabecera-principal:not(:has(.pre-cabecera)) {
+    grid-template-rows: auto auto;
+    align-content: center;
+}
+
+.cabecera-principal:not(:has(.pre-cabecera)) img,
+.cabecera-principal:not(:has(.pre-cabecera)) .icono-secundario,
+.cabecera-principal:not(:has(.pre-cabecera)) .icono-cabecera,
+.cabecera-principal:not(:has(.pre-cabecera)) .boton-primario {
+    grid-row: 1 / 3;
+}
+
+.cabecera-principal:not(:has(.pre-cabecera)) .titulo-principal {
+    grid-row: 1;
+    align-self: end;
+}
+
+.cabecera-principal:not(:has(.pre-cabecera)) .descripcion-principal {
+    grid-row: 2;
+    align-self: start;
 }
 
 /*Para los que tengan subpestañas*/
@@ -672,16 +699,6 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 }
 
 /*-----------------PRE CABECERA-------------------------------------*/
-.pre-cabecera {
-    grid-column: 2 / -1;
-    grid-row: 1;
-    display: flex;
-    align-items: center;
-    align-self: end;
-    gap: 8px;
-    margin: 0;
-}
-
 .enlace-pre-cabecera {
     display: inline-flex;
     align-items: center;
@@ -722,6 +739,13 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 }
 
 /*-----------------ETIQUETAS DE ESTADO------------------------*/
+.alertas-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+}
+
 .etiqueta-estado {
     display: table;
     width: fit-content;
@@ -768,6 +792,11 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     line-height: 1.2;
     white-space: nowrap;
     margin-top: 6px;
+}
+
+.mensaje-error {
+    color: var(--gris-generico);
+    font-size: 15px;
 }
 
 /*--------------ETIQUETA CANTIDAD-----------------------------------*/
@@ -1117,6 +1146,28 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
         white-space: nowrap;
     }
 
+    .cabecera-principal:not(:has(.pre-cabecera)) {
+        grid-template-rows: auto auto;
+        align-content: center;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) img,
+    .cabecera-principal:not(:has(.pre-cabecera)) .icono-secundario,
+    .cabecera-principal:not(:has(.pre-cabecera)) .icono-cabecera,
+    .cabecera-principal:not(:has(.pre-cabecera)) .boton-primario {
+        grid-row: 1 / 3;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) .titulo-principal {
+        grid-row: 1;
+        align-self: end;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) .descripcion-principal {
+        grid-row: 2;
+        align-self: start;
+    }
+
     .subpestanas {
         gap: 8px;
         margin: 6px 0 18px 0;
@@ -1288,6 +1339,28 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
         padding: 7px 10px;
         font-size: 11px;
         white-space: nowrap;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) {
+        grid-template-rows: auto auto;
+        align-content: center;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) img,
+    .cabecera-principal:not(:has(.pre-cabecera)) .icono-secundario,
+    .cabecera-principal:not(:has(.pre-cabecera)) .icono-cabecera,
+    .cabecera-principal:not(:has(.pre-cabecera)) .boton-primario {
+        grid-row: 1 / 3;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) .titulo-principal {
+        grid-row: 1;
+        align-self: end;
+    }
+
+    .cabecera-principal:not(:has(.pre-cabecera)) .descripcion-principal {
+        grid-row: 2;
+        align-self: start;
     }
 
     .subpestanas {

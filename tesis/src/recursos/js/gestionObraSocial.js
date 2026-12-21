@@ -1,7 +1,7 @@
-//------IMPORTACIONES--------
+//====================IMPORTACIONES==============================
 import { alternarSecciones } from "./modulos/navegacionSecciones.js";
 import "./modulos/inicializarVistaComun.js";
-import { cargarInicialJson, sincronizarJsonConStorage } from "./modulos/almacenamientoLocal.js";
+import { cargarInicialJson, sincronizarJsonConStorage, guardarEnStorage, leerGuardado } from "./modulos/almacenamientoLocal.js";
 import { URL_OBRAS_SOCIALES } from "./config.js";
 import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
 import { buscarPorTexto, filtrarPorCombo, filtrarPorRadio } from "./modulos/buscadorYFiltros.js";
@@ -11,13 +11,14 @@ import { renderizarFilaVaciaTabla, renderizarEtiquetaEstado, crearCeldaAccionesC
 import { renderizarListaDocumentacion } from "./modulos/documentacionGuardada.js";
 import { renderizarAlertasEstado } from "./modulos/alertasEstado.js";
 
-//------------VARIABLES-----------------------
+//======================VARIABLES=====================================
 const seccionesObrasSociales = ["ver-obras-sociales", "agregar-obra-social"];
 const CLAVE_OBRAS_SOCIALES = "obrasSociales";
 let obrasSocialesCargadas = [];
 let documentacionObrasSociales = [];
+let idObraSocialEnEdicion = null;
 
-//------------NAVEGACIÓN----------------------
+//=============================NAVEGACION====================================
 function inicializarNavegacionObrasSociales() {
     alternarSecciones("ver-obras-sociales", seccionesObrasSociales);
 
@@ -45,7 +46,7 @@ function inicializarNavegacionObrasSociales() {
     }
 }
 
-//------------CARGA DE DATOS------------------
+//====================================CARGA DE DATOS============================
 async function cargarDatosObrasSociales() {
     await cargarInicialJson(CLAVE_OBRAS_SOCIALES, URL_OBRAS_SOCIALES, "obrasSociales");
     const obrasSociales = await sincronizarJsonConStorage(
@@ -56,7 +57,71 @@ async function cargarDatosObrasSociales() {
     return Array.isArray(obrasSociales) ? obrasSociales : [];
 }
 
-//------------RENDERIZADO TABLA---------------
+//=========================================BUSCADOR========================================
+
+//Sirve como función puente para el buscador de texto, extrae los datos principales de un objeto de obra social en un arreglo simple,
+function obtenerCamposObraSocial(obraSocial) {
+    const datosGenerales = obraSocial.datosGenerales || {};
+    return [
+        datosGenerales.nombre || obraSocial.nombre,
+        datosGenerales.estadoPago || obraSocial.estadoPago,
+        datosGenerales.modalidad || obraSocial.modalidad
+    ];
+}
+
+
+//============================FILTROS========================================
+
+//Verifica si el estado de pago de una obra social coincide con el filtro de botón de radio seleccionado
+function evaluarFiltroObraSocial(obraSocial, valorFiltro) {
+    const datosGenerales = obraSocial.datosGenerales || {};
+    const estadoPago = normalizarTexto(datosGenerales.estadoPago || obraSocial.estadoPago);
+
+    if (valorFiltro === "pendientes-pago") {
+        return estadoPago === "pendiente";
+    }
+    if (valorFiltro === "pagado") {
+        return estadoPago === "pagado";
+    }
+    if (valorFiltro === "demoras-pago") {
+        return estadoPago === "no pagado" || estadoPago.includes("demor") || estadoPago.includes("vencid");
+    }
+
+    return true;
+}
+
+//Combina el filtro por radio y la búsqueda por texto sobre las obras sociales cargadas y redibuja la tabla con las que coinciden.
+function actualizarTablaObrasSociales() {
+    const input = document.getElementById("buscador");
+    const texto = input ? input.value : "";
+
+    const porFiltro = filtrarPorRadio(obrasSocialesCargadas, "filtro-obra-social", evaluarFiltroObraSocial);
+    const visibles = buscarPorTexto(porFiltro, texto, obtenerCamposObraSocial);
+
+    renderizarTablaObrasSociales(visibles);
+}
+
+//Activa los eventos del buscador y los filtros de radio para actualizar la tabla en tiempo reaL
+function inicializarBuscadorYFiltrosObrasSociales() {
+    const formulario = document.querySelector(".formulario-buscador");
+    const input = document.getElementById("buscador");
+    const radios = document.querySelectorAll('input[name="filtro-obra-social"]');
+
+    if (formulario) {
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+        });
+    }
+    if (input) {
+        input.addEventListener("input", actualizarTablaObrasSociales);
+    }
+    for (let i = 0; i < radios.length; i++) {
+        radios[i].addEventListener("change", actualizarTablaObrasSociales);
+    }
+}
+
+//==================================ZONA DE LA TABLA========================================
+//Dibuja las filas de obras sociales con sus estados y acciones en la tabla
 function renderizarTablaObrasSociales(obrasSociales) {
     const cuerpoTabla = document.querySelector(".cuerpo-tabla");
     const etiquetaCantidad = document.querySelector(".etiqueta-cantidad");
@@ -91,67 +156,120 @@ function renderizarTablaObrasSociales(obrasSociales) {
         }
     }
 
+    //Actualiza la etiqueta de contador 
     if (etiquetaCantidad) {
         etiquetaCantidad.textContent = `Mostrando ${obrasSociales.length} de ${obrasSocialesCargadas.length} obras sociales`;
     }
 }
 
-//------------BUSCADOR Y FILTROS--------------
-function obtenerCamposObraSocial(obraSocial) {
-    const datosGenerales = obraSocial.datosGenerales || {};
-    return [
-        datosGenerales.nombre || obraSocial.nombre,
-        datosGenerales.estadoPago || obraSocial.estadoPago,
-        datosGenerales.modalidad || obraSocial.modalidad
+//========================ACCIONES DE LA TABLA======================================000
+
+// Centraliza los elementos del formulario para no repetir getElementById
+function obtenerElementosFormularioObraSocial() {
+    const seccionFormulario = document.getElementById("agregar-obra-social");
+    return {
+        formulario: seccionFormulario?.querySelector("form"),
+        tituloSeccion: seccionFormulario?.querySelector(".titulo-principal"),
+        campoNombre: document.getElementById("nombre-obra-social"),
+        selectEstadoPago: document.getElementById("estado-pago"),
+        selectModalidad: document.getElementById("modalidad-obra-social"),
+        selectEstadoActividad: document.getElementById("estado-actividad"),
+        checkRequiereDoc: document.getElementById("requiere-documentacion"),
+        botonGuardar: seccionFormulario?.querySelector('button[type="submit"]'),
+        botonCancelar: document.getElementById("boton-cancelar"),
+    };
+}
+
+// VER MÁS: Muestra el detalle completo de la obra social (datos, canal y documentación)
+function verObraSocial(obraSocial) {
+    if (!obraSocial) return;
+
+    const datos = obraSocial.datosGenerales || {};
+    const canal = obraSocial.canalPresentacion || {};
+    const req = obraSocial.documentacionRequerida || {};
+
+    const lineas = [
+        "--- DATOS GENERALES ---",
+        `Nombre: ${datos.nombre || obraSocial.nombre || "-"}`,
+        `Estado de pago: ${datos.estadoPago || obraSocial.estadoPago || "-"}`,
+        `Modalidad: ${datos.modalidad || obraSocial.modalidad || "-"}`,
+        `Estado de actividad: ${datos.estadoActividad || obraSocial.estadoActividad || "Activo"}`,
+        "",
+        "--- CANAL DE PRESENTACIÓN ---",
+        `Tipo de canal: ${canal.tipo || "-"}`,
     ];
+
+    if (canal.nombreReferencia) {
+        lineas.push(`Referencia: ${canal.nombreReferencia}`);
+    }
+    lineas.push(`Contacto / Enlace: ${canal.enlaceDirecto || "-"}`);
+
+    lineas.push("", "--- DOCUMENTACIÓN REQUERIDA ---");
+    if (!req.existeDocumentacion) {
+        lineas.push("No requiere documentación.");
+    } else {
+        const docs = Array.isArray(req.documentos) ? req.documentos : [];
+        if (docs.length > 0) {
+            const listaNombres = docs.map((d) => `${d.nombre} (${d.archivo || "sin archivo"})`).join(", ");
+            lineas.push(`Documentos: ${listaNombres}`);
+        } else {
+            lineas.push("Documentos: Ninguno");
+        }
+
+        if (req.planillaPresupuesto) {
+            lineas.push(`Planilla presupuesto: ${req.planillaPresupuesto.nombreDocumentacion} (${req.planillaPresupuesto.tipoFicha})`);
+        }
+        if (req.planillaAsistencia) {
+            lineas.push(`Planilla asistencia: ${req.planillaAsistencia.nombreDocumentacion} (${req.planillaAsistencia.tipoFicha})`);
+        }
+    }
+
+    alert(`DETALLE DE LA OBRA SOCIAL\n\n${lineas.join("\n")}`);
 }
 
-function evaluarFiltroObraSocial(obraSocial, valorFiltro) {
-    const datosGenerales = obraSocial.datosGenerales || {};
-    const estadoPago = normalizarTexto(datosGenerales.estadoPago || obraSocial.estadoPago);
-
-    if (valorFiltro === "pendientes-pago") {
-        return estadoPago === "pendiente";
-    }
-    if (valorFiltro === "pagado") {
-        return estadoPago === "pagado";
-    }
-    if (valorFiltro === "demoras-pago") {
-        return estadoPago === "no pagado" || estadoPago.includes("demor") || estadoPago.includes("vencid");
-    }
-
-    return true;
+// EDITAR
+function editarObraSocial(obraSocial) {
+    console.log("Editar obra social:", obraSocial);
 }
 
-function actualizarTablaObrasSociales() {
-    const input = document.getElementById("buscador");
-    const texto = input ? input.value : "";
+// ELIMINAR: Muestra advertencia y saca la obra social
+function eliminarObraSocial(obraSocial, idRegistro) {
+    if (!obraSocial) return;
 
-    const porFiltro = filtrarPorRadio(obrasSocialesCargadas, "filtro-obra-social", evaluarFiltroObraSocial);
-    const visibles = buscarPorTexto(porFiltro, texto, obtenerCamposObraSocial);
+    const nombre = obraSocial.datosGenerales?.nombre || obraSocial.nombre || "esta obra social";
+    const confirmado = confirm(
+        `¿Estás seguro de que deseás eliminar la obra social "${nombre}"?\nEsta acción no se puede deshacer.`
+    );
 
-    renderizarTablaObrasSociales(visibles);
+    if (!confirmado) return;
+
+    obrasSocialesCargadas = obrasSocialesCargadas.filter((os) => String(os.id) !== String(idRegistro));
+    guardarEnStorage(CLAVE_OBRAS_SOCIALES, obrasSocialesCargadas);
+    refrescarVistasObrasSociales();
 }
 
-function inicializarBuscadorYFiltrosObrasSociales() {
-    const formulario = document.querySelector(".formulario-buscador");
-    const input = document.getElementById("buscador");
-    const radios = document.querySelectorAll('input[name="filtro-obra-social"]');
-
-    if (formulario) {
-        formulario.addEventListener("submit", (evento) => {
-            evento.preventDefault();
-        });
-    }
-    if (input) {
-        input.addEventListener("input", actualizarTablaObrasSociales);
-    }
-    for (let i = 0; i < radios.length; i++) {
-        radios[i].addEventListener("change", actualizarTablaObrasSociales);
-    }
+// Conecta el menú desplegable (⋮) de la tabla de obras sociales
+function inicializarAccionesObrasSociales() {
+    inicializarAccionesTabla({
+        claveAlmacenamiento: CLAVE_OBRAS_SOCIALES,
+        dibujarTabla: (listaActualizada) => {
+            if (Array.isArray(listaActualizada)) {
+                obrasSocialesCargadas = listaActualizada;
+            } else {
+                const guardados = leerGuardado(CLAVE_OBRAS_SOCIALES) || [];
+                obrasSocialesCargadas = Array.isArray(guardados) ? guardados : (guardados.obrasSociales || []);
+            }
+            refrescarVistasObrasSociales();
+        },
+        alVer: verObraSocial,
+        alEditar: editarObraSocial,
+        alEliminar: eliminarObraSocial
+    });
 }
 
-//------------ALERTAS DE ESTADO---------------
+//==========================ALERTAS Y NOTIFICACIONES==========================================
+
+//Genera las alertas segun el problema
 function construirAlertasObrasSociales(obrasSociales) {
     const alertas = [];
 
@@ -205,37 +323,9 @@ function actualizarAlertasObrasSociales() {
     renderizarAlertasEstado("alertas-estado", construirAlertasObrasSociales(obrasSocialesCargadas));
 }
 
-//------------ACCIONES------------------------
-function verObraSocial(obraSocial) {
-    console.log("Ver obra social:", obraSocial);
-}
+//=============================ZONA DE DOCUMENTACION GUARDADA==============================0
 
-function editarObraSocial(obraSocial) {
-    console.log("Editar obra social:", obraSocial);
-}
-
-function inicializarAccionesObrasSociales() {
-    inicializarAccionesTabla({
-        claveAlmacenamiento: CLAVE_OBRAS_SOCIALES,
-        dibujarTabla: (listaActualizada) => {
-            if (Array.isArray(listaActualizada)) {
-                obrasSocialesCargadas = listaActualizada;
-            } else {
-                const guardados = JSON.parse(localStorage.getItem(CLAVE_OBRAS_SOCIALES) || "[]");
-                obrasSocialesCargadas = Array.isArray(guardados) ? guardados : (guardados.obrasSociales || []);
-            }
-            documentacionObrasSociales = construirDocumentacionObrasSociales(obrasSocialesCargadas);
-            actualizarComboObrasSociales();
-            actualizarTablaObrasSociales();
-            actualizarDocumentacionObrasSociales();
-            actualizarAlertasObrasSociales();
-        },
-        alVer: verObraSocial,
-        alEditar: editarObraSocial
-    });
-}
-
-//------------CARGAR COMBOS-------------------
+//Carga los combos de filtro
 function actualizarComboObrasSociales() {
     rellenarCombos(
         "#obras-sociales, .js-combo-obras-sociales",
@@ -246,27 +336,38 @@ function actualizarComboObrasSociales() {
     );
 }
 
-//------------DOCUMENTACIÓN GUARDADA-----------
-function construirDocumentacionObrasSociales(obrasSociales) {
-    const items = [];
-    for (const os of Array.isArray(obrasSociales) ? obrasSociales : []) {
-        const nombreOS = os?.datosGenerales?.nombre || os?.nombre || "";
-        const req = os?.documentacionRequerida;
-        if (!req || !req.existeDocumentacion) continue;
-
-        for (const doc of Array.isArray(req.documentos) ? req.documentos : []) {
-            if (!doc?.archivo) continue;
-            items.push({ obraSocialId: String(os.id ?? ""), obraSocial: nombreOS, nombre: doc.nombre || "Documento", archivo: doc.archivo });
-        }
-        if (req.planillaPresupuesto?.archivo) {
-            items.push({ obraSocialId: String(os.id ?? ""), obraSocial: nombreOS, nombre: req.planillaPresupuesto.nombreDocumentacion || "Planilla de presupuesto", archivo: req.planillaPresupuesto.archivo });
-        }
-        if (req.planillaAsistencia?.archivo) {
-            items.push({ obraSocialId: String(os.id ?? ""), obraSocial: nombreOS, nombre: req.planillaAsistencia.nombreDocumentacion || "Planilla de asistencia", archivo: req.planillaAsistencia.archivo });
-        }
+// Asegura que los archivos del JSON apunten correctamente a la carpeta de enlaces
+function normalizarRutaArchivoOS(archivo) {
+    if (!archivo) return "#";
+    if (archivo.startsWith("./") || archivo.startsWith("../") || archivo.startsWith("http")) {
+        return archivo;
     }
-    return items;
+    return `./recursos/enlaces/${archivo}`;
 }
+
+//Obtiene los documentos
+function extraerArchivosDeObraSocial(obraSocial) {
+    const req = obraSocial?.documentacionRequerida;
+    if (!req || !req.existeDocumentacion) return [];
+
+    const nombreOS = obraSocial.datosGenerales?.nombre || obraSocial.nombre || "";
+    const todosLosValores = Object.values(req).flat();
+
+    return todosLosValores
+        .filter((item) => item && typeof item === "object" && item.archivo)
+        .map((doc) => ({
+            obraSocialId: String(obraSocial.id ?? ""),
+            obraSocial: nombreOS,
+            nombre: doc.nombreDocumentacion || doc.nombre || "Documento",
+            archivo: normalizarRutaArchivoOS(doc.archivo),
+        }));
+}
+
+function construirDocumentacionObrasSociales(obrasSociales) {
+    if (!Array.isArray(obrasSociales)) return [];
+    return obrasSociales.flatMap(extraerArchivosDeObraSocial);
+}
+
 
 function actualizarDocumentacionObrasSociales() {
     const seleccionada = document.getElementById("obras-sociales")?.value || "todos";
@@ -284,6 +385,14 @@ function inicializarFiltrosDocumentacionObrasSociales() {
     document.getElementById("obras-sociales")?.addEventListener("change", actualizarDocumentacionObrasSociales);
 }
 
+// Actualiza tabla, combos, documentación y alertas tras un cambio
+function refrescarVistasObrasSociales() {
+    documentacionObrasSociales = construirDocumentacionObrasSociales(obrasSocialesCargadas);
+    actualizarComboObrasSociales();
+    actualizarTablaObrasSociales();
+    actualizarDocumentacionObrasSociales();
+    actualizarAlertasObrasSociales();
+}
 //------------INICIALIZACIÓN------------------
 document.addEventListener("DOMContentLoaded", async () => {
     inicializarNavegacionObrasSociales();
@@ -292,10 +401,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     inicializarFiltrosDocumentacionObrasSociales();
 
     obrasSocialesCargadas = await cargarDatosObrasSociales();
-    documentacionObrasSociales = construirDocumentacionObrasSociales(obrasSocialesCargadas);
-
-    actualizarComboObrasSociales();
-    actualizarTablaObrasSociales();
-    actualizarDocumentacionObrasSociales();
-    actualizarAlertasObrasSociales();
+    refrescarVistasObrasSociales();
 });
