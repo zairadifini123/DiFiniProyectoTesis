@@ -1,7 +1,7 @@
-//------IMPORTACIONES--------
+//====================IMPORTACIONES==============================
 import { alternarSecciones } from "./modulos/navegacionSecciones.js";
 import "./modulos/inicializarVistaComun.js";
-import { cargarInicialJson, sincronizarJsonConStorage } from "./modulos/almacenamientoLocal.js";
+import { cargarInicialJson, sincronizarJsonConStorage, guardarEnStorage, leerGuardado } from "./modulos/almacenamientoLocal.js";
 import { URL_VEHICULOS } from "./config.js";
 import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
 import { buscarPorTexto, filtrarPorCombo, filtrarPorRadio } from "./modulos/buscadorYFiltros.js";
@@ -12,13 +12,13 @@ import { renderizarFilaVaciaTabla, renderizarEtiquetaEstado, crearCeldaAccionesC
 import { renderizarListaDocumentacion } from "./modulos/documentacionGuardada.js";
 import { renderizarAlertasEstado } from "./modulos/alertasEstado.js";
 
-//------------VARIABLES-----------------------
+//======================VARIABLES=====================================
 const seccionesVehiculos = ["ver-vehiculos", "agregar-vehiculo"];
 const CLAVE_VEHICULOS = "vehiculos";
 let vehiculosCargados = [];
 let documentacionVehiculos = [];
 
-//------------NAVEGACIÓN----------------------
+//=============================NAVEGACION====================================
 function inicializarNavegacionVehiculos() {
     alternarSecciones("ver-vehiculos", seccionesVehiculos);
 
@@ -46,14 +46,76 @@ function inicializarNavegacionVehiculos() {
     }
 }
 
-//------------CARGA DE DATOS------------------
+//====================================CARGA DE DATOS============================
 async function cargarDatosVehiculos() {
     await cargarInicialJson(CLAVE_VEHICULOS, URL_VEHICULOS, "vehiculos");
     const vehiculos = await sincronizarJsonConStorage(CLAVE_VEHICULOS, URL_VEHICULOS, "vehiculos");
     return Array.isArray(vehiculos) ? vehiculos : [];
 }
 
-//------------RENDERIZADO TABLA---------------
+//=========================================BUSCADOR========================================
+function obtenerCamposVehiculo(vehiculo) {
+    const datos = vehiculo.datosGenerales || {};
+    const doc = vehiculo.documentacion || {};
+    return [
+        datos.patente,
+        datos.marcaModelo,
+        datos.titularidad,
+        datos.estadoUnidad,
+        estadoDocumento(doc.itv, doc.itv?.estado),
+        estadoDocumento(doc.seguro, doc.seguro?.estado)
+    ];
+}
+
+//============================FILTROS========================================
+function evaluarFiltroVehiculo(vehiculo, valorFiltro) {
+    const filtro = normalizarTexto(valorFiltro);
+    const doc = vehiculo.documentacion || {};
+    const itv = estadoDocumento(doc.itv, doc.itv?.estado);
+    const seguro = estadoDocumento(doc.seguro, doc.seguro?.estado);
+    const unidad = normalizarTexto(vehiculo.datosGenerales?.estadoUnidad);
+
+    if (filtro === "habilitados") {
+        return itv === "Vigente" && seguro === "Vigente" && !unidad.includes("inactiv") && !unidad.includes("baja");
+    }
+    if (filtro === "doc por vencer" || filtro === "doc. por vencer") {
+        return itv === "Por vencer" || seguro === "Por vencer";
+    }
+    if (filtro === "bloqueados/vencidos" || filtro === "bloqueados vencidos") {
+        return itv === "Vencido" || seguro === "Vencido" || unidad.includes("inactiv") || unidad.includes("baja");
+    }
+    return true;
+}
+
+function actualizarTablaVehiculos() {
+    const input = document.getElementById("buscador");
+    const texto = input ? input.value : "";
+
+    const porFiltro = filtrarPorRadio(vehiculosCargados, "filtro-vehiculos", evaluarFiltroVehiculo);
+    const visibles = buscarPorTexto(porFiltro, texto, obtenerCamposVehiculo);
+
+    renderizarTablaVehiculos(visibles);
+}
+
+function inicializarBuscadorYFiltrosVehiculos() {
+    const formulario = document.querySelector(".formulario-buscador");
+    const input = document.getElementById("buscador");
+    const radios = document.querySelectorAll('input[name="filtro-vehiculos"]');
+
+    if (formulario) {
+        formulario.addEventListener("submit", (evento) => {
+            evento.preventDefault();
+        });
+    }
+    if (input) {
+        input.addEventListener("input", actualizarTablaVehiculos);
+    }
+    for (let i = 0; i < radios.length; i++) {
+        radios[i].addEventListener("change", actualizarTablaVehiculos);
+    }
+}
+
+//==================================ZONA DE LA TABLA========================================
 function renderizarTablaVehiculos(vehiculos) {
     const cuerpoTabla = document.querySelector(".cuerpo-tabla");
     const etiquetaCantidad = document.querySelector(".etiqueta-cantidad");
@@ -105,68 +167,102 @@ function renderizarTablaVehiculos(vehiculos) {
     }
 }
 
-//------------BUSCADOR Y FILTROS--------------
-function obtenerCamposVehiculo(vehiculo) {
+//========================ACCIONES DE LA TABLA======================================000
+// Centraliza los elementos del formulario para no repetir getElementById
+function obtenerElementosFormularioVehiculo() {
+    const seccionFormulario = document.getElementById("agregar-vehiculo");
+    return {
+        formulario: seccionFormulario?.querySelector("form"),
+        tituloSeccion: seccionFormulario?.querySelector(".titulo-principal"),
+        campoPatente: document.getElementById("patente-vehiculo"),
+        campoMarcaModelo: document.getElementById("marca-modelo-vehiculo"),
+        campoKilometraje: document.getElementById("kilometraje-vehiculo"),
+        selectTitularidad: document.getElementById("titularidad-vehiculo"),
+        selectEstadoUnidad: document.getElementById("estado-unidad-vehiculo"),
+        botonGuardar: seccionFormulario?.querySelector('button[type="submit"]'),
+        botonCancelar: document.getElementById("boton-cancelar"),
+    };
+}
+
+// VER MÁS: Muestra el detalle completo del vehículo (datos generales y documentación)
+function verVehiculo(vehiculo) {
+    if (!vehiculo) return;
+
     const datos = vehiculo.datosGenerales || {};
     const doc = vehiculo.documentacion || {};
-    return [
-        datos.patente,
-        datos.marcaModelo,
-        datos.titularidad,
-        datos.estadoUnidad,
-        estadoDocumento(doc.itv, doc.itv?.estado),
-        estadoDocumento(doc.seguro, doc.seguro?.estado)
+    const itv = doc.itv || {};
+    const seguro = doc.seguro || {};
+    const tarjeta = doc.tarjetaVehiculo || {};
+    const extras = Array.isArray(vehiculo.documentacionAdicional) ? vehiculo.documentacionAdicional : [];
+
+    const lineas = [
+        "--- DATOS GENERALES ---",
+        `Patente: ${datos.patente || "-"}`,
+        `Marca / Modelo: ${datos.marcaModelo || "-"}`,
+        `Titularidad: ${datos.titularidad || "-"}`,
+        `Estado de unidad: ${datos.estadoUnidad || "-"}`,
+        `Cantidad de pasajeros: ${datos.cantidadPasajeros ?? "-"}`,
+        `Kilometraje actual: ${datos.kilometrajeActual ?? "-"}`,
+        `Descripción: ${datos.descripcion || "-"}`,
+        "",
+        "--- DOCUMENTACIÓN ---",
+        `ITV/VTV: ${itv.archivo || "sin archivo"} (Estado: ${itv.estado || "-"}, Vto: ${itv.fechaVencimiento || "-"})`,
+        `Seguro: ${seguro.archivo || "sin archivo"} (Estado: ${seguro.estado || "-"}, Vto: ${seguro.fechaVencimiento || "-"})`,
+        `Tarjeta del vehículo: ${tarjeta.archivo || "sin archivo"} (Estado: ${tarjeta.estado || "-"})`,
     ];
+
+    if (extras.length > 0) {
+        const listaExtras = extras
+            .map((item) => `${item.nombre || "Documento"} (${item.archivo || "sin archivo"}, Vto: ${item.fechaVencimiento || "-"})`)
+            .join(", ");
+        lineas.push(`Documentación adicional: ${listaExtras}`);
+    } else {
+        lineas.push("Documentación adicional: Ninguna");
+    }
+
+    alert(`DETALLE DEL VEHÍCULO\n\n${lineas.join("\n")}`);
 }
 
-function evaluarFiltroVehiculo(vehiculo, valorFiltro) {
-    const filtro = normalizarTexto(valorFiltro);
-    const doc = vehiculo.documentacion || {};
-    const itv = estadoDocumento(doc.itv, doc.itv?.estado);
-    const seguro = estadoDocumento(doc.seguro, doc.seguro?.estado);
-    const unidad = normalizarTexto(vehiculo.datosGenerales?.estadoUnidad);
-
-    if (filtro === "habilitados") {
-        return itv === "Vigente" && seguro === "Vigente" && !unidad.includes("inactiv") && !unidad.includes("baja");
-    }
-    if (filtro === "doc por vencer" || filtro === "doc. por vencer") {
-        return itv === "Por vencer" || seguro === "Por vencer";
-    }
-    if (filtro === "bloqueados/vencidos" || filtro === "bloqueados vencidos") {
-        return itv === "Vencido" || seguro === "Vencido" || unidad.includes("inactiv") || unidad.includes("baja");
-    }
-    return true;
+// EDITAR
+function editarVehiculo(vehiculo) {
+    console.log("Editar vehículo:", vehiculo);
 }
 
-function actualizarTablaVehiculos() {
-    const input = document.getElementById("buscador");
-    const texto = input ? input.value : "";
+// ELIMINAR: Muestra advertencia y saca el vehículo
+function eliminarVehiculo(vehiculo, idRegistro) {
+    if (!vehiculo) return;
 
-    const porFiltro = filtrarPorRadio(vehiculosCargados, "filtro-vehiculos", evaluarFiltroVehiculo);
-    const visibles = buscarPorTexto(porFiltro, texto, obtenerCamposVehiculo);
+    const patente = vehiculo.datosGenerales?.patente || "este vehículo";
+    const confirmado = confirm(
+        `¿Estás seguro de que deseás eliminar el vehículo "${patente}"?\nEsta acción no se puede deshacer.`
+    );
 
-    renderizarTablaVehiculos(visibles);
+    if (!confirmado) return;
+
+    vehiculosCargados = vehiculosCargados.filter((v) => String(v.id) !== String(idRegistro));
+    guardarEnStorage(CLAVE_VEHICULOS, vehiculosCargados);
+    refrescarVistasVehiculos();
 }
 
-function inicializarBuscadorYFiltrosVehiculos() {
-    const formulario = document.querySelector(".formulario-buscador");
-    const input = document.getElementById("buscador");
-    const radios = document.querySelectorAll('input[name="filtro-vehiculos"]');
-
-    if (formulario) {
-        formulario.addEventListener("submit", (evento) => {
-            evento.preventDefault();
-        });
-    }
-    if (input) {
-        input.addEventListener("input", actualizarTablaVehiculos);
-    }
-    for (let i = 0; i < radios.length; i++) {
-        radios[i].addEventListener("change", actualizarTablaVehiculos);
-    }
+function inicializarAccionesVehiculos() {
+    inicializarAccionesTabla({
+        claveAlmacenamiento: CLAVE_VEHICULOS,
+        dibujarTabla: (listaActualizada) => {
+            if (Array.isArray(listaActualizada)) {
+                vehiculosCargados = listaActualizada;
+            } else {
+                const guardados = leerGuardado(CLAVE_VEHICULOS) || [];
+                vehiculosCargados = Array.isArray(guardados) ? guardados : (guardados.vehiculos || []);
+            }
+            refrescarVistasVehiculos();
+        },
+        alVer: verVehiculo,
+        alEditar: editarVehiculo,
+        alEliminar: eliminarVehiculo
+    });
 }
 
-//------------ALERTAS DE ESTADO---------------
+//==========================ALERTAS Y NOTIFICACIONES==========================================
 function describirAlertaDocumentoVehiculo(nombreDoc, datosDoc) {
     if (!datosDoc) return null;
 
@@ -283,37 +379,7 @@ function actualizarAlertasVehiculos() {
     renderizarAlertasEstado("alertas-estado", construirAlertasVehiculos(vehiculosCargados));
 }
 
-//------------ACCIONES------------------------
-function verVehiculo(vehiculo) {
-    console.log("Ver vehículo:", vehiculo);
-}
-
-function editarVehiculo(vehiculo) {
-    console.log("Editar vehículo:", vehiculo);
-}
-
-function inicializarAccionesVehiculos() {
-    inicializarAccionesTabla({
-        claveAlmacenamiento: CLAVE_VEHICULOS,
-        dibujarTabla: (listaActualizada) => {
-            if (Array.isArray(listaActualizada)) {
-                vehiculosCargados = listaActualizada;
-            } else {
-                const guardados = JSON.parse(localStorage.getItem(CLAVE_VEHICULOS) || "[]");
-                vehiculosCargados = Array.isArray(guardados) ? guardados : (guardados.vehiculos || []);
-            }
-            documentacionVehiculos = construirDocumentacionVehiculos(vehiculosCargados);
-            actualizarCombosVehiculos();
-            actualizarTablaVehiculos();
-            actualizarDocumentacionVehiculos();
-            actualizarAlertasVehiculos();
-        },
-        alVer: verVehiculo,
-        alEditar: editarVehiculo
-    });
-}
-
-//------------CARGAR COMBOS-------------------
+//=============================ZONA DE DOCUMENTACION GUARDADA==============================0
 function actualizarCombosVehiculos() {
     rellenarCombos(
         "#vehiculos-documentacion, .js-combo-vehiculos",
@@ -332,7 +398,6 @@ function actualizarCombosVehiculos() {
     );
 }
 
-//------------DOCUMENTACIÓN GUARDADA-----------
 function construirDocumentacionVehiculos(vehiculos) {
     const items = [];
     for (const v of Array.isArray(vehiculos) ? vehiculos : []) {
@@ -385,6 +450,14 @@ function inicializarFiltrosDocumentacionVehiculos() {
     document.getElementById("patentes-documentacion")?.addEventListener("change", actualizarDocumentacionVehiculos);
 }
 
+function refrescarVistasVehiculos() {
+    documentacionVehiculos = construirDocumentacionVehiculos(vehiculosCargados);
+    actualizarCombosVehiculos();
+    actualizarTablaVehiculos();
+    actualizarDocumentacionVehiculos();
+    actualizarAlertasVehiculos();
+}
+
 //------------INICIALIZACIÓN------------------
 document.addEventListener("DOMContentLoaded", async () => {
     inicializarNavegacionVehiculos();
@@ -393,10 +466,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     inicializarFiltrosDocumentacionVehiculos();
 
     vehiculosCargados = await cargarDatosVehiculos();
-    documentacionVehiculos = construirDocumentacionVehiculos(vehiculosCargados);
-
-    actualizarCombosVehiculos();
-    actualizarTablaVehiculos();
-    actualizarDocumentacionVehiculos();
-    actualizarAlertasVehiculos();
+    refrescarVistasVehiculos();
 });

@@ -1,9 +1,9 @@
-//------IMPORTACIONES--------
+//====================IMPORTACIONES==============================
 import { alternarSecciones } from "./modulos/navegacionSecciones.js";
 import "./modulos/inicializarVistaComun.js";
-import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
-import { cargarInicialJson, sincronizarJsonConStorage } from "./modulos/almacenamientoLocal.js";
+import { cargarInicialJson, sincronizarJsonConStorage, guardarEnStorage, leerGuardado } from "./modulos/almacenamientoLocal.js";
 import { URL_CHOFERES } from "./config.js";
+import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
 import { buscarPorTexto, filtrarPorCombo, filtrarPorRadio } from "./modulos/buscadorYFiltros.js";
 import { rellenarCombos } from "./modulos/rellenarCombos.js";
 import { normalizarTexto, esOpcionTodos } from "./modulos/texto.js";
@@ -12,13 +12,13 @@ import { renderizarFilaVaciaTabla, renderizarEtiquetaEstado, crearCeldaAccionesC
 import { renderizarListaDocumentacion } from "./modulos/documentacionGuardada.js";
 import { renderizarAlertasEstado } from "./modulos/alertasEstado.js";
 
-//------------VARIABLES-----------------------
+//======================VARIABLES=====================================
 const seccionesChoferes = ["ver-choferes", "agregar-chofer"];
 const CLAVE_CHOFERES = "choferes";
 let choferesCargados = [];
 let documentacionChoferes = [];
 
-//------------NAVEGACIÓN----------------------
+//=============================NAVEGACION====================================
 function inicializarNavegacionChoferes() {
     alternarSecciones("ver-choferes", seccionesChoferes);
 
@@ -44,14 +44,60 @@ function inicializarNavegacionChoferes() {
     }
 }
 
-//------------CARGA DE DATOS------------------
+//====================================CARGA DE DATOS============================
 async function cargarDatosChoferes() {
     await cargarInicialJson(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
     const choferes = await sincronizarJsonConStorage(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
     return Array.isArray(choferes) ? choferes : [];
 }
 
-//------------RENDERIZADO TABLA---------------
+//=========================================BUSCADOR========================================
+function obtenerCamposChofer(chofer) {
+    const personal = chofer.datosPersonales || {};
+    const operativos = chofer.datosOperativos || {};
+    const doc = chofer.documentacion || {};
+    return [
+        `${chofer.nombre || personal.nombre || ""} ${chofer.apellido || personal.apellido || ""}`,
+        chofer.dni || personal.dni,
+        chofer.telefono || personal.telefono,
+        chofer.vehiculo || operativos.vehiculo,
+        estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion),
+        estadoDocumento(doc.antecedentesPenales),
+        chofer.estadoDocumentacion,
+        chofer.estadoOperativo || operativos.estadoOperativo
+    ];
+}
+
+//============================FILTROS========================================
+function evaluarFiltroChofer(chofer, valorFiltro) {
+    const filtro = normalizarTexto(valorFiltro);
+    const doc = chofer.documentacion || {};
+    const carnet = estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion);
+    const antecedentes = estadoDocumento(doc.antecedentesPenales);
+    const estadoOp = normalizarTexto(chofer.estadoOperativo || chofer.datosOperativos?.estadoOperativo);
+    const estadoGeneral = normalizarTexto(chofer.estadoDocumentacion || doc.estado);
+
+    if (filtro === "habilitados") return estadoOp === "activo" && carnet !== "Vencido" && antecedentes !== "Vencido";
+    if (filtro.includes("vencer") || filtro.includes("pendiente")) return carnet === "Por vencer" || antecedentes === "Por vencer" || estadoGeneral.includes("vence");
+    if (filtro.includes("bloquead") || filtro.includes("vencid") || filtro.includes("caduc")) return carnet === "Vencido" || antecedentes === "Vencido" || estadoOp === "inactivo";
+    return true;
+}
+
+function actualizarTablaChoferes() {
+    const texto = document.getElementById("buscador")?.value || "";
+    const porFiltro = filtrarPorRadio(choferesCargados, "filtro-choferes", evaluarFiltroChofer);
+    renderizarTablaChoferes(buscarPorTexto(porFiltro, texto, obtenerCamposChofer));
+}
+
+function inicializarBuscadorYFiltrosChoferes() {
+    document.querySelector(".formulario-buscador")?.addEventListener("submit", (e) => e.preventDefault());
+    document.getElementById("buscador")?.addEventListener("input", actualizarTablaChoferes);
+    for (const radio of document.querySelectorAll('input[name="filtro-choferes"]')) {
+        radio.addEventListener("change", actualizarTablaChoferes);
+    }
+}
+
+//==================================ZONA DE LA TABLA========================================
 function renderizarTablaChoferes(choferes) {
     const cuerpoTabla = document.querySelector(".cuerpo-tabla");
     const etiquetaCantidad = document.querySelector(".etiqueta-cantidad");
@@ -95,52 +141,94 @@ function renderizarTablaChoferes(choferes) {
     }
 }
 
-//------------BUSCADOR Y FILTROS--------------
-function obtenerCamposChofer(chofer) {
+//========================ACCIONES DE LA TABLA======================================000
+
+// VER MÁS: Muestra el detalle completo del chofer (datos generales, operativos y documentación)
+function verChofer(chofer) {
+    if (!chofer) return;
+
     const personal = chofer.datosPersonales || {};
     const operativos = chofer.datosOperativos || {};
     const doc = chofer.documentacion || {};
-    return [
-        `${chofer.nombre || personal.nombre || ""} ${chofer.apellido || personal.apellido || ""}`,
-        chofer.dni || personal.dni,
-        chofer.telefono || personal.telefono,
-        chofer.vehiculo || operativos.vehiculo,
-        estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion),
-        estadoDocumento(doc.antecedentesPenales),
-        chofer.estadoDocumentacion,
-        chofer.estadoOperativo || operativos.estadoOperativo
+    const carnet = doc.carnetConducir || {};
+    const antecedentes = doc.antecedentesPenales || {};
+    const monotributo = doc.constanciaMonotributo || {};
+    const extras = Array.isArray(doc.documentacionAdicional) ? doc.documentacionAdicional : [];
+
+    const lineas = [
+        "--- DATOS GENERALES ---",
+        `Nombre: ${chofer.nombre || personal.nombre || "-"}`,
+        `Apellido: ${chofer.apellido || personal.apellido || "-"}`,
+        `DNI: ${chofer.dni || personal.dni || "-"}`,
+        `Teléfono: ${chofer.telefono || personal.telefono || "-"}`,
+        `Domicilio: ${chofer.domicilio || personal.domicilio || "-"}`,
+        "",
+        "--- DATOS OPERATIVOS ---",
+        `Vehículo: ${chofer.vehiculo || operativos.vehiculo || "-"}`,
+        `Estado operativo: ${chofer.estadoOperativo || operativos.estadoOperativo || "-"}`,
+        `Estado documentación: ${chofer.estadoDocumentacion || doc.estado || "-"}`,
+        `Observaciones: ${chofer.observaciones || operativos.observaciones || "-"}`,
+        "",
+        "--- DOCUMENTACIÓN ---",
+        `Carnet de conducir: ${carnet.archivo || "sin archivo"} (Vto: ${carnet.fechaVencimiento || "-"})`,
+        `Antecedentes penales: ${antecedentes.archivo || "sin archivo"} (Vto: ${antecedentes.fechaVencimiento || "-"})`,
+        `Constancia de monotributo: ${monotributo.archivo || "sin archivo"}`,
     ];
-}
 
-function evaluarFiltroChofer(chofer, valorFiltro) {
-    const filtro = normalizarTexto(valorFiltro);
-    const doc = chofer.documentacion || {};
-    const carnet = estadoDocumento(doc.carnetConducir, chofer.estadoDocumentacion);
-    const antecedentes = estadoDocumento(doc.antecedentesPenales);
-    const estadoOp = normalizarTexto(chofer.estadoOperativo || chofer.datosOperativos?.estadoOperativo);
-    const estadoGeneral = normalizarTexto(chofer.estadoDocumentacion || doc.estado);
-
-    if (filtro === "habilitados") return estadoOp === "activo" && carnet !== "Vencido" && antecedentes !== "Vencido";
-    if (filtro.includes("vencer") || filtro.includes("pendiente")) return carnet === "Por vencer" || antecedentes === "Por vencer" || estadoGeneral.includes("vence");
-    if (filtro.includes("bloquead") || filtro.includes("vencid") || filtro.includes("caduc")) return carnet === "Vencido" || antecedentes === "Vencido" || estadoOp === "inactivo";
-    return true;
-}
-
-function actualizarTablaChoferes() {
-    const texto = document.getElementById("buscador")?.value || "";
-    const porFiltro = filtrarPorRadio(choferesCargados, "filtro-choferes", evaluarFiltroChofer);
-    renderizarTablaChoferes(buscarPorTexto(porFiltro, texto, obtenerCamposChofer));
-}
-
-function inicializarBuscadorYFiltrosChoferes() {
-    document.querySelector(".formulario-buscador")?.addEventListener("submit", (e) => e.preventDefault());
-    document.getElementById("buscador")?.addEventListener("input", actualizarTablaChoferes);
-    for (const radio of document.querySelectorAll('input[name="filtro-choferes"]')) {
-        radio.addEventListener("change", actualizarTablaChoferes);
+    if (extras.length > 0) {
+        const listaExtras = extras
+            .map((item) => `${item.nombre || "Documento"} (${item.archivo || "sin archivo"}, Vto: ${item.fechaVencimiento || "-"})`)
+            .join(", ");
+        lineas.push(`Documentación adicional: ${listaExtras}`);
+    } else {
+        lineas.push("Documentación adicional: Ninguna");
     }
+
+    alert(`DETALLE DEL CHOFER\n\n${lineas.join("\n")}`);
 }
 
-//------------ALERTAS DE ESTADO---------------
+// EDITAR
+function editarChofer(chofer) {
+    console.log("Editar chofer:", chofer);
+}
+
+// ELIMINAR: Muestra advertencia y saca al chofer
+function eliminarChofer(chofer, idRegistro) {
+    if (!chofer) return;
+
+    const personal = chofer.datosPersonales || {};
+    const nombreCompleto = `${chofer.nombre || personal.nombre || ""} ${chofer.apellido || personal.apellido || ""}`.trim() || "este chofer";
+    const confirmado = confirm(
+        `¿Estás seguro de que deseás eliminar a "${nombreCompleto}"?\nEsta acción no se puede deshacer.`
+    );
+
+    if (!confirmado) return;
+
+    choferesCargados = choferesCargados.filter((ch) => String(ch.id) !== String(idRegistro));
+    guardarEnStorage(CLAVE_CHOFERES, choferesCargados);
+    refrescarVistasChoferes();
+}
+
+// Conecta el menú desplegable (⋮) de la tabla de choferes
+function inicializarAccionesChoferes() {
+    inicializarAccionesTabla({
+        claveAlmacenamiento: CLAVE_CHOFERES,
+        dibujarTabla: (listaActualizada) => {
+            if (Array.isArray(listaActualizada)) {
+                choferesCargados = listaActualizada;
+            } else {
+                const guardados = leerGuardado(CLAVE_CHOFERES) || [];
+                choferesCargados = Array.isArray(guardados) ? guardados : (guardados.choferes || []);
+            }
+            refrescarVistasChoferes();
+        },
+        alVer: verChofer,
+        alEditar: editarChofer,
+        alEliminar: eliminarChofer
+    });
+}
+
+//==========================ALERTAS Y NOTIFICACIONES==========================================
 function describirAlertaDocumento(nombreDoc, datosDoc, respaldo = "") {
     const estado = estadoDocumento(datosDoc, respaldo);
     const dias = diasHastaVencimiento(datosDoc?.fechaVencimiento);
@@ -221,26 +309,7 @@ function actualizarAlertasChoferes() {
     renderizarAlertasEstado("alertas-estado", construirAlertasChoferes(choferesCargados));
 }
 
-//------------ACCIONES------------------------
-function inicializarAccionesChoferes() {
-    inicializarAccionesTabla({
-        claveAlmacenamiento: CLAVE_CHOFERES,
-        dibujarTabla: (listaActualizada) => {
-            choferesCargados = Array.isArray(listaActualizada)
-                ? listaActualizada
-                : (JSON.parse(localStorage.getItem(CLAVE_CHOFERES) || "[]").choferes || JSON.parse(localStorage.getItem(CLAVE_CHOFERES) || "[]"));
-            documentacionChoferes = construirDocumentacionChoferes(choferesCargados);
-            actualizarComboChoferes();
-            actualizarTablaChoferes();
-            actualizarDocumentacionChoferes();
-            actualizarAlertasChoferes();
-        },
-        alVer: (chofer) => console.log("Ver chofer:", chofer),
-        alEditar: (chofer) => console.log("Editar chofer:", chofer)
-    });
-}
-
-//------------CARGAR COMBOS-------------------
+//=============================ZONA DE DOCUMENTACION GUARDADA==============================
 function actualizarComboChoferes() {
     rellenarCombos(
         "#choferes, .js-combo-choferes",
@@ -251,7 +320,6 @@ function actualizarComboChoferes() {
     );
 }
 
-//------------DOCUMENTACIÓN GUARDADA-----------
 function construirDocumentacionChoferes(choferes) {
     const items = [];
     for (const chofer of Array.isArray(choferes) ? choferes : []) {
@@ -332,6 +400,14 @@ function inicializarFiltrosDocumentacionChoferes() {
     }
 }
 
+function refrescarVistasChoferes() {
+    documentacionChoferes = construirDocumentacionChoferes(choferesCargados);
+    actualizarComboChoferes();
+    actualizarTablaChoferes();
+    actualizarDocumentacionChoferes();
+    actualizarAlertasChoferes();
+}
+
 //------------INICIALIZACIÓN------------------
 document.addEventListener("DOMContentLoaded", async () => {
     inicializarNavegacionChoferes();
@@ -340,10 +416,5 @@ document.addEventListener("DOMContentLoaded", async () => {
     inicializarFiltrosDocumentacionChoferes();
 
     choferesCargados = await cargarDatosChoferes();
-    documentacionChoferes = construirDocumentacionChoferes(choferesCargados);
-
-    actualizarComboChoferes();
-    actualizarTablaChoferes();
-    actualizarDocumentacionChoferes();
-    actualizarAlertasChoferes();
+    refrescarVistasChoferes();
 });

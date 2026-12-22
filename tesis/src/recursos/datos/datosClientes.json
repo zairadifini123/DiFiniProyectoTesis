@@ -95,7 +95,7 @@
             "telefonoTutor": null
         },
         "obraSocial": {
-            "obraSocialId": null,
+            "obraSocialId": 3,
             "nombre": "PAMI",
             "numeroAfiliado": "1122334455",
             "numeroCud": "CUD-774120",
@@ -114,7 +114,7 @@
             ]
         },
         "documentacionCompletada": {
-            "obraSocialId": null,
+            "obraSocialId": 3,
             "obraSocial": "PAMI",
             "documentos": [
                 {
@@ -266,7 +266,7 @@
             "telefonoTutor": "351-2323232"
         },
         "obraSocial": {
-            "obraSocialId": null,
+            "obraSocialId": 3,
             "nombre": "PAMI",
             "numeroAfiliado": "1122334455",
             "numeroCud": "CUD-734120",
@@ -285,7 +285,7 @@
             ]
         },
         "documentacionCompletada": {
-            "obraSocialId": null,
+            "obraSocialId": 3,
             "obraSocial": "PAMI",
             "documentos": [
                 {
@@ -298,13 +298,13 @@
                     "grupoDocumentacion": "Documentación general",
                     "nombreDocumentacion": "CUD",
                     "documentacionPredeterminadaId": null,
-                    "archivo": "cud_lucia_gomez.pdf"
+                    "archivo": "cud_luz_gomez.pdf"
                 },
                 {
                     "grupoDocumentacion": "Documentación general",
                     "nombreDocumentacion": "Historia clínica",
                     "documentacionPredeterminadaId": null,
-                    "archivo": "historia_clinica_lucia_gomez.pdf"
+                    "archivo": "historia_clinica_luz_gomez.pdf"
                 },
                 {
                     "grupoDocumentacion": "Documentación general",
@@ -316,19 +316,19 @@
                     "grupoDocumentacion": "Documentación general",
                     "nombreDocumentacion": "Certificado de discapacidad",
                     "documentacionPredeterminadaId": null,
-                    "archivo": "certificado_discapacidad_lucia_gomez.pdf"
+                    "archivo": "certificado_discapacidad_luz_gomez.pdf"
                 },
                 {
                     "grupoDocumentacion": "Específica para obra social",
                     "nombreDocumentacion": "Orden médica",
                     "documentacionPredeterminadaId": null,
-                    "archivo": "orden_medica_lucia_gomez.pdf"
+                    "archivo": "orden_medica_luz_gomez.pdf"
                 },
                 {
                     "grupoDocumentacion": "Específica para obra social",
                     "nombreDocumentacion": "Planilla completada de presupuesto",
                     "documentacionPredeterminadaId": 1,
-                    "archivo": "planilla_presupuesto_lucia_gomez.pdf"
+                    "archivo": "planilla_presupuesto_luz_gomez.pdf"
                 },
                 {
                     "grupoDocumentacion": "Específica para obra social",

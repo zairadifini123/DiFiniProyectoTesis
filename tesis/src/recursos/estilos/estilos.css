@@ -841,15 +841,6 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     border-radius: 6px;
 }
 
-.seccion-botones-documentacion {
-    margin: 0;
-}
-
-.seccion-botones-documentacion .boton-primario {
-    padding: 7px 22px;
-    font-size: 13px;
-}
-
 /*Contenido tarjeta documentacion---*/
 .documentacion-guardada {
     display: flex;
@@ -884,6 +875,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 .item-documentacion .boton-contorno {
     flex-shrink: 0;
 }
+
 
 /*-----------------DISEÑO RESPONSIVO GENERAL-------------------------*/
 .encabezado-principal,
@@ -1668,11 +1660,6 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
         padding: 6px 10px;
         font-size: 12px;
     }
-
-    .seccion-botones-documentacion .boton-primario {
-        padding: 7px 12px;
-        font-size: 12px;
-    }
 }
 
 @media (max-width: 560px) {
@@ -1701,16 +1688,6 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
         min-width: 0;
         max-width: none;
         padding: 6px 8px;
-        font-size: 11px;
-    }
-
-    .seccion-botones-documentacion {
-        width: 100%;
-    }
-
-    .seccion-botones-documentacion .boton-primario {
-        width: 100%;
-        padding: 7px 10px;
         font-size: 11px;
     }
 
