@@ -1,32 +1,17 @@
 //------------ETIQUETAS DE ESTADO-------------
 import { normalizarTexto } from "./texto.js";
 
+const PALABRAS_CADUCADO = ["inactiv", "no pag", "demor", "rechaz", "caduc", "vencid", "bloque", "baja"];
+const PALABRAS_PENDIENTE = ["pend", "vence", "por vencer", "revision", "revis", "taller", "manten", "sin vencimiento"];
+
 export function obtenerClaseEstadoEtiqueta(estadoTexto) {
     const texto = normalizarTexto(estadoTexto);
 
-    if (
-        texto.includes("inactiv") ||
-        texto.includes("no pag") ||
-        texto.includes("demor") ||
-        texto.includes("rechaz") ||
-        texto.includes("caduc") ||
-        texto.includes("vencid") ||
-        texto.includes("bloque") ||
-        texto.includes("baja")
-    ) {
+    if (PALABRAS_CADUCADO.some((palabra) => texto.includes(palabra))) {
         return "etiqueta-estado-caducado";
     }
 
-    if (
-        texto.includes("pend") ||
-        texto.includes("vence") ||
-        texto.includes("por vencer") ||
-        texto.includes("revision") ||
-        texto.includes("revis") ||
-        texto.includes("taller") ||
-        texto.includes("manten") ||
-        texto.includes("sin vencimiento")
-    ) {
+    if (PALABRAS_PENDIENTE.some((palabra) => texto.includes(palabra))) {
         return "etiqueta-estado-pendiente";
     }
 

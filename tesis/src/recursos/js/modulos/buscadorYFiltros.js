@@ -1,50 +1,32 @@
-function normalizarTexto(texto) {
-    return String(texto ?? "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
+//------------BUSCADOR Y FILTROS---------------
+import { normalizarTexto, esOpcionTodos } from "./texto.js";
 
 // 1. Buscador por texto
 export function buscarPorTexto(registros, textoBusqueda, obtenerCampos) {
-    const texto = normalizarTexto(textoBusqueda);
-    if (!texto) return registros;
+    const textoBuscado = normalizarTexto(textoBusqueda);
+    if (!textoBuscado) return registros;
 
-    const resultado = [];
-    for (let i = 0; i < registros.length; i++) {
-        const campos = obtenerCampos(registros[i]) || [];
-        for (let j = 0; j < campos.length; j++) {
-            if (normalizarTexto(campos[j]).includes(texto)) {
-                resultado.push(registros[i]);
-                break;
-            }
-        }
-    }
-    return resultado;
+    return registros.filter((registro) => {
+        const campos = obtenerCampos(registro) || [];
+        return campos.some((campo) => normalizarTexto(campo).includes(textoBuscado));
+    });
 }
 
 // 2. Filtro por combo (<select>)
 export function filtrarPorCombo(registros, valorSeleccionado, obtenerValor) {
-    const valor = normalizarTexto(valorSeleccionado);
-    if (!valor || valor === "todos" || valor === "todas") return registros;
+    if (esOpcionTodos(valorSeleccionado)) return registros;
 
-    const resultado = [];
-    for (let i = 0; i < registros.length; i++) {
-        if (normalizarTexto(obtenerValor(registros[i])) === valor) {
-            resultado.push(registros[i]);
-        }
-    }
-    return resultado;
+    const valorBuscado = normalizarTexto(valorSeleccionado);
+    return registros.filter((registro) => normalizarTexto(obtenerValor(registro)) === valorBuscado);
 }
 
 // 3. Filtro por radio (<input type="radio">)
 export function filtrarPorRadio(registros, nombreRadio, evaluarRegistro) {
-    const marcado = document.querySelector(`input[name="${nombreRadio}"]:checked`);
-    const valor = marcado ? normalizarTexto(marcado.value) : "todos";
-    if (!valor || valor === "todos" || valor === "todas") return registros;
+    const opcionMarcada = document.querySelector(`input[name="${nombreRadio}"]:checked`);
+    const valorElegido = opcionMarcada ? opcionMarcada.value : "todos";
 
-    const resultado = [];
-    for (let i = 0; i < registros.length; i++) {
-        if (evaluarRegistro(registros[i], valor)) {
-            resultado.push(registros[i]);
-        }
-    }
-    return resultado;
+    if (esOpcionTodos(valorElegido)) return registros;
+
+    const valorNormalizado = normalizarTexto(valorElegido);
+    return registros.filter((registro) => evaluarRegistro(registro, valorNormalizado));
 }

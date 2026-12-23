@@ -1,5 +1,5 @@
 //====================IMPORTACIONES==============================
-import { guardarEnStorage, leerGuardado } from "./almacenamientoLocal.js";
+import { guardarEnAlmacenamiento, leerGuardado } from "./almacenamientoLocal.js";
 import { rellenarCombos } from "./rellenarCombos.js";
 import { normalizarTexto } from "./texto.js";
 
@@ -27,16 +27,26 @@ export function obtenerElementosFormularioUsuarios() {
 // Busca un chofer por su nombre completo dentro de choferesReferencia y devuelve su id numérico
 function obtenerChoferIdPorNombre(nombreCompleto) {
     const nombreBuscado = normalizarTexto(nombreCompleto);
-    const encontrado = choferesReferencia.find((ch) => {
-        const nombre = `${ch.nombre || ch.datosPersonales?.nombre || ""} ${ch.apellido || ch.datosPersonales?.apellido || ""}`.trim();
-        return normalizarTexto(nombre) === nombreBuscado;
-    });
-    return encontrado ? (encontrado.id ?? null) : null;
+    for (let i = 0; i < choferesReferencia.length; i++) {
+        const ch = choferesReferencia[i];
+        if (!ch) continue;
+        const personales = ch.datosPersonales || {};
+        const nombre = ((ch.nombre || personales.nombre || "") + " " + (ch.apellido || personales.apellido || "")).trim();
+        if (normalizarTexto(nombre) === nombreBuscado) {
+            if (ch.id !== undefined && ch.id !== null) {
+                return ch.id;
+            }
+            return null;
+        }
+    }
+    return null;
 }
 
 // Muestra u oculta el combo de chofer dependiendo del rol elegido en #rol-sistema
 export function alternarCampoChoferPorRol() {
-    const { selectRol, selectChofer } = obtenerElementosFormularioUsuarios();
+    const elementos = obtenerElementosFormularioUsuarios();
+    const selectRol = elementos.selectRol;
+    const selectChofer = elementos.selectChofer;
     const contenedorChofer = selectChofer ? selectChofer.closest(".campo-individual") : null;
 
     if (!selectRol || !selectChofer || !contenedorChofer) return;
@@ -51,7 +61,11 @@ export function alternarCampoChoferPorRol() {
 }
 
 function inicializarEventosCombosUsuarios() {
-    const { selectRol, selectChofer, campoNombre, campoUsuario } = obtenerElementosFormularioUsuarios();
+    const elementos = obtenerElementosFormularioUsuarios();
+    const selectRol = elementos.selectRol;
+    const selectChofer = elementos.selectChofer;
+    const campoNombre = elementos.campoNombre;
+    const campoUsuario = elementos.campoUsuario;
 
     if (selectRol) {
         selectRol.addEventListener("change", alternarCampoChoferPorRol);
@@ -74,7 +88,10 @@ function inicializarEventosCombosUsuarios() {
 //==================================ESTADO FORMULARIO========================================
 // Deja el formulario limpio y vuelve al modo de creación de cuenta nueva
 export function limpiarFormularioUsuarios() {
-    const { formulario, campoContrasena, botonGuardar } = obtenerElementosFormularioUsuarios();
+    const elementos = obtenerElementosFormularioUsuarios();
+    const formulario = elementos.formulario;
+    const campoContrasena = elementos.campoContrasena;
+    const botonGuardar = elementos.botonGuardar;
 
     idUsuarioEnEdicion = null;
     if (formulario) formulario.reset();
@@ -90,20 +107,23 @@ export function limpiarFormularioUsuarios() {
 export function cargarUsuarioEnFormulario(usuario) {
     if (!usuario) return;
 
-    const {
-        selectRol,
-        selectChofer,
-        campoNombre,
-        campoUsuario,
-        campoContrasena,
-        selectEstado,
-        botonGuardar,
-    } = obtenerElementosFormularioUsuarios();
+    const elementos = obtenerElementosFormularioUsuarios();
+    const selectRol = elementos.selectRol;
+    const selectChofer = elementos.selectChofer;
+    const campoNombre = elementos.campoNombre;
+    const campoUsuario = elementos.campoUsuario;
+    const campoContrasena = elementos.campoContrasena;
+    const selectEstado = elementos.selectEstado;
+    const botonGuardar = elementos.botonGuardar;
 
     idUsuarioEnEdicion = usuario.id;
 
     if (selectRol) {
-        selectRol.value = normalizarTexto(usuario.rol) === "chofer" ? "chofer" : usuario.rol;
+        if (normalizarTexto(usuario.rol) === "chofer") {
+            selectRol.value = "chofer";
+        } else {
+            selectRol.value = usuario.rol;
+        }
         alternarCampoChoferPorRol();
     }
 
@@ -121,8 +141,11 @@ export function cargarUsuarioEnFormulario(usuario) {
     if (selectEstado) selectEstado.value = usuario.estado || "Activo";
     if (botonGuardar) botonGuardar.textContent = "Actualizar cuenta";
 
-    document.getElementById("formulario-roles")?.scrollIntoView({ behavior: "smooth" });
-    campoNombre?.focus();
+    const formularioRoles = document.getElementById("formulario-roles");
+    if (formularioRoles) {
+        formularioRoles.scrollIntoView({ behavior: "smooth" });
+    }
+    if (campoNombre) campoNombre.focus();
 }
 
 // Limpia el formulario solo si el usuario eliminado era el que estaba en edición
@@ -134,44 +157,53 @@ export function limpiarSiEraUsuarioEnEdicion(idRegistro) {
 
 //==================================LECTURA Y GUARDADO========================================
 function obtenerDatosFormularioCuenta() {
-    const {
-        selectRol,
-        selectChofer,
-        campoNombre,
-        campoUsuario,
-        campoContrasena,
-        selectEstado,
-    } = obtenerElementosFormularioUsuarios();
+    const elementos = obtenerElementosFormularioUsuarios();
+    const selectRol = elementos.selectRol;
+    const selectChofer = elementos.selectChofer;
+    const campoNombre = elementos.campoNombre;
+    const campoUsuario = elementos.campoUsuario;
+    const campoContrasena = elementos.campoContrasena;
+    const selectEstado = elementos.selectEstado;
 
-    const esChofer = normalizarTexto(selectRol?.value) === "chofer";
-    const rolTexto = esChofer ? "Chofer" : (selectRol?.value || "");
+    const valorRol = selectRol ? selectRol.value : "";
+    const esChofer = normalizarTexto(valorRol) === "chofer";
+    let rolTexto = valorRol;
+    if (esChofer) {
+        rolTexto = "Chofer";
+    }
+
+    let choferId = null;
+    if (esChofer && selectChofer) {
+        choferId = obtenerChoferIdPorNombre(selectChofer.value);
+    }
 
     return {
-        nombreCompleto: (campoNombre?.value || "").trim(),
-        nombreUsuario: (campoUsuario?.value || "").trim().toLowerCase(),
-        contrasena: campoContrasena?.value || "",
+        nombreCompleto: (campoNombre ? campoNombre.value : "").trim(),
+        nombreUsuario: (campoUsuario ? campoUsuario.value : "").trim().toLowerCase(),
+        contrasena: campoContrasena ? campoContrasena.value : "",
         rol: rolTexto,
-        estado: selectEstado?.value || "Activo",
-        choferId: esChofer ? obtenerChoferIdPorNombre(selectChofer?.value) : null,
+        estado: selectEstado ? selectEstado.value : "Activo",
+        choferId: choferId,
     };
 }
 
 function obtenerListaActualUsuarios(claveStorage) {
-    const guardados = leerGuardado(claveStorage) || [];
+    const guardados = leerGuardado(claveStorage);
     if (Array.isArray(guardados)) return guardados;
-    if (Array.isArray(guardados.usuarios)) return guardados.usuarios;
+    if (guardados && Array.isArray(guardados.usuarios)) return guardados.usuarios;
     return [];
 }
 
 function inicializarBotonCancelarCuenta() {
-    const { formulario, botonCancelar } = obtenerElementosFormularioUsuarios();
-    if (!botonCancelar || !formulario) return;
+    const elementos = obtenerElementosFormularioUsuarios();
+    if (!elementos.botonCancelar || !elementos.formulario) return;
 
-    botonCancelar.addEventListener("click", limpiarFormularioUsuarios);
+    elementos.botonCancelar.addEventListener("click", limpiarFormularioUsuarios);
 }
 
 function inicializarBotonGuardarCuenta(claveStorage, alGuardar) {
-    const { formulario } = obtenerElementosFormularioUsuarios();
+    const elementos = obtenerElementosFormularioUsuarios();
+    const formulario = elementos.formulario;
     if (!formulario) return;
 
     formulario.addEventListener("submit", (evento) => {
@@ -179,32 +211,44 @@ function inicializarBotonGuardarCuenta(claveStorage, alGuardar) {
 
         const datosCuenta = obtenerDatosFormularioCuenta();
         const listaActual = obtenerListaActualUsuarios(claveStorage);
-        let nuevaLista;
+        const nuevaLista = [];
 
         if (idUsuarioEnEdicion !== null) {
-            nuevaLista = listaActual.map((u) => {
-                if (String(u.id) !== String(idUsuarioEnEdicion)) return u;
-                return {
-                    ...u,
-                    ...datosCuenta,
-                    contrasena: datosCuenta.contrasena ? datosCuenta.contrasena : u.contrasena,
-                };
-            });
-        } else {
-            const nuevoId = listaActual.length > 0
-                ? Math.max(...listaActual.map((u) => Number(u.id) || 0)) + 1
-                : 1;
+            for (let i = 0; i < listaActual.length; i++) {
+                const u = listaActual[i];
+                if (!u) continue;
+                if (String(u.id) !== String(idUsuarioEnEdicion)) {
+                    nuevaLista.push(u);
+                    continue;
+                }
 
-            nuevaLista = [
-                ...listaActual,
-                {
-                    id: nuevoId,
-                    ...datosCuenta,
-                },
-            ];
+                let contrasenaFinal = u.contrasena;
+                if (datosCuenta.contrasena) {
+                    contrasenaFinal = datosCuenta.contrasena;
+                }
+
+                nuevaLista.push(Object.assign({}, u, datosCuenta, {
+                    contrasena: contrasenaFinal,
+                }));
+            }
+        } else {
+            let maxId = 0;
+            for (let i = 0; i < listaActual.length; i++) {
+                const u = listaActual[i];
+                const numeroId = u ? Number(u.id) || 0 : 0;
+                if (numeroId > maxId) {
+                    maxId = numeroId;
+                }
+            }
+
+            for (let i = 0; i < listaActual.length; i++) {
+                nuevaLista.push(listaActual[i]);
+            }
+
+            nuevaLista.push(Object.assign({ id: maxId + 1 }, datosCuenta));
         }
 
-        guardarEnStorage(claveStorage, nuevaLista);
+        guardarEnAlmacenamiento(claveStorage, nuevaLista);
         limpiarFormularioUsuarios();
 
         if (typeof alGuardar === "function") {
@@ -214,13 +258,19 @@ function inicializarBotonGuardarCuenta(claveStorage, alGuardar) {
 }
 
 //==================================INICIALIZACIÓN========================================
-export function inicializarFormularioUsuarios({ claveStorage, choferes = [], alGuardar }) {
-    choferesReferencia = Array.isArray(choferes) ? choferes : [];
+export function inicializarFormularioUsuarios(opciones) {
+    const config = opciones || {};
+    const claveStorage = config.claveStorage || "usuarios";
+    const alGuardar = config.alGuardar;
+    choferesReferencia = Array.isArray(config.choferes) ? config.choferes : [];
 
     rellenarCombos(
         "#seleccionar-chofer, .js-combo-choferes",
         choferesReferencia,
-        (ch) => `${ch.nombre || ch.datosPersonales?.nombre || ""} ${ch.apellido || ch.datosPersonales?.apellido || ""}`.trim(),
+        (ch) => {
+            const personales = ch.datosPersonales || {};
+            return ((ch.nombre || personales.nombre || "") + " " + (ch.apellido || personales.apellido || "")).trim();
+        },
         "Seleccionar chofer",
         ""
     );

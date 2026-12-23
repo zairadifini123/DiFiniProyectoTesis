@@ -167,18 +167,7 @@
                     </div>
                     
                     <div id="documentacion-guardada" class="documentacion-guardada">
-                        <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaPresupuestoPredeterminado.pdf" class="item-documentacion-enlace">OSDE - Planilla de presupuesto</a>        
-                            <button type="button" class="boton-secundario">Ver archivo</button>
-                        </div>
-                        <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">OSDE - Planilla de asistencia</a>
-                            <button type="button" class="boton-secundario">Ver archivo</button>
-                        </div>
-                        <div class="item-documentacion">
-                            <a href="./recursos/enlaces/planillaAsistenciaPredeterminada.pdf" class="item-documentacion-enlace">OSDE - Planilla de ficha médica</a>
-                            <button type="button" class="boton-secundario">Ver archivo</button>
-                        </div>
+                        
                     </div>
                 </div>
 
@@ -314,40 +303,13 @@
                     </div>
 
                     <section id="seccion-si-hay-documentacion" class="si-hay-documentacion">
-                        <div class="contenedor-si-documentacion">
-                            <p class="subdescripcion-seccion">Ingrese documentación general de esta obra social sin incluir planilla de presupuesto o asistencia</p>
-                            <div id="lista-documentos-requeridos">
-                                <div class="tarjeta-documentacion item-documento-requerido">
-                                    <p class="titulo-contenedor-documentacion">Documento #1</p>
-                                    <div class="formulario" id="formulario-documentacion-requerida-1">
-                                        <div class="campos-formulario-documentacion">
-                                            <div class="campo-individual">
-                                                <label for="nombre-documentacion-1" class="etiqueta-formulario">Nombre de documentación</label>
-                                                <input type="text" id="nombre-documentacion-1" name="nombre-documentacion" class="campo-texto" placeholder="Ej: OSDE ficha médica" required>
-                                            </div>
-
-                                            <div class="campo-individual">
-                                                <label for="archivo-documentacion-1" class="etiqueta-formulario">Archivo (PDF, foto, etc)</label>
-                                                <input type="file" id="archivo-documentacion-1" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="seccion-botones">
-                                <button type="button" id="boton-agregar-documentacion-requerida" class="boton-contorno">
-                                    + Agregar otra documentación
-                                </button>
-                            </div>
-                        </div>
-
                         <div class="tarjetas-documentacion">
                             <div class="tarjeta-documentacion">
                                 <h2 class="titulo-seccion">Espacio exclusivo para la planilla de presupuesto</h2>
                                 <div class="formulario" id="formulario-planilla-presupuesto">
                                     <div class="campos-formulario">
                                         <div class="campo-individual">
-                                            <label for="tipo-ficha-presupuesto" class="etiqueta-formulario">Tipo de ficha</label>
+                                            <label for="tipo-ficha-presupuesto" class="etiqueta-formulario">¿Qué tipo de planilla usa?</label>
                                             <select id="tipo-ficha-presupuesto" name="tipo-ficha" class="campo-combo" required>
                                                 <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
                                                 <option value="ficha-obra-social">Ficha de obra social</option>
@@ -372,7 +334,7 @@
                                 <div class="formulario" id="formulario-planilla-asistencia">
                                     <div class="campos-formulario">
                                         <div class="campo-individual">
-                                            <label for="tipo-ficha-asistencia" class="etiqueta-formulario">Tipo de ficha</label>
+                                            <label for="tipo-ficha-asistencia" class="etiqueta-formulario">¿Qué tipo de planilla usa?</label>
                                             <select id="tipo-ficha-asistencia" name="tipo-ficha" class="campo-combo" required>
                                                 <option value="ficha-propia-empresa">Ficha propia de la empresa</option>
                                                 <option value="ficha-obra-social">Ficha de obra social</option>
@@ -390,6 +352,33 @@
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="contenedor-si-documentacion">
+                            <p class="subdescripcion-seccion">Ingrese documentación general de esta obra social sin incluir planilla de presupuesto o asistencia</p>
+                            <div id="lista-documentos-requeridos">
+                                <div class="tarjeta-documentacion item-documento-requerido">
+                                    <p class="titulo-contenedor-documentacion">Documento #1</p>
+                                    <div class="formulario" id="formulario-documentacion-requerida-1">
+                                        <div class="campos-formulario-documentacion">
+                                            <div class="campo-individual">
+                                                <label for="nombre-documentacion-1" class="etiqueta-formulario">Nombre de documentación</label>
+                                                <input type="text" id="nombre-documentacion-1" name="nombre-documentacion" class="campo-texto" placeholder="Ej: OSDE ficha médica" required>
+                                            </div>
+
+                                            <div class="campo-individual">
+                                                <label for="archivo-documentacion-1" class="etiqueta-formulario">Archivo (PDF, foto, etc)</label>
+                                                <input type="file" id="archivo-documentacion-1" name="archivo-documentacion" class="campo-archivo" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="seccion-botones">
+                                <button type="button" id="boton-agregar-documentacion-requerida" class="boton-contorno">
+                                    + Agregar otra documentación
+                                </button>
                             </div>
                         </div>
                     </section>

@@ -1,34 +1,29 @@
 //------ACCIONES DE TABLA-----------------------
-
-import { leerGuardado, guardarEnStorage } from "./almacenamientoLocal.js";
+import { leerGuardado, guardarEnAlmacenamiento } from "./almacenamientoLocal.js";
 import { inicializarMenusAcciones } from "./mostrarAccionesTabla.js";
 
-//Busca un registro por id dentro de una lista
-function buscarRegistroPorId(lista, idRegistro) {
-    for (let i = 0; i < lista.length; i++) {
-        if (String(lista[i].id) === String(idRegistro)) {
-            return lista[i];
-        }
-    }
-    return null;
+function obtenerListaSegura(claveAlmacenamiento) {
+    const datos = leerGuardado(claveAlmacenamiento);
+    if (Array.isArray(datos)) return datos;
+    if (datos && Array.isArray(datos.clientes)) return datos.clientes;
+    return [];
 }
 
-//Elimina un registro por id y guarda la lista nueva
+// Busca un registro por id dentro de una lista
+function buscarRegistroPorId(lista, idRegistro) {
+    return lista.find((registro) => registro && String(registro.id) === String(idRegistro)) || null;
+}
+
+// Elimina un registro por id y guarda la lista nueva
 function borrarRegistroPorId(claveAlmacenamiento, idRegistro) {
-    const lista = leerGuardado(claveAlmacenamiento) || [];
-    const nuevaLista = [];
+    const lista = obtenerListaSegura(claveAlmacenamiento);
+    const nuevaLista = lista.filter((registro) => registro && String(registro.id) !== String(idRegistro));
 
-    for (let i = 0; i < lista.length; i++) {
-        if (String(lista[i].id) !== String(idRegistro)) {
-            nuevaLista.push(lista[i]);
-        }
-    }
-
-    guardarEnStorage(claveAlmacenamiento, nuevaLista);
+    guardarEnAlmacenamiento(claveAlmacenamiento, nuevaLista);
     return nuevaLista;
 }
 
-//Conecta el menú ⋮ de una tabla con una configuración simple
+// Conecta el menú ⋮ de una tabla con una configuración simple
 export function inicializarAccionesTabla(configuracion) {
     const selectorTabla = configuracion.selectorTabla || ".cuerpo-tabla";
     const cuerpoTabla = document.querySelector(selectorTabla);
@@ -38,7 +33,7 @@ export function inicializarAccionesTabla(configuracion) {
         if (!idRegistro) return;
 
         const clave = configuracion.claveAlmacenamiento;
-        const lista = leerGuardado(clave) || [];
+        const lista = obtenerListaSegura(clave);
         const registro = buscarRegistroPorId(lista, idRegistro);
 
         if (accion === "ver-mas") {

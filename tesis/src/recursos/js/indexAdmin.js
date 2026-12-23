@@ -1,5 +1,5 @@
 //====================IMPORTACIONES==============================
-import { cargarInicialJson, sincronizarJsonConStorage, guardarEnStorage, leerGuardado } from "./modulos/almacenamientoLocal.js";
+import { cargarInicialJson, sincronizarJsonConAlmacenamiento, guardarEnAlmacenamiento, leerGuardado } from "./modulos/almacenamientoLocal.js";
 import { URL_CHOFERES, URL_USUARIOS, URL_DOCUMENTACION_PROPIA } from "./config.js";
 import { inicializarAccionesTabla } from "./modulos/accionesTabla.js";
 import { normalizarTexto } from "./modulos/texto.js";
@@ -26,13 +26,33 @@ let choferesCargados = [];
 let documentacionCargada = [];
 
 //=============================NAVEGACION====================================
+function extraerListaUsuarios(datos) {
+    if (Array.isArray(datos)) {
+        return datos;
+    }
+    if (datos && Array.isArray(datos.usuarios)) {
+        return datos.usuarios;
+    }
+    return [];
+}
+
 function mostrarSeccionIndex(idSeccionActiva) {
+    if (!idSeccionActiva) return;
+
     alternarSecciones(idSeccionActiva, seccionesIndex);
     actualizarEstadoBotones(botonesIndex, idSeccionActiva);
+
+    for (let i = 0; i < seccionesIndex.length; i++) {
+        const idSeccion = seccionesIndex[i];
+        const elemento = document.getElementById(idSeccion);
+        if (!elemento) continue;
+        elemento.hidden = (idSeccion !== idSeccionActiva);
+    }
+
     aplicarFiltroRoles();
 
     if (idSeccionActiva === "usuarios-y-permisos") {
-        usuariosCargados = leerGuardado(CLAVE_USUARIOS) || [];
+        usuariosCargados = extraerListaUsuarios(leerGuardado(CLAVE_USUARIOS));
         renderizarTablaUsuarios(usuariosCargados);
     }
 }
@@ -42,9 +62,11 @@ function inicializarNavegacionAdmin() {
 
     const botonesSeccion = document.querySelectorAll(botonesIndex);
     for (let i = 0; i < botonesSeccion.length; i++) {
-        botonesSeccion[i].addEventListener("click", () => {
-            if (botonesSeccion[i].dataset.seccion) {
-                mostrarSeccionIndex(botonesSeccion[i].dataset.seccion);
+        const boton = botonesSeccion[i];
+        boton.addEventListener("click", (evento) => {
+            evento.preventDefault();
+            if (boton.dataset && boton.dataset.seccion) {
+                mostrarSeccionIndex(boton.dataset.seccion);
             }
         });
     }
@@ -52,26 +74,29 @@ function inicializarNavegacionAdmin() {
 
 function esAdministrador() {
     const sesion = obtenerSesionActual();
-    return Boolean(sesion && normalizarTexto(sesion.rol) === "administrador");
+    if (!sesion) return false;
+    return normalizarTexto(sesion.rol) === "administrador";
 }
 
 //====================================CARGA DE DATOS============================
 async function cargarDatosChoferes() {
     await cargarInicialJson(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
-    const choferes = await sincronizarJsonConStorage(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
-    return Array.isArray(choferes) ? choferes : [];
+    const choferes = await sincronizarJsonConAlmacenamiento(CLAVE_CHOFERES, URL_CHOFERES, "choferes");
+    if (Array.isArray(choferes)) return choferes;
+    return [];
 }
 
 async function cargarDatosUsuarios() {
     await cargarInicialJson(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
-    const usuarios = await sincronizarJsonConStorage(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
-    return Array.isArray(usuarios) ? usuarios : [];
+    const usuarios = await sincronizarJsonConAlmacenamiento(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
+    return extraerListaUsuarios(usuarios);
 }
 
 async function cargarDocumentacionPropia() {
     await cargarInicialJson(CLAVE_DOCUMENTACION_PROPIA, URL_DOCUMENTACION_PROPIA, null);
-    const lista = await sincronizarJsonConStorage(CLAVE_DOCUMENTACION_PROPIA, URL_DOCUMENTACION_PROPIA, null);
-    return Array.isArray(lista) ? lista : [];
+    const lista = await sincronizarJsonConAlmacenamiento(CLAVE_DOCUMENTACION_PROPIA, URL_DOCUMENTACION_PROPIA, null);
+    if (Array.isArray(lista)) return lista;
+    return [];
 }
 
 //==================================DOCUMENTACION PREDETERMINADA========================================
@@ -80,7 +105,7 @@ function normalizarRutaArchivo(archivo) {
     if (archivo.startsWith("./") || archivo.startsWith("../") || archivo.startsWith("http")) {
         return archivo;
     }
-    return `./recursos/enlaces/${archivo}`;
+    return "./recursos/enlaces/" + archivo;
 }
 
 function renderizarDocumentacionGuardada(lista) {
@@ -90,23 +115,30 @@ function renderizarDocumentacionGuardada(lista) {
     contenedor.innerHTML = "";
 
     if (!Array.isArray(lista) || lista.length === 0) {
-        contenedor.innerHTML = `<p class="subdescripcion-seccion">No hay documentación guardada.</p>`;
+        contenedor.innerHTML = '<p class="subdescripcion-seccion">No hay documentación guardada.</p>';
         return;
     }
 
     for (let i = 0; i < lista.length; i++) {
         const doc = lista[i];
+        if (!doc) continue;
+
+        let idDoc = "";
+        if (doc.id !== undefined && doc.id !== null) {
+            idDoc = String(doc.id);
+        }
         const fila = document.createElement("div");
         fila.className = "item-documentacion";
-        fila.dataset.id = doc.id ?? "";
+        fila.dataset.id = idDoc;
 
         const rutaArchivo = normalizarRutaArchivo(doc.archivo);
+        const nombreDoc = doc.nombreDocumentacion || "Documento sin nombre";
 
         fila.innerHTML = `
             <a href="${rutaArchivo}" target="_blank" rel="noopener" class="item-documentacion-enlace">
-                ${doc.nombreDocumentacion || "Documento sin nombre"}
+                ${nombreDoc}
             </a>
-            <button type="button" class="boton-secundario" data-accion="borrar-doc" data-id="${doc.id ?? ""}">
+            <button type="button" class="boton-secundario" data-accion="borrar-doc" data-id="${idDoc}">
                 Borrar
             </button>
         `;
@@ -161,17 +193,32 @@ function inicializarBorradoDocumentacion() {
     if (!contenedorGuardada) return;
 
     contenedorGuardada.addEventListener("click", (evento) => {
-        const botonBorrar = evento.target.closest("[data-accion='borrar-doc']");
+        const botonBorrar = evento.target.closest('[data-accion="borrar-doc"]');
         if (!botonBorrar) return;
 
         const idDoc = botonBorrar.dataset.id;
-        const docEncontrado = documentacionCargada.find((d) => String(d.id) === String(idDoc));
-        const nombreDoc = docEncontrado?.nombreDocumentacion || "este documento";
+        let docEncontrado = null;
+        for (let i = 0; i < documentacionCargada.length; i++) {
+            const item = documentacionCargada[i];
+            if (item && String(item.id) === String(idDoc)) {
+                docEncontrado = item;
+                break;
+            }
+        }
 
-        if (!confirm(`¿Deseás borrar "${nombreDoc}"?`)) return;
+        const nombreDoc = (docEncontrado && docEncontrado.nombreDocumentacion) || "este documento";
+        if (!confirm('¿Deseás borrar "' + nombreDoc + '"?')) return;
 
-        documentacionCargada = documentacionCargada.filter((d) => String(d.id) !== String(idDoc));
-        guardarEnStorage(CLAVE_DOCUMENTACION_PROPIA, documentacionCargada);
+        const nuevaLista = [];
+        for (let i = 0; i < documentacionCargada.length; i++) {
+            const item = documentacionCargada[i];
+            if (item && String(item.id) !== String(idDoc)) {
+                nuevaLista.push(item);
+            }
+        }
+
+        documentacionCargada = nuevaLista;
+        guardarEnAlmacenamiento(CLAVE_DOCUMENTACION_PROPIA, documentacionCargada);
         renderizarDocumentacionGuardada(documentacionCargada);
     });
 }
@@ -185,33 +232,41 @@ function inicializarFormularioDocumentacion(contenedorFilas) {
 
         const bloques = contenedorFilas.querySelectorAll(".campos-formulario");
 
-        let siguienteId = documentacionCargada.length > 0
-            ? Math.max(...documentacionCargada.map((d) => Number(d.id) || 0)) + 1
-            : 1;
+        let maxId = 0;
+        for (let i = 0; i < documentacionCargada.length; i++) {
+            const doc = documentacionCargada[i];
+            const numeroId = doc ? Number(doc.id) || 0 : 0;
+            if (numeroId > maxId) {
+                maxId = numeroId;
+            }
+        }
+        let siguienteId = maxId + 1;
 
         for (let i = 0; i < bloques.length; i++) {
             const bloque = bloques[i];
-            const campoNombre = bloque.querySelector("input[name='nombre-documentacion']");
-            const campoArchivo = bloque.querySelector("input[name='archivo-documentacion']");
+            const campoNombre = bloque.querySelector('input[name="nombre-documentacion"]');
+            const campoArchivo = bloque.querySelector('input[name="archivo-documentacion"]');
 
-            const nombreDoc = (campoNombre?.value || "").trim();
-            const archivoSeleccionado = campoArchivo?.files?.[0];
+            const valorNombre = campoNombre ? campoNombre.value : "";
+            const nombreDoc = valorNombre.trim();
             if (!nombreDoc) continue;
 
-            const nombreArchivo = archivoSeleccionado
-                ? archivoSeleccionado.name
-                : "planillaPresupuestoPredeterminado.pdf";
+            let nombreArchivo = "planillaPresupuestoPredeterminado.pdf";
+            if (campoArchivo && campoArchivo.files && campoArchivo.files[0]) {
+                nombreArchivo = campoArchivo.files[0].name;
+            }
 
             documentacionCargada.push({
-                id: siguienteId++,
+                id: siguienteId,
                 tipoFicha: "Ficha propia de la empresa",
                 grupoDocumentacion: "Propia de la empresa",
                 nombreDocumentacion: nombreDoc,
                 archivo: nombreArchivo,
             });
+            siguienteId = siguienteId + 1;
         }
 
-        guardarEnStorage(CLAVE_DOCUMENTACION_PROPIA, documentacionCargada);
+        guardarEnAlmacenamiento(CLAVE_DOCUMENTACION_PROPIA, documentacionCargada);
         renderizarDocumentacionGuardada(documentacionCargada);
         resetearFilasDocumentacion();
     });
@@ -244,7 +299,11 @@ function renderizarTablaUsuarios(usuarios) {
         const usuario = usuarios[i] || {};
         const fila = document.createElement("tr");
         fila.className = "filas-datos";
-        fila.dataset.id = usuario.id ?? "";
+        let idUsuario = "";
+        if (usuario.id !== undefined && usuario.id !== null) {
+            idUsuario = String(usuario.id);
+        }
+        fila.dataset.id = idUsuario;
 
         const nombreCompleto = usuario.nombreCompleto || usuario.nombre || "";
         const nombreUsuario = usuario.nombreUsuario || usuario.usuario || "";
@@ -267,15 +326,18 @@ function renderizarTablaUsuarios(usuarios) {
 function verUsuario(usuario) {
     if (!usuario) return;
 
-    const detalle = [
-        `Nombre completo: ${usuario.nombreCompleto || "-"}`,
-        `Usuario: ${usuario.nombreUsuario || "-"}`,
-        `Rol: ${usuario.rol || "-"}`,
-        `Estado: ${usuario.estado || "Activo"}`,
-        usuario.choferId ? `ID de chofer vinculado: ${usuario.choferId}` : null,
-    ].filter(Boolean).join("\n");
+    const lineas = [
+        "Nombre completo: " + (usuario.nombreCompleto || "-"),
+        "Usuario: " + (usuario.nombreUsuario || "-"),
+        "Rol: " + (usuario.rol || "-"),
+        "Estado: " + (usuario.estado || "Activo"),
+    ];
 
-    alert(`DETALLE DE LA CUENTA\n\n${detalle}`);
+    if (usuario.choferId) {
+        lineas.push("ID de chofer vinculado: " + usuario.choferId);
+    }
+
+    alert("DETALLE DE LA CUENTA\n\n" + lineas.join("\n"));
 }
 
 function editarUsuario(usuario) {
@@ -293,15 +355,23 @@ function eliminarUsuario(usuario, idRegistro) {
 
     const nombre = usuario.nombreCompleto || usuario.nombreUsuario || "este usuario";
     const confirmado = confirm(
-        `¿Estás seguro de que deseás eliminar la cuenta de "${nombre}" (${usuario.rol})?\nEsta acción no se puede deshacer.`
+        '¿Estás seguro de que deseás eliminar la cuenta de "' + nombre + '" (' + usuario.rol + ')?\nEsta acción no se puede deshacer.'
     );
 
     if (!confirmado) return;
 
     limpiarSiEraUsuarioEnEdicion(idRegistro);
 
-    usuariosCargados = usuariosCargados.filter((u) => String(u.id) !== String(idRegistro));
-    guardarEnStorage(CLAVE_USUARIOS, usuariosCargados);
+    const nuevaLista = [];
+    for (let i = 0; i < usuariosCargados.length; i++) {
+        const item = usuariosCargados[i];
+        if (item && String(item.id) !== String(idRegistro)) {
+            nuevaLista.push(item);
+        }
+    }
+
+    usuariosCargados = nuevaLista;
+    guardarEnAlmacenamiento(CLAVE_USUARIOS, usuariosCargados);
     renderizarTablaUsuarios(usuariosCargados);
 }
 
@@ -312,8 +382,7 @@ function inicializarAccionesUsuarios() {
             if (Array.isArray(listaActualizada)) {
                 usuariosCargados = listaActualizada;
             } else {
-                const guardados = leerGuardado(CLAVE_USUARIOS) || [];
-                usuariosCargados = Array.isArray(guardados) ? guardados : (guardados.usuarios || []);
+                usuariosCargados = extraerListaUsuarios(leerGuardado(CLAVE_USUARIOS));
             }
             renderizarTablaUsuarios(usuariosCargados);
         },
@@ -340,7 +409,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         claveStorage: CLAVE_USUARIOS,
         choferes: choferesCargados,
         alGuardar: (listaActualizada) => {
-            usuariosCargados = listaActualizada;
+            usuariosCargados = extraerListaUsuarios(listaActualizada);
             renderizarTablaUsuarios(usuariosCargados);
         },
     });

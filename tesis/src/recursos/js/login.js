@@ -41,26 +41,42 @@ function iniciarEventosLimpieza() {
 
 async function obtenerUsuarios() {
     const usuarios = await cargarInicialJson(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
-    return Array.isArray(usuarios) ? usuarios : [];
+    if (Array.isArray(usuarios)) {
+        return usuarios;
+    }
+    return [];
 }
 
 function leerDatosFormulario(formulario) {
     const datosFormulario = new FormData(formulario);
+    const usuarioCrudo = datosFormulario.get("nombre-usuario");
+    const contrasenaCruda = datosFormulario.get("contrasena-sesion");
+
+    let nombreUsuario = "";
+    if (usuarioCrudo !== null && usuarioCrudo !== undefined) {
+        nombreUsuario = String(usuarioCrudo).trim().toLowerCase();
+    }
+
+    let contrasena = "";
+    if (contrasenaCruda !== null && contrasenaCruda !== undefined) {
+        contrasena = String(contrasenaCruda).trim();
+    }
+
     return {
-        nombreUsuario: String(datosFormulario.get("nombre-usuario") ?? "").trim().toLowerCase(),
-        contrasena: String(datosFormulario.get("contrasena-sesion") ?? "").trim(),
+        nombreUsuario: nombreUsuario,
+        contrasena: contrasena,
     };
 }
 
-function validarCamposVacios({ nombreUsuario, contrasena }) {
+function validarCamposVacios(datosForm) {
     let esValido = true;
 
-    if (!nombreUsuario) {
+    if (!datosForm.nombreUsuario) {
         mostrarError(errorUsuario, "Ingresá tu nombre de usuario.");
         esValido = false;
     }
 
-    if (!contrasena) {
+    if (!datosForm.contrasena) {
         mostrarError(errorContrasena, "Ingresá tu contraseña.");
         esValido = false;
     }
@@ -69,26 +85,43 @@ function validarCamposVacios({ nombreUsuario, contrasena }) {
 }
 
 function construirSesion(usuario) {
+    let choferId = null;
+    if (usuario.choferId !== undefined) {
+        choferId = usuario.choferId;
+    }
+
     return {
         id: usuario.id,
         nombreCompleto: usuario.nombreCompleto,
         nombreUsuario: usuario.nombreUsuario,
         rol: usuario.rol.trim().toLowerCase(),
         estado: usuario.estado,
-        choferId: usuario.choferId ?? null,
+        choferId: choferId,
     };
 }
 
 function autenticarUsuario(datosForm, listaUsuarios) {
-    const encontrado = listaUsuarios.find(
-        (usuario) => usuario.nombreUsuario.trim().toLowerCase() === datosForm.nombreUsuario
-    );
+    let encontrado = null;
+
+    for (let i = 0; i < listaUsuarios.length; i++) {
+        const usuario = listaUsuarios[i];
+        if (!usuario || !usuario.nombreUsuario) continue;
+        if (usuario.nombreUsuario.trim().toLowerCase() === datosForm.nombreUsuario) {
+            encontrado = usuario;
+            break;
+        }
+    }
 
     if (!encontrado) {
         return { ok: false, campo: "usuario", mensaje: "El nombre de usuario no existe." };
     }
 
-    if (String(encontrado.contrasena ?? "").trim() !== datosForm.contrasena) {
+    let contrasenaGuardada = "";
+    if (encontrado.contrasena !== undefined && encontrado.contrasena !== null) {
+        contrasenaGuardada = String(encontrado.contrasena).trim();
+    }
+
+    if (contrasenaGuardada !== datosForm.contrasena) {
         return { ok: false, campo: "contrasena", mensaje: "Contraseña incorrecta." };
     }
 

@@ -1,18 +1,16 @@
-export function aplicarFiltroRoles(rolActivo = document.body.dataset.vista) {
-    if (!rolActivo) {
-        return;
-    }
+//------------FILTRO DE ROLES------------------
+import { normalizarTexto } from "./texto.js";
 
-    const rolNormalizado = rolActivo.trim().toLowerCase();
+export function aplicarFiltroRoles(rolActivo = document.body.dataset.vista) {
+    if (!rolActivo) return;
+
+    const rolActual = normalizarTexto(rolActivo);
     const elementosConRol = document.querySelectorAll("[data-role]");
 
-    elementosConRol.forEach((elemento) => {
-        const rolesPermitidos = (elemento.dataset.role || "")
-            .split(",")
-            .map((rol) => rol.trim().toLowerCase())
-            .filter((rol) => rol !== "");
+    for (const elemento of elementosConRol) {
+        const rolesPermitidos = (elemento.dataset.role || "").split(",").map(normalizarTexto);
+        const tieneAcceso = rolesPermitidos.includes(rolActual);
 
-        const tieneAcceso = rolesPermitidos.includes(rolNormalizado);
         elemento.classList.toggle("oculto-por-rol", !tieneAcceso);
-    });
+    }
 }

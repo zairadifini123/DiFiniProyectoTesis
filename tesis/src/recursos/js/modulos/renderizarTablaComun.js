@@ -1,10 +1,10 @@
 //------------TABLA COMÚN---------------------
 import { obtenerClaseEstadoEtiqueta } from "./estadosEtiqueta.js";
 
-export function renderizarFilaVaciaTabla(cuerpoTabla, colspan, mensaje) {
+export function renderizarFilaVaciaTabla(cuerpoTabla, cantidadColumnas, mensaje) {
     cuerpoTabla.innerHTML = `
         <tr class="filas-datos">
-            <td class="celda-datos" colspan="${colspan}" style="text-align: center;">
+            <td class="celda-datos" colspan="${cantidadColumnas}" style="text-align: center;">
                 ${mensaje}
             </td>
         </tr>
@@ -12,18 +12,14 @@ export function renderizarFilaVaciaTabla(cuerpoTabla, colspan, mensaje) {
 }
 
 export function renderizarEtiquetaEstado(textoEstado) {
-    const clase = obtenerClaseEstadoEtiqueta(textoEstado);
-    return `<span class="etiqueta-estado-tabla ${clase}">${textoEstado}</span>`;
+    const claseEstado = obtenerClaseEstadoEtiqueta(textoEstado);
+    return `<span class="etiqueta-estado-tabla ${claseEstado}">${textoEstado}</span>`;
 }
 
 export function crearCeldaAccionesComun(id, nombreAtributo) {
     const celda = document.createElement("td");
     celda.className = "celda-datos";
-    if (id !== undefined && id !== null) {
-        celda.dataset[nombreAtributo] = String(id);
-    } else {
-        celda.dataset[nombreAtributo] = "";
-    }
+    celda.dataset[nombreAtributo] = id != null ? String(id) : "";
 
     celda.innerHTML = `
         <div class="acciones-tabla">

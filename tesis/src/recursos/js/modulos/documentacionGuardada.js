@@ -1,38 +1,40 @@
 //------------DOCUMENTACIÓN GUARDADA-----------
-export function renderizarListaDocumentacion(contenedorId, items, obtenerTexto) {
-    const contenedor = document.getElementById(contenedorId);
-    if (!contenedor) {
-        return;
-    }
+export function renderizarListaDocumentacion(idContenedor, documentos, obtenerTexto) {
+    const contenedor = document.getElementById(idContenedor);
+    if (!contenedor) return;
 
     contenedor.innerHTML = "";
 
-    if (!Array.isArray(items) || items.length === 0) {
+    if (!Array.isArray(documentos) || documentos.length === 0) {
         contenedor.innerHTML = `<p class="sin-resultados">No hay documentación para los filtros seleccionados.</p>`;
         return;
     }
 
-    for (const item of items) {
+    for (const documento of documentos) {
+        if (!documento) continue;
         const fila = document.createElement("div");
         fila.className = "item-documentacion";
 
+        const archivo = documento.archivo || "#";
         const enlace = document.createElement("a");
-        enlace.href = item.archivo;
+        enlace.href = archivo;
         enlace.className = "item-documentacion-enlace";
         enlace.target = "_blank";
         enlace.rel = "noopener";
-        enlace.textContent = obtenerTexto(item);
+        enlace.textContent = obtenerTexto(documento);
 
-        const boton = document.createElement("button");
-        boton.type = "button";
-        boton.className = "boton-secundario";
-        boton.textContent = "Ver archivo";
-        boton.addEventListener("click", () => {
-            window.open(item.archivo, "_blank", "noopener");
+        const botonVer = document.createElement("button");
+        botonVer.type = "button";
+        botonVer.className = "boton-secundario";
+        botonVer.textContent = "Ver archivo";
+        botonVer.addEventListener("click", () => {
+            if (documento.archivo) {
+                window.open(documento.archivo, "_blank", "noopener");
+            }
         });
 
         fila.appendChild(enlace);
-        fila.appendChild(boton);
+        fila.appendChild(botonVer);
         contenedor.appendChild(fila);
     }
 }

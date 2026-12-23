@@ -1,6 +1,6 @@
 //------IMPORTACIONES--------
 import { obtenerSesionActual } from "./modulos/inicializarVistaComun.js";
-import { cargarInicialJson, guardarEnStorage } from "./modulos/almacenamientoLocal.js";
+import { cargarInicialJson, guardarEnAlmacenamiento } from "./modulos/almacenamientoLocal.js";
 import { capitalizarTexto } from "./modulos/texto.js";
 import { URL_USUARIOS } from "./config.js";
 
@@ -12,7 +12,10 @@ let usuariosCargados = [];
 //Obtiene los datos cargados en el json de usuarios
 async function cargarDatosUsuarios() {
     const usuarios = await cargarInicialJson(CLAVE_USUARIOS, URL_USUARIOS, "usuarios");
-    return Array.isArray(usuarios) ? usuarios : [];
+    if (Array.isArray(usuarios)) {
+        return usuarios;
+    }
+    return [];
 }
 
 //Busca y devuelve los datos completos del usuario que tiene la sesión iniciada
@@ -20,7 +23,13 @@ function obtenerUsuarioActivo() {
     const sesion = obtenerSesionActual();
     if (!sesion) return null;
 
-    return usuariosCargados.find((u) => Number(u.id) === Number(sesion.id)) || sesion;
+    for (let i = 0; i < usuariosCargados.length; i++) {
+        const usuario = usuariosCargados[i];
+        if (usuario && Number(usuario.id) === Number(sesion.id)) {
+            return usuario;
+        }
+    }
+    return sesion;
 }
 
 //Rellena las etiquetas de la tarjeta con los datos de la sesion encontrada
@@ -37,17 +46,20 @@ function rellenarDatosMiSesion() {
     const editableUsuario = document.getElementById("editable-nombre-usuario");
     const editableContrasena = document.getElementById("editable-contrasena");
 
+    const contrasenaActual = usuario.contrasena || "";
+    let largoMascara = contrasenaActual.length;
+    if (largoMascara === 0) {
+        largoMascara = 8;
+    }
+
     if (datoNombre) datoNombre.textContent = usuario.nombreCompleto || "";
     if (datoRol) datoRol.textContent = capitalizarTexto(usuario.rol);
     if (datoUsuario) datoUsuario.textContent = usuario.nombreUsuario || "";
-    if (datoContrasena) {
-        const largo = (usuario.contrasena || "").length || 8;
-        datoContrasena.textContent = "•".repeat(largo);
-    }
+    if (datoContrasena) datoContrasena.textContent = "•".repeat(largoMascara);
 
     if (editableNombre) editableNombre.value = usuario.nombreCompleto || "";
     if (editableUsuario) editableUsuario.value = usuario.nombreUsuario || "";
-    if (editableContrasena) editableContrasena.value = usuario.contrasena || "";
+    if (editableContrasena) editableContrasena.value = contrasenaActual;
 }
 
 //LAPIZ DE EDICION: Cambia la tarjeta entre el modo de solo lectura (las etiquetas) y el modo edición (los campos de input que estaban ocultos)
@@ -78,19 +90,35 @@ function guardarCambiosMiSesion() {
     const sesion = obtenerSesionActual();
     if (!sesion) return;
 
-    const nuevoNombre = (document.getElementById("editable-nombre-completo")?.value || "").trim();
-    const nuevoUsuario = (document.getElementById("editable-nombre-usuario")?.value || "").trim().toLowerCase();
-    const nuevaContrasena = (document.getElementById("editable-contrasena")?.value || "").trim();
+    const campoNombre = document.getElementById("editable-nombre-completo");
+    const campoUsuario = document.getElementById("editable-nombre-usuario");
+    const campoContrasena = document.getElementById("editable-contrasena");
+
+    const valorNombre = campoNombre ? campoNombre.value : "";
+    const valorUsuario = campoUsuario ? campoUsuario.value : "";
+    const valorContrasena = campoContrasena ? campoContrasena.value : "";
+
+    const nuevoNombre = valorNombre.trim();
+    const nuevoUsuario = valorUsuario.trim().toLowerCase();
+    const nuevaContrasena = valorContrasena.trim();
 
     if (!nuevoNombre || !nuevoUsuario || !nuevaContrasena) return;
 
-    const indice = usuariosCargados.findIndex((u) => Number(u.id) === Number(sesion.id));
+    let indice = -1;
+    for (let i = 0; i < usuariosCargados.length; i++) {
+        const usuario = usuariosCargados[i];
+        if (usuario && Number(usuario.id) === Number(sesion.id)) {
+            indice = i;
+            break;
+        }
+    }
+
     if (indice !== -1) {
         usuariosCargados[indice].nombreCompleto = nuevoNombre;
         usuariosCargados[indice].nombreUsuario = nuevoUsuario;
         usuariosCargados[indice].contrasena = nuevaContrasena;
 
-        guardarEnStorage(CLAVE_USUARIOS, usuariosCargados);
+        guardarEnAlmacenamiento(CLAVE_USUARIOS, usuariosCargados);
     }
 
     sesion.nombreCompleto = nuevoNombre;
@@ -111,7 +139,8 @@ function inicializarEdicionMiSesion() {
         botonEditar.addEventListener("click", () => {
             rellenarDatosMiSesion();
             alternarModoEdicion(true);
-            document.getElementById("editable-nombre-completo")?.focus();
+            const campoNombre = document.getElementById("editable-nombre-completo");
+            if (campoNombre) campoNombre.focus();
         });
     }
 

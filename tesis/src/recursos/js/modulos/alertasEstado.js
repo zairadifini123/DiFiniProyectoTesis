@@ -1,7 +1,7 @@
 //------------ALERTAS DE ESTADO---------------
 import { obtenerClaseEstadoEtiqueta } from "./estadosEtiqueta.js";
 
-function mapearClaseAlerta(tipo) {
+function obtenerClaseAlerta(tipo) {
     if (tipo === "caducado" || tipo === "error" || tipo === "bloqueo") {
         return "etiqueta-estado-caducado";
     }
@@ -11,29 +11,20 @@ function mapearClaseAlerta(tipo) {
     return obtenerClaseEstadoEtiqueta(tipo);
 }
 
-export function renderizarAlertasEstado(contenedorId, alertas) {
-    let contenedor = null;
-    if (contenedorId) {
-        contenedor = document.getElementById(contenedorId);
-    }
-    if (!contenedor) {
-        return;
-    }
+export function renderizarAlertasEstado(idContenedor, alertas) {
+    const contenedor = idContenedor ? document.getElementById(idContenedor) : null;
+    if (!contenedor) return;
 
     contenedor.innerHTML = "";
-
-    if (!Array.isArray(alertas) || alertas.length === 0) {
-        return;
-    }
+    if (!Array.isArray(alertas)) return;
 
     for (const alerta of alertas) {
-        if (!alerta || !alerta.mensaje) {
-            continue;
-        }
-        const span = document.createElement("span");
-        const clase = mapearClaseAlerta(alerta.tipo);
-        span.className = `etiqueta-estado ${clase}`;
-        span.textContent = alerta.mensaje;
-        contenedor.appendChild(span);
+        if (!alerta?.mensaje) continue;
+
+        const etiqueta = document.createElement("span");
+        const claseEstado = obtenerClaseAlerta(alerta.tipo);
+        etiqueta.className = `etiqueta-estado ${claseEstado}`;
+        etiqueta.textContent = alerta.mensaje;
+        contenedor.appendChild(etiqueta);
     }
 }

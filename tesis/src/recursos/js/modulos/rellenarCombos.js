@@ -1,10 +1,5 @@
-function normalizarTexto(texto) {
-    return String(texto ?? "")
-        .trim()
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "");
-}
+//------------RELLENAR COMBOS------------------
+import { normalizarTexto } from "./texto.js";
 
 export function rellenarCombos(
     selector,
@@ -13,39 +8,38 @@ export function rellenarCombos(
     textoInicial = "Todos",
     valorInicial = "todos"
 ) {
-    const selects = document.querySelectorAll(selector);
-    if (!selects.length || !Array.isArray(registros)) return;
+    const desplegables = document.querySelectorAll(selector);
+    if (desplegables.length === 0 || !Array.isArray(registros)) return;
 
-    for (let s = 0; s < selects.length; s++) {
-        const select = selects[s];
-        const valorPrevio = select.value;
-        select.innerHTML = "";
+    for (const desplegable of desplegables) {
+        const valorPrevio = desplegable.value;
+        desplegable.innerHTML = "";
 
         if (textoInicial !== null) {
-            const opcionDefault = document.createElement("option");
-            opcionDefault.value = valorInicial;
-            opcionDefault.textContent = textoInicial;
-            select.appendChild(opcionDefault);
+            const opcionInicial = document.createElement("option");
+            opcionInicial.value = valorInicial;
+            opcionInicial.textContent = textoInicial;
+            desplegable.appendChild(opcionInicial);
         }
 
-        const agregados = [];
+        const clavesAgregadas = [];
 
-        for (let i = 0; i < registros.length; i++) {
-            const dato = String(obtenerDato(registros[i]) ?? "").trim();
+        for (const registro of registros) {
+            const dato = String(obtenerDato(registro) ?? "").trim();
             const clave = normalizarTexto(dato);
 
-            if (!dato || agregados.includes(clave)) continue;
-            agregados.push(clave);
+            if (!dato || clavesAgregadas.includes(clave)) continue;
+            clavesAgregadas.push(clave);
 
             const opcion = document.createElement("option");
             opcion.value = dato;
             opcion.textContent = dato;
-            select.appendChild(opcion);
+            desplegable.appendChild(opcion);
         }
 
         if (valorPrevio) {
-            select.value = valorPrevio;
-            if (!select.value) select.value = valorInicial;
+            desplegable.value = valorPrevio;
+            if (!desplegable.value) desplegable.value = valorInicial;
         }
     }
 }

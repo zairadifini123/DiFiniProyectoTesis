@@ -3,69 +3,52 @@ import { normalizarTexto } from "./texto.js";
 
 const DIAS_AVISO_VENCIMIENTO = 30;
 
-function obtenerFechaSoloDia(fechaTexto) {
-    if (!fechaTexto) {
-        return null;
-    }
-    const fecha = new Date(String(fechaTexto) + "T00:00:00");
-    if (Number.isNaN(fecha.getTime())) {
-        return null;
-    }
+function obtenerFechaSinHora(fechaTexto) {
+    if (!fechaTexto) return null;
+
+    const fecha = new Date(`${fechaTexto}T00:00:00`);
+    if (Number.isNaN(fecha.getTime())) return null;
+
     fecha.setHours(0, 0, 0, 0);
     return fecha;
 }
 
-export function estaVencida(fechaVencimiento) {
-    const fecha = obtenerFechaSoloDia(fechaVencimiento);
-    if (!fecha) {
-        return false;
-    }
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    if (fecha < hoy) {
-        return true;
-    }
-    return false;
+export function diasHastaVencimiento(fechaVencimiento) {
+    const fecha = obtenerFechaSinHora(fechaVencimiento);
+    if (!fecha) return null;
+
+    const actual = new Date();
+    actual.setHours(0, 0, 0, 0);
+
+    const msPorDia = 1000 * 60 * 60 * 24;
+    const utcFecha = Date.UTC(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+    const utcActual = Date.UTC(actual.getFullYear(), actual.getMonth(), actual.getDate());
+
+    return Math.round((utcFecha - utcActual) / msPorDia);
 }
 
-export function estadoDocumento(datosDoc, textoRespaldo = "") {
-    let fechaVencimiento = null;
-    if (datosDoc && datosDoc.fechaVencimiento) {
-        fechaVencimiento = datosDoc.fechaVencimiento;
-    }
+export function estaVencida(fechaVencimiento) {
+    const diasRestantes = diasHastaVencimiento(fechaVencimiento);
+    return diasRestantes !== null && diasRestantes < 0;
+}
 
+export function estadoDocumento(datosDocumento, textoRespaldo = "") {
+    const fechaVencimiento = datosDocumento?.fechaVencimiento || null;
     const texto = normalizarTexto(textoRespaldo);
+    const diasRestantes = diasHastaVencimiento(fechaVencimiento);
 
-    if (fechaVencimiento && estaVencida(fechaVencimiento)) {
+    if (diasRestantes !== null && diasRestantes < 0) {
         return "Vencido";
     }
     if (texto.includes("vence") || texto.includes("por vencer") || texto.includes("pendiente")) {
         return "Por vencer";
     }
-    if (!fechaVencimiento) {
+    if (diasRestantes === null) {
         return "Sin vencimiento";
     }
-
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const limite = new Date(hoy);
-    limite.setDate(limite.getDate() + DIAS_AVISO_VENCIMIENTO);
-
-    const vencimiento = obtenerFechaSoloDia(fechaVencimiento);
-    if (vencimiento && vencimiento >= hoy && vencimiento <= limite) {
+    if (diasRestantes <= DIAS_AVISO_VENCIMIENTO) {
         return "Por vencer";
     }
 
     return "Vigente";
-}
-
-export function diasHastaVencimiento(fechaVencimiento) {
-    const fecha = obtenerFechaSoloDia(fechaVencimiento);
-    if (!fecha) {
-        return null;
-    }
-    const hoy = new Date();
-    hoy.setHours(0, 0, 0, 0);
-    const msPorDia = 1000 * 60 * 60 * 24;
-    return Math.round((fecha - hoy) / msPorDia);
 }

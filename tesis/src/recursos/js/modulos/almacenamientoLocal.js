@@ -1,74 +1,63 @@
 export function leerGuardado(clave) {
     const texto = localStorage.getItem(clave);
     if (!texto) return null;
-    return JSON.parse(texto);
+    try {
+        return JSON.parse(texto);
+    } catch (error) {
+        return null;
+    }
 }
 
-export function guardarEnStorage(clave, datos) {
+export function guardarEnAlmacenamiento(clave, datos) {
     localStorage.setItem(clave, JSON.stringify(datos));
 }
 
-export async function cargarInicialJson(clave, urlJson, propiedadRaiz) {
-    const existente = leerGuardado(clave);
-    if (existente) return existente;
+export async function cargarInicialJson(clave, rutaJson, propiedadRaiz) {
+    const guardado = leerGuardado(clave);
+    if (guardado) return guardado;
 
-    const respuesta = await fetch(urlJson);
+    const respuesta = await fetch(rutaJson);
     if (!respuesta.ok) return [];
 
     const datos = await respuesta.json();
-    const lista = Array.isArray(datos) ? datos : (datos[propiedadRaiz] || []);
+    const lista = Array.isArray(datos) ? datos : (datos && datos[propiedadRaiz]) || [];
 
-    guardarEnStorage(clave, lista);
+    guardarEnAlmacenamiento(clave, lista);
     return lista;
 }
 
-export async function sincronizarJsonConStorage(clave, urlJson, propiedadRaiz) {
-    const actuales = leerGuardado(clave) || [];
+export async function sincronizarJsonConAlmacenamiento(clave, rutaJson, propiedadRaiz) {
+    const guardadoCrudo = leerGuardado(clave);
+    const listaGuardada = Array.isArray(guardadoCrudo)
+        ? guardadoCrudo
+        : (guardadoCrudo && Array.isArray(guardadoCrudo[propiedadRaiz]) ? guardadoCrudo[propiedadRaiz] : []);
 
-    const respuesta = await fetch(urlJson);
-    if (!respuesta.ok) return actuales;
+    const respuesta = await fetch(rutaJson);
+    if (!respuesta.ok) return listaGuardada;
 
     const datos = await respuesta.json();
-    const desdeJson = Array.isArray(datos) ? datos : (datos[propiedadRaiz] || []);
+    const listaJson = Array.isArray(datos) ? datos : (datos && Array.isArray(datos[propiedadRaiz]) ? datos[propiedadRaiz] : []);
 
-    const mapaJson = new Map();
-    for (let i = 0; i < desdeJson.length; i++) {
-        mapaJson.set(desdeJson[i].id, desdeJson[i]);
-    }
+    const listaCombinada = listaGuardada.map((registroGuardado) => {
+        const registroJson = listaJson.find(
+            (elemento) => elemento && registroGuardado && String(elemento.id) === String(registroGuardado.id)
+        );
+        return registroJson || registroGuardado;
+    });
 
-    const combinados = [];
-    let huboCambios = actuales.length !== desdeJson.length;
-
-    for (let j = 0; j < actuales.length; j++) {
-        const actual = actuales[j];
-        if (mapaJson.has(actual.id)) {
-            combinados.push(mapaJson.get(actual.id));
-            if (JSON.stringify(actual) !== JSON.stringify(mapaJson.get(actual.id))) {
-                huboCambios = true;
-            }
-        } else {
-            combinados.push(actual);
+    for (const registroJson of listaJson) {
+        if (!registroJson) continue;
+        const yaExiste = listaCombinada.some(
+            (elemento) => elemento && String(elemento.id) === String(registroJson.id)
+        );
+        if (!yaExiste) {
+            listaCombinada.push(registroJson);
         }
     }
 
-    for (let k = 0; k < desdeJson.length; k++) {
-        const itemJson = desdeJson[k];
-        let yaEstaba = false;
-        for (let m = 0; m < combinados.length; m++) {
-            if (combinados[m].id === itemJson.id) {
-                yaEstaba = true;
-                break;
-            }
-        }
-        if (!yaEstaba) {
-            combinados.push(itemJson);
-            huboCambios = true;
-        }
+    if (JSON.stringify(listaGuardada) !== JSON.stringify(listaCombinada)) {
+        guardarEnAlmacenamiento(clave, listaCombinada);
     }
 
-    if (huboCambios || actuales.length === 0) {
-        guardarEnStorage(clave, combinados);
-    }
-
-    return combinados;
+    return listaCombinada;
 }

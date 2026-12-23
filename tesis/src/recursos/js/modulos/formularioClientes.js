@@ -1,7 +1,7 @@
 //====================IMPORTACIONES==============================
-import { guardarEnStorage, leerGuardado } from "./almacenamientoLocal.js";
+import { guardarEnAlmacenamiento, leerGuardado } from "./almacenamientoLocal.js";
 import { rellenarCombos } from "./rellenarCombos.js";
-import { normalizarTexto } from "./texto.js";
+import { normalizarTexto, esOpcionTodos } from "./texto.js";
 
 //======================VARIABLES=====================================
 const CLAVE_OBRAS_SOCIALES = "obrasSociales";
@@ -9,7 +9,7 @@ const CLAVE_DOCUMENTACION_PROPIA = "documentacionPropia";
 
 let idClienteEnEdicion = null;
 let obrasSocialesReferencia = [];
-let claveStorageReferencia = "clientes";
+let claveGuardadoReferencia = "clientes";
 
 //=============================ELEMENTOS====================================
 export function obtenerElementosFormularioCliente() {
@@ -51,7 +51,6 @@ export function obtenerElementosFormularioCliente() {
     };
 }
 
-//Desactiva el required cuando se pone editar desde la tabla 
 function desactivarRequiredFormulario(formulario) {
     if (!formulario) return;
     const campos = formulario.querySelectorAll("input, select, textarea");
@@ -61,75 +60,145 @@ function desactivarRequiredFormulario(formulario) {
     }
 }
 
-//==================================OBTENER DATOS ANTERIORES========================================
-function obtenerListaStorage(clave, subclave) {
-    const data = leerGuardado(clave);
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data[subclave])) return data[subclave];
+//==================================VALIDACIONES========================================
+function limpiarDigitos(valor) {
+    return String(valor || "").replace(/\D/g, "");
+}
+
+function validacionDatos(listaClientes, datosPersonales, obraSocial, idEdicion) {
+    const dniNuevo = limpiarDigitos(datosPersonales && datosPersonales.dni);
+    const cuilNuevo = limpiarDigitos(datosPersonales && datosPersonales.cuil);
+    const cudNuevo = normalizarTexto((obraSocial && obraSocial.numeroCud) || "");
+    const afiliadoNuevo = normalizarTexto((obraSocial && obraSocial.numeroAfiliado) || "");
+    const obraNueva = normalizarTexto((obraSocial && obraSocial.nombre) || "");
+
+    if (!dniNuevo) {
+        return "Ingresá el DNI del cliente.";
+    }
+
+    for (let i = 0; i < listaClientes.length; i++) {
+        const cliente = listaClientes[i] || {};
+        if (idEdicion !== null && String(cliente.id) === String(idEdicion)) {
+            continue;
+        }
+
+        const personalExistente = cliente.datosPersonales || {};
+        const obraExistente = cliente.obraSocial || {};
+
+        const dniExistente = limpiarDigitos(personalExistente.dni);
+        if (dniExistente && dniExistente === dniNuevo) {
+            return "Ya existe un cliente con ese DNI.";
+        }
+
+        const cuilExistente = limpiarDigitos(personalExistente.cuil || cliente.cuil);
+        if (cuilNuevo && cuilExistente && cuilExistente === cuilNuevo) {
+            return "Ya existe un cliente con ese CUIL.";
+        }
+
+        const cudExistente = normalizarTexto(obraExistente.numeroCud || obraExistente.cud || cliente.numeroCud || "");
+        if (cudNuevo && cudExistente && cudExistente === cudNuevo) {
+            return "Ya existe un cliente con ese número de CUD.";
+        }
+
+        const afiliadoExistente = normalizarTexto(obraExistente.numeroAfiliado || "");
+        const nombreObraExistente = normalizarTexto(obraExistente.nombre || "");
+        if (afiliadoNuevo && afiliadoExistente && afiliadoExistente === afiliadoNuevo) {
+            if (!obraNueva || !nombreObraExistente || obraNueva === nombreObraExistente) {
+                return "Ya existe un cliente con ese número de afiliado en esa obra social.";
+            }
+        }
+    }
+
+    return null;
+}
+
+//==================================OBRAS SOCIALES Y DOCUMENTACIÓN========================================
+function obtenerListaAlmacenada(clave, propiedadLista) {
+    const datos = leerGuardado(clave);
+    if (Array.isArray(datos)) {
+        return datos;
+    }
+    if (datos && Array.isArray(datos[propiedadLista])) {
+        return datos[propiedadLista];
+    }
     return [];
 }
 
-function obtenerObrasSocialesActuales() {
-    const desdeStorage = obtenerListaStorage(CLAVE_OBRAS_SOCIALES, "obrasSociales");
-    if (desdeStorage.length > 0) {
-        obrasSocialesReferencia = desdeStorage;
+function obtenerObrasSociales() {
+    const listaGuardada = obtenerListaAlmacenada(CLAVE_OBRAS_SOCIALES, "obrasSociales");
+    if (Array.isArray(listaGuardada) && listaGuardada.length > 0) {
+        obrasSocialesReferencia = listaGuardada;
+        return listaGuardada;
     }
     return obrasSocialesReferencia;
 }
 
-function obtenerNombreObraSocial(os) {
-    if (!os) return "";
-    if (os.datosGenerales && os.datosGenerales.nombre) return os.datosGenerales.nombre;
-    if (os.nombre) return os.nombre;
-    return "";
+function obtenerNombreObraSocial(obraSocial) {
+    if (!obraSocial) {
+        return "";
+    }
+    if (obraSocial.datosGenerales && obraSocial.datosGenerales.nombre) {
+        return obraSocial.datosGenerales.nombre;
+    }
+    return obraSocial.nombre || "";
 }
 
-function buscarObraSocialPorNombre(nombreObra) {
-    const buscado = normalizarTexto(nombreObra);
-    if (!buscado) return null;
+function buscarObraSocialPorNombre(nombreObraSocial) {
+    const nombreBuscado = normalizarTexto(nombreObraSocial);
+    if (!nombreBuscado) return null;
 
-    const obras = obtenerObrasSocialesActuales();
-    for (let i = 0; i < obras.length; i++) {
-        if (normalizarTexto(obtenerNombreObraSocial(obras[i])) === buscado) {
-            return obras[i];
+    const obrasSociales = obtenerObrasSociales();
+    for (const obraSocial of obrasSociales) {
+        if (normalizarTexto(obtenerNombreObraSocial(obraSocial)) === nombreBuscado) {
+            return obraSocial;
         }
     }
     return null;
 }
 
-function buscarDocPropia(predeterminadaId, nombreDoc) {
-    const docsPropios = obtenerListaStorage(CLAVE_DOCUMENTACION_PROPIA, "documentacionPropia");
-    if (docsPropios.length === 0) return null;
+function buscarDocumentacionPropia(idBuscado, nombreDocumentacion) {
+    const listaDocumentos = obtenerListaAlmacenada(CLAVE_DOCUMENTACION_PROPIA, "documentacionPropia");
+    const nombreBuscado = normalizarTexto(nombreDocumentacion);
 
-    for (let i = 0; i < docsPropios.length; i++) {
-        if (predeterminadaId !== null && String(docsPropios[i].id) === String(predeterminadaId)) {
-            return docsPropios[i];
-        }
-        if (nombreDoc && normalizarTexto(docsPropios[i].nombreDocumentacion) === normalizarTexto(nombreDoc)) {
-            return docsPropios[i];
-        }
+    for (const documento of listaDocumentos) {
+        if (!documento) continue;
+        const coincideId = idBuscado !== null && String(documento.id) === String(idBuscado);
+        const coincideNombre = nombreBuscado && normalizarTexto(documento.nombreDocumentacion) === nombreBuscado;
+        if (coincideId || coincideNombre) return documento;
     }
     return null;
 }
 
-function buscarDocumentoPrevio(documentosPrevios, predeterminadaId, nombreDoc) {
+function buscarDocumentoPrevio(documentosPrevios, idBuscado, nombreDocumentacion) {
     if (!Array.isArray(documentosPrevios)) return null;
+    const nombreBuscado = normalizarTexto(nombreDocumentacion);
 
-    for (let i = 0; i < documentosPrevios.length; i++) {
-        const doc = documentosPrevios[i];
-        if (predeterminadaId !== null && String(doc.documentacionPredeterminadaId) === String(predeterminadaId)) {
-            return doc;
-        }
-        if (nombreDoc && normalizarTexto(doc.nombreDocumentacion) === normalizarTexto(nombreDoc)) {
-            return doc;
-        }
+    for (const documento of documentosPrevios) {
+        if (!documento) continue;
+        const coincideId = idBuscado !== null && String(documento.documentacionPredeterminadaId) === String(idBuscado);
+        const coincideNombre = nombreBuscado && normalizarTexto(documento.nombreDocumentacion) === nombreBuscado;
+        if (coincideId || coincideNombre) return documento;
     }
     return null;
 }
 
-function obtenerContenedorEspecifico() {
+function prepararContenedorDocumentacionObraSocial() {
     const { contenedorDocumentacion } = obtenerElementosFormularioCliente();
     if (!contenedorDocumentacion) return null;
+
+    contenedorDocumentacion.hidden = false;
+
+    const hijos = contenedorDocumentacion.querySelectorAll(":scope > .titulo-documentacion, :scope > .campos-formulario");
+    for (const nodo of hijos) {
+        if (nodo.id === "documentacion-especifica-obra-social") continue;
+        if (nodo.classList.contains("titulo-documentacion") && normalizarTexto(nodo.textContent).includes("obra social")) {
+            nodo.hidden = true;
+            const siguiente = nodo.nextElementSibling;
+            if (siguiente && siguiente.classList.contains("campos-formulario")) {
+                siguiente.hidden = true;
+            }
+        }
+    }
 
     let contenedor = document.getElementById("documentacion-especifica-obra-social");
     if (!contenedor) {
@@ -137,350 +206,383 @@ function obtenerContenedorEspecifico() {
         contenedor.id = "documentacion-especifica-obra-social";
         contenedorDocumentacion.appendChild(contenedor);
     }
-
-    const titulos = contenedorDocumentacion.querySelectorAll(":scope > .titulo-documentacion");
-    for (let i = 0; i < titulos.length; i++) {
-        if (normalizarTexto(titulos[i].textContent).includes("especifica para obra social")) {
-            titulos[i].hidden = true;
-            if (titulos[i].nextElementSibling && titulos[i].nextElementSibling.classList.contains("campos-formulario")) {
-                titulos[i].nextElementSibling.hidden = true;
-            }
-        }
-    }
+    contenedor.hidden = false;
     return contenedor;
 }
 
-function agregarRequisito(items, grupo, nombreDoc, predId, archivoDoc, docPropia, previo) {
-    let archivo = null;
-    if (previo && previo.archivo) {
-        archivo = previo.archivo;
-    } else if (archivoDoc) {
-        archivo = archivoDoc;
-    } else if (docPropia && docPropia.archivo) {
-        archivo = docPropia.archivo;
+function agregarDocumentoALista(
+    listaDocumentos,
+    grupo,
+    nombreDocumentacion,
+    idPredeterminada,
+    archivoObraSocial,
+    documentacionPropia,
+    documentoPrevio,
+    docIdObraSocial,
+    esPlanillaVacia
+) {
+    let archivoElegido = null;
+    if (documentoPrevio && documentoPrevio.archivo) {
+        archivoElegido = documentoPrevio.archivo;
+    } else if (archivoObraSocial) {
+        archivoElegido = archivoObraSocial;
+    } else if (documentacionPropia && documentacionPropia.archivo) {
+        archivoElegido = documentacionPropia.archivo;
     }
 
-    items.push({
+    listaDocumentos.push({
         grupoDocumentacion: grupo,
-        nombreDocumentacion: nombreDoc,
-        documentacionPredeterminadaId: predId,
-        archivo: archivo,
+        nombreDocumentacion: nombreDocumentacion,
+        documentacionPredeterminadaId: idPredeterminada,
+        docIdObraSocial: docIdObraSocial || null,
+        archivo: archivoElegido,
+        esPlanillaVacia: Boolean(esPlanillaVacia && !archivoElegido),
     });
 }
 
-function construirRequisitosObraSocial(obraSocial, documentosPrevios) {
-    const req = obraSocial ? obraSocial.documentacionRequerida : null;
-    if (!req || !req.existeDocumentacion) return [];
+function construirDocumentacionDeObraSocial(obraSocial, documentosPrevios) {
+    const requisitos = obraSocial && obraSocial.documentacionRequerida;
+    if (!requisitos) return [];
 
-    const items = [];
-    const docs = Array.isArray(req.documentos) ? req.documentos : [];
+    const listaDocumentos = [];
 
-    for (let i = 0; i < docs.length; i++) {
-        const doc = docs[i];
-        let nombreDoc = "Documento " + (i + 1);
-        if (doc && doc.nombre) {
-            nombreDoc = doc.nombre;
-        } else if (doc && doc.nombreDocumentacion) {
-            nombreDoc = doc.nombreDocumentacion;
-        }
+    const planillas = [
+        [requisitos.planillaPresupuesto, 1, "Planilla de presupuesto"],
+        [requisitos.planillaAsistencia, 2, "Planilla de asistencia"],
+    ];
+
+    for (const [planilla, idPred, nombreDefecto] of planillas) {
+        if (!planilla || typeof planilla !== "object") continue;
+        const docPropia = buscarDocumentacionPropia(idPred, planilla.nombreDocumentacion);
+        const nombreDoc = (docPropia && docPropia.nombreDocumentacion) || planilla.nombreDocumentacion || nombreDefecto;
+        const previo = buscarDocumentoPrevio(documentosPrevios, idPred, nombreDoc);
+        const estaVacia = !planilla.archivo && !(docPropia && docPropia.archivo);
+
+        agregarDocumentoALista(
+            listaDocumentos,
+            "Específica para obra social",
+            nombreDoc,
+            idPred,
+            planilla.archivo || null,
+            docPropia,
+            previo,
+            null,
+            estaVacia
+        );
+    }
+
+    const documentosObra = Array.isArray(requisitos.documentos) ? requisitos.documentos : [];
+    for (let i = 0; i < documentosObra.length; i++) {
+        const doc = documentosObra[i] || {};
+        const nombreDoc = doc.nombre || doc.nombreDocumentacion || `Documento ${i + 1}`;
         const previo = buscarDocumentoPrevio(documentosPrevios, null, nombreDoc);
-        agregarRequisito(items, "Específica para obra social", nombreDoc, null, doc ? doc.archivo : null, null, previo);
+        const yaExiste = listaDocumentos.some(
+            (item) => normalizarTexto(item.nombreDocumentacion) === normalizarTexto(nombreDoc)
+        );
+        if (yaExiste) continue;
+
+        agregarDocumentoALista(
+            listaDocumentos,
+            "Específica para obra social",
+            nombreDoc,
+            null,
+            doc.archivo || null,
+            null,
+            previo,
+            doc.id || null,
+            false
+        );
     }
 
-    if (req.planillaPresupuesto) {
-        const docPropia = buscarDocPropia(1, req.planillaPresupuesto.nombreDocumentacion);
-        let nombre = "Planilla de presupuesto predeterminada";
-        if (docPropia && docPropia.nombreDocumentacion) {
-            nombre = docPropia.nombreDocumentacion;
-        } else if (req.planillaPresupuesto.nombreDocumentacion) {
-            nombre = req.planillaPresupuesto.nombreDocumentacion;
-        }
-        const previo = buscarDocumentoPrevio(documentosPrevios, 1, nombre);
-        agregarRequisito(items, "Específica para obra social", nombre, 1, req.planillaPresupuesto.archivo, docPropia, previo);
-    }
-
-    if (req.planillaAsistencia) {
-        const docPropia = buscarDocPropia(2, req.planillaAsistencia.nombreDocumentacion);
-        let nombre = "Planilla de asistencia predeterminada";
-        if (docPropia && docPropia.nombreDocumentacion) {
-            nombre = docPropia.nombreDocumentacion;
-        } else if (req.planillaAsistencia.nombreDocumentacion) {
-            nombre = req.planillaAsistencia.nombreDocumentacion;
-        }
-        const previo = buscarDocumentoPrevio(documentosPrevios, 2, nombre);
-        agregarRequisito(items, "Específica para obra social", nombre, 2, req.planillaAsistencia.archivo, docPropia, previo);
-    }
-
-    return items;
+    return listaDocumentos;
 }
 
-export function renderizarDocumentacionPorObraSocial(nombreObra, documentosPrevios) {
-    const bloque = obtenerContenedorEspecifico();
-    if (!bloque) return;
+export function renderizarDocumentacionPorObraSocial(nombreObraSocial, documentosPrevios = []) {
+    const contenedor = prepararContenedorDocumentacionObraSocial();
+    if (!contenedor) return;
 
-    bloque.innerHTML = "";
-    const valor = String(nombreObra || "").trim();
-    if (!valor || normalizarTexto(valor) === "todos") {
-        bloque.hidden = true;
+    contenedor.innerHTML = "";
+    const nombreLimpio = String(nombreObraSocial || "").trim();
+
+    if (!nombreLimpio || esOpcionTodos(nombreLimpio)) {
+        contenedor.hidden = true;
         return;
     }
 
-    bloque.hidden = false;
+    contenedor.hidden = false;
 
+    const obraSocial = buscarObraSocialPorNombre(nombreLimpio);
     const titulo = document.createElement("p");
-    titulo.className = "titulo-documentacion";
-    titulo.textContent = "Específica para obra social";
-    bloque.appendChild(titulo);
+    titulo.className = "titulo-documentacion titulo-doc-obra-social";
+    titulo.textContent = obraSocial
+        ? `Documentación específica — ${obtenerNombreObraSocial(obraSocial)}`
+        : `Documentación específica — ${nombreLimpio}`;
+    contenedor.appendChild(titulo);
 
-    const obraSocial = buscarObraSocialPorNombre(valor);
-    const requisitos = construirRequisitosObraSocial(obraSocial, documentosPrevios || []);
-
+    const listaDocumentos = construirDocumentacionDeObraSocial(obraSocial, documentosPrevios);
     const grilla = document.createElement("div");
     grilla.className = "campos-formulario";
 
-    if (requisitos.length === 0) {
-        const aviso = document.createElement("p");
-        aviso.className = "subdescripcion-seccion";
-        aviso.textContent = "Esta obra social no tiene documentación específica cargada.";
-        grilla.appendChild(aviso);
-        bloque.appendChild(grilla);
+    if (!obraSocial) {
+        grilla.innerHTML = `<p class="subdescripcion-seccion">No se encontró la obra social en el almacenamiento.</p>`;
+        contenedor.appendChild(grilla);
         return;
     }
 
-    for (let i = 0; i < requisitos.length; i++) {
-        const item = requisitos[i];
+    if (listaDocumentos.length === 0) {
+        grilla.innerHTML = `<p class="subdescripcion-seccion">Esta obra social no tiene documentación configurada.</p>`;
+        contenedor.appendChild(grilla);
+        return;
+    }
+
+    for (let i = 0; i < listaDocumentos.length; i++) {
+        const documento = listaDocumentos[i];
         const fila = document.createElement("div");
         fila.className = "campo-individual fila-archivo-cliente fila-doc-obra-social";
-        fila.dataset.grupo = item.grupoDocumentacion;
-        fila.dataset.nombreDoc = item.nombreDocumentacion;
-        if (item.documentacionPredeterminadaId !== null) {
-            fila.dataset.predeterminadaId = String(item.documentacionPredeterminadaId);
+        fila.dataset.grupo = documento.grupoDocumentacion;
+        fila.dataset.nombreDoc = documento.nombreDocumentacion;
+        fila.dataset.docIdObraSocial = documento.docIdObraSocial || "";
+        fila.dataset.predeterminadaId = documento.documentacionPredeterminadaId !== null
+            ? String(documento.documentacionPredeterminadaId)
+            : "";
+        fila.dataset.archivoActual = documento.archivo || "";
+
+        const idCampo = `doc-obra-social-${i}`;
+        const etiqueta = document.createElement("label");
+        etiqueta.className = "etiqueta-formulario";
+        etiqueta.setAttribute("for", idCampo);
+        if (documento.archivo) {
+            etiqueta.textContent = `${documento.nombreDocumentacion} (${documento.archivo})`;
+        } else if (documento.esPlanillaVacia) {
+            etiqueta.textContent = `${documento.nombreDocumentacion} (sin archivo)`;
         } else {
-            fila.dataset.predeterminadaId = "";
+            etiqueta.textContent = documento.nombreDocumentacion;
         }
-        fila.dataset.archivoActual = item.archivo || "";
 
-        const inputId = "doc-obra-social-" + i;
-        const label = document.createElement("label");
-        label.className = "etiqueta-formulario";
-        label.setAttribute("for", inputId);
-        label.textContent = item.nombreDocumentacion;
+        const campoArchivo = document.createElement("input");
+        campoArchivo.type = "file";
+        campoArchivo.id = idCampo;
+        campoArchivo.name = "archivo-doc-obra-social";
+        campoArchivo.className = "campo-archivo campo-archivo-pildora";
+        campoArchivo.accept = ".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg";
+        campoArchivo.required = false;
 
-        const inputArchivo = document.createElement("input");
-        inputArchivo.type = "file";
-        inputArchivo.id = inputId;
-        inputArchivo.name = "archivo-doc-obra-social";
-        inputArchivo.className = "campo-archivo campo-archivo-pildora";
-        inputArchivo.accept = ".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg";
-        inputArchivo.required = false;
-
-        fila.appendChild(label);
-        fila.appendChild(inputArchivo);
+        fila.appendChild(etiqueta);
+        fila.appendChild(campoArchivo);
         grilla.appendChild(fila);
     }
 
-    bloque.appendChild(grilla);
+    contenedor.appendChild(grilla);
 }
 
-function leerNombreArchivo(input, previo) {
-    if (input && input.files && input.files[0]) return input.files[0].name;
-    if (previo && previo.archivo) return previo.archivo;
-    if (input && input.dataset && input.dataset.archivoActual) return input.dataset.archivoActual;
+//==================================ARCHIVOS Y EDICIÓN========================================
+function leerNombreArchivo(campoArchivo, documentoPrevio) {
+    if (campoArchivo && campoArchivo.files && campoArchivo.files[0]) return campoArchivo.files[0].name;
+    if (documentoPrevio && documentoPrevio.archivo) return documentoPrevio.archivo;
+    if (campoArchivo && campoArchivo.dataset && campoArchivo.dataset.archivoActual) {
+        return campoArchivo.dataset.archivoActual;
+    }
     return null;
 }
 
-function pintarEstadoArchivoGeneral(input, nombreDoc, docsPrevios) {
-    if (!input) return;
-    const previo = buscarDocumentoPrevio(docsPrevios, null, nombreDoc);
-    let archivoPrevio = "";
-    if (previo && previo.archivo) {
-        archivoPrevio = previo.archivo;
-    }
-    input.dataset.archivoActual = archivoPrevio;
+function mostrarArchivoGuardadoEnEtiqueta(campoArchivo, nombreDocumentacion, documentosPrevios) {
+    if (!campoArchivo) return;
 
-    const contenedor = input.closest(".campo-individual");
-    if (!contenedor) return;
-    const label = contenedor.querySelector("label");
-    if (!label) return;
+    const documentoPrevio = buscarDocumentoPrevio(documentosPrevios, null, nombreDocumentacion);
+    const archivoPrevio = (documentoPrevio && documentoPrevio.archivo) || "";
+    campoArchivo.dataset.archivoActual = archivoPrevio;
 
-    let badge = label.querySelector(".archivo-guardado-inline");
-    if (!badge) {
-        badge = document.createElement("span");
-        badge.className = "archivo-guardado-inline";
-        label.appendChild(badge);
-    }
+    const contenedorCampo = campoArchivo.closest(".campo-individual");
+    const etiqueta = contenedorCampo ? contenedorCampo.querySelector("label") : null;
+    if (!etiqueta) return;
 
-    if (archivoPrevio) {
-        badge.textContent = " (" + archivoPrevio + ")";
-    } else {
-        badge.textContent = "";
+    let marcaArchivo = etiqueta.querySelector(".archivo-guardado-inline");
+    if (!marcaArchivo) {
+        marcaArchivo = document.createElement("span");
+        marcaArchivo.className = "archivo-guardado-inline";
+        etiqueta.appendChild(marcaArchivo);
     }
+    marcaArchivo.textContent = archivoPrevio ? ` (${archivoPrevio})` : "";
 }
 
-function limpiarEstadosArchivosGenerales(el) {
-    const inputs = [
-        el.archivoCud,
-        el.archivoHistoriaClinica,
-        el.archivoAutorizacionPadres,
-        el.archivoCertificadoDiscapacidad,
+function limpiarEstadosArchivosGenerales(elementos) {
+    const camposArchivos = [
+        elementos.archivoCud,
+        elementos.archivoHistoriaClinica,
+        elementos.archivoAutorizacionPadres,
+        elementos.archivoCertificadoDiscapacidad,
     ];
-    for (let i = 0; i < inputs.length; i++) {
-        const input = inputs[i];
-        if (!input) continue;
-        input.dataset.archivoActual = "";
-        const contenedor = input.closest(".campo-individual");
-        if (!contenedor) continue;
-        const badge = contenedor.querySelector(".archivo-guardado-inline");
-        if (badge) badge.textContent = "";
+
+    for (const campoArchivo of camposArchivos) {
+        if (!campoArchivo) continue;
+        campoArchivo.dataset.archivoActual = "";
+        const contenedorCampo = campoArchivo.closest(".campo-individual");
+        const marcaArchivo = contenedorCampo ? contenedorCampo.querySelector(".archivo-guardado-inline") : null;
+        if (marcaArchivo) marcaArchivo.textContent = "";
     }
 }
 
-function seleccionarOpcionFlexible(select, valorBuscado, valorPorDefecto) {
-    if (!select) return;
-    const objetivo = normalizarTexto(valorBuscado || "");
+function seleccionarOpcionCombo(selector, valorBuscado, valorPorDefecto) {
+    if (!selector) return;
 
+    const objetivo = normalizarTexto(valorBuscado || "");
     if (objetivo) {
-        for (let i = 0; i < select.options.length; i++) {
-            const opcion = select.options[i];
+        for (const opcion of selector.options) {
             if (normalizarTexto(opcion.value) === objetivo || normalizarTexto(opcion.textContent) === objetivo) {
-                select.value = opcion.value;
+                selector.value = opcion.value;
                 return;
             }
         }
     }
-    select.value = valorPorDefecto;
+    selector.value = valorPorDefecto;
 }
 
 function recolectarDocumentacionCompletada(obraSocial, documentosPrevios) {
-    const el = obtenerElementosFormularioCliente();
-    const generales = [
-        ["CUD", el.archivoCud],
-        ["Historia clínica", el.archivoHistoriaClinica],
-        ["Autorización de padres", el.archivoAutorizacionPadres],
-        ["Certificado de discapacidad", el.archivoCertificadoDiscapacidad],
+    const elementos = obtenerElementosFormularioCliente();
+    const documentos = [];
+
+    const listaGenerales = [
+        ["CUD", elementos.archivoCud],
+        ["Historia clínica", elementos.archivoHistoriaClinica],
+        ["Autorización de padres", elementos.archivoAutorizacionPadres],
+        ["Certificado de discapacidad", elementos.archivoCertificadoDiscapacidad],
     ];
 
-    const documentos = [];
-    for (let i = 0; i < generales.length; i++) {
-        const nombreDoc = generales[i][0];
-        const input = generales[i][1];
-        const previo = buscarDocumentoPrevio(documentosPrevios, null, nombreDoc);
+    for (const [nombreDocumentacion, campoArchivo] of listaGenerales) {
+        const documentoPrevio = buscarDocumentoPrevio(documentosPrevios, null, nombreDocumentacion);
         documentos.push({
             grupoDocumentacion: "Documentación general",
-            nombreDocumentacion: nombreDoc,
+            nombreDocumentacion: nombreDocumentacion,
             documentacionPredeterminadaId: null,
-            archivo: leerNombreArchivo(input, previo),
+            archivo: leerNombreArchivo(campoArchivo, documentoPrevio),
         });
     }
 
-    const filas = el.contenedorDocumentacion
-        ? Array.from(el.contenedorDocumentacion.querySelectorAll(".fila-doc-obra-social"))
+    const filasObraSocial = elementos.contenedorDocumentacion
+        ? elementos.contenedorDocumentacion.querySelectorAll(".fila-doc-obra-social")
         : [];
 
-    for (let i = 0; i < filas.length; i++) {
-        const fila = filas[i];
-        const input = fila.querySelector('input[type="file"]');
-        let predId = null;
-        if (fila.dataset.predeterminadaId) {
-            predId = Number(fila.dataset.predeterminadaId);
-        }
-        const nombreDoc = fila.dataset.nombreDoc || "Documento";
-        const previo = buscarDocumentoPrevio(documentosPrevios, predId, nombreDoc);
-        let archivo = leerNombreArchivo(input, previo);
-        if (!archivo && fila.dataset.archivoActual) {
-            archivo = fila.dataset.archivoActual;
-        }
+    for (const fila of filasObraSocial) {
+        const campoArchivo = fila.querySelector('input[type="file"]');
+        const idPredeterminada = fila.dataset.predeterminadaId ? Number(fila.dataset.predeterminadaId) : null;
+        const nombreDocumentacion = fila.dataset.nombreDoc || "Documento";
+        const documentoPrevio = buscarDocumentoPrevio(documentosPrevios, idPredeterminada, nombreDocumentacion);
+        const archivoElegido = leerNombreArchivo(campoArchivo, documentoPrevio) || fila.dataset.archivoActual || null;
 
         documentos.push({
             grupoDocumentacion: fila.dataset.grupo || "Específica para obra social",
-            nombreDocumentacion: nombreDoc,
-            documentacionPredeterminadaId: predId,
-            archivo: archivo,
+            nombreDocumentacion: nombreDocumentacion,
+            documentacionPredeterminadaId: idPredeterminada,
+            docIdObraSocial: fila.dataset.docIdObraSocial || null,
+            archivo: archivoElegido,
         });
     }
 
-    let obraSocialId = null;
-    if (obraSocial && obraSocial.id !== undefined) {
-        obraSocialId = obraSocial.id;
-    }
-
     return {
-        obraSocialId: obraSocialId,
+        obraSocialId: (obraSocial && obraSocial.id) ?? null,
         obraSocial: obtenerNombreObraSocial(obraSocial),
         documentos: documentos,
     };
 }
 
+function refrescarCombosYDocumentacionCliente() {
+    const elementos = obtenerElementosFormularioCliente();
+    const obrasSocialesActuales = obtenerObrasSociales();
+
+    const seleccionPrevia = elementos.selectObraSocial ? elementos.selectObraSocial.value : "";
+    const seleccionDocPrevia = elementos.selectObraSocialDoc ? elementos.selectObraSocialDoc.value : "todos";
+
+    rellenarCombos("#obraSocialCliente", obrasSocialesActuales, obtenerNombreObraSocial, "Seleccionar obra social", "");
+    rellenarCombos("#obras-sociales-completada", obrasSocialesActuales, obtenerNombreObraSocial, "Todas las obras sociales", "todos");
+
+    if (seleccionPrevia) {
+        seleccionarOpcionCombo(elementos.selectObraSocial, seleccionPrevia, "");
+    }
+    if (seleccionDocPrevia) {
+        seleccionarOpcionCombo(elementos.selectObraSocialDoc, seleccionDocPrevia, "todos");
+    }
+
+    const listaClientes = obtenerListaAlmacenada(claveGuardadoReferencia, "clientes");
+    const documentosPrevios = obtenerDocumentosPreviosEnEdicion(listaClientes);
+    const obraActiva = (elementos.selectObraSocial && elementos.selectObraSocial.value)
+        || (elementos.selectObraSocialDoc && !esOpcionTodos(elementos.selectObraSocialDoc.value)
+            ? elementos.selectObraSocialDoc.value
+            : "");
+
+    if (obraActiva) {
+        renderizarDocumentacionPorObraSocial(obraActiva, documentosPrevios);
+    }
+}
+
 //==================================ESTADO FORMULARIO========================================
 export function limpiarFormularioCliente() {
-    const el = obtenerElementosFormularioCliente();
+    const elementos = obtenerElementosFormularioCliente();
     idClienteEnEdicion = null;
-    if (el.formulario) {
-        el.formulario.reset();
-        desactivarRequiredFormulario(el.formulario);
+
+    if (elementos.formulario) {
+        elementos.formulario.reset();
+        desactivarRequiredFormulario(elementos.formulario);
     }
-    if (el.tituloSeccion) el.tituloSeccion.textContent = "Agregar nuevo cliente";
-    if (el.botonGuardar) el.botonGuardar.textContent = "Guardar cliente";
-    limpiarEstadosArchivosGenerales(el);
+    if (elementos.tituloSeccion) elementos.tituloSeccion.textContent = "Agregar nuevo cliente";
+    if (elementos.botonGuardar) elementos.botonGuardar.textContent = "Guardar cliente";
+
+    limpiarEstadosArchivosGenerales(elementos);
     renderizarDocumentacionPorObraSocial("");
 }
 
 export function cargarClienteEnFormulario(cliente) {
     if (!cliente) return;
-    const el = obtenerElementosFormularioCliente();
-    desactivarRequiredFormulario(el.formulario);
+
+    refrescarCombosYDocumentacionCliente();
+
+    const elementos = obtenerElementosFormularioCliente();
+    desactivarRequiredFormulario(elementos.formulario);
 
     const personal = cliente.datosPersonales || {};
-    const obra = cliente.obraSocial || {};
+    const obraSocial = cliente.obraSocial || {};
     const traslado = cliente.datosTraslado || {};
-    let docsPrevios = [];
-    if (cliente.documentacionCompletada && Array.isArray(cliente.documentacionCompletada.documentos)) {
-        docsPrevios = cliente.documentacionCompletada.documentos;
-    }
+    const docCompletada = cliente.documentacionCompletada || {};
+    const documentosPrevios = Array.isArray(docCompletada.documentos) ? docCompletada.documentos : [];
 
     idClienteEnEdicion = cliente.id;
-    if (el.tituloSeccion) el.tituloSeccion.textContent = "Editar cliente";
-    if (el.botonGuardar) el.botonGuardar.textContent = "Actualizar cliente";
+    if (elementos.tituloSeccion) elementos.tituloSeccion.textContent = "Editar cliente";
+    if (elementos.botonGuardar) elementos.botonGuardar.textContent = "Actualizar cliente";
 
-    if (el.campoNombre) el.campoNombre.value = personal.nombre || "";
-    if (el.campoApellido) el.campoApellido.value = personal.apellido || "";
-    if (el.campoDni) el.campoDni.value = personal.dni || "";
-    if (el.campoCuil) el.campoCuil.value = personal.cuil || cliente.cuil || "";
-    if (el.campoFechaNacimiento) el.campoFechaNacimiento.value = personal.fechaNacimiento || "";
-    if (el.campoTutor) el.campoTutor.value = personal.nombreApellidoTutor || personal.tutor || "";
-    if (el.campoTelefonoTutor) el.campoTelefonoTutor.value = personal.telefonoTutor || "";
+    if (elementos.campoNombre) elementos.campoNombre.value = personal.nombre || "";
+    if (elementos.campoApellido) elementos.campoApellido.value = personal.apellido || "";
+    if (elementos.campoDni) elementos.campoDni.value = personal.dni || "";
+    if (elementos.campoCuil) elementos.campoCuil.value = personal.cuil || cliente.cuil || "";
+    if (elementos.campoFechaNacimiento) elementos.campoFechaNacimiento.value = personal.fechaNacimiento || "";
+    if (elementos.campoTutor) elementos.campoTutor.value = personal.nombreApellidoTutor || personal.tutor || "";
+    if (elementos.campoTelefonoTutor) elementos.campoTelefonoTutor.value = personal.telefonoTutor || "";
 
-    const nombreObra = obra.nombre || (cliente.documentacionCompletada && cliente.documentacionCompletada.obraSocial) || "";
-    seleccionarOpcionFlexible(el.selectObraSocial, nombreObra, "");
-    seleccionarOpcionFlexible(el.selectObraSocialDoc, nombreObra, "todos");
+    const nombreObraSocial = obraSocial.nombre || docCompletada.obraSocial || "";
+    seleccionarOpcionCombo(elementos.selectObraSocial, nombreObraSocial, "");
+    seleccionarOpcionCombo(elementos.selectObraSocialDoc, nombreObraSocial, "todos");
 
-    if (el.campoNumeroCud) el.campoNumeroCud.value = obra.numeroCud || obra.cud || cliente.numeroCud || "";
-    if (el.campoNumeroAfiliado) el.campoNumeroAfiliado.value = obra.numeroAfiliado || "";
-    if (el.campoVencimientoCud) el.campoVencimientoCud.value = obra.fechaVencimientoCud || obra.vencimientoCud || "";
+    if (elementos.campoNumeroCud) elementos.campoNumeroCud.value = obraSocial.numeroCud || obraSocial.cud || cliente.numeroCud || "";
+    if (elementos.campoNumeroAfiliado) elementos.campoNumeroAfiliado.value = obraSocial.numeroAfiliado || "";
+    if (elementos.campoVencimientoCud) elementos.campoVencimientoCud.value = obraSocial.fechaVencimientoCud || obraSocial.vencimientoCud || "";
 
-    if (el.campoOrigen) el.campoOrigen.value = traslado.direccionOrigen || "";
-    if (el.campoDestino) el.campoDestino.value = traslado.direccionDestino || "";
-    if (el.campoHorarioIda) el.campoHorarioIda.value = traslado.horarioIda || "";
-    if (el.campoHorarioHasta) el.campoHorarioHasta.value = traslado.horarioHasta || "";
+    if (elementos.campoOrigen) elementos.campoOrigen.value = traslado.direccionOrigen || "";
+    if (elementos.campoDestino) elementos.campoDestino.value = traslado.direccionDestino || "";
+    if (elementos.campoHorarioIda) elementos.campoHorarioIda.value = traslado.horarioIda || "";
+    if (elementos.campoHorarioHasta) elementos.campoHorarioHasta.value = traslado.horarioHasta || "";
+    seleccionarOpcionCombo(elementos.selectEstadoTraslado, traslado.estadoTraslado || traslado.estado || "Pendiente", "Pendiente");
+    if (elementos.campoRequerimientos) elementos.campoRequerimientos.value = traslado.requerimientosEspeciales || "";
 
-    const estadoActual = traslado.estadoTraslado || traslado.estado || "Pendiente";
-    seleccionarOpcionFlexible(el.selectEstadoTraslado, estadoActual, "Pendiente");
-
-    if (el.campoRequerimientos) el.campoRequerimientos.value = traslado.requerimientosEspeciales || "";
-
-    const checkboxes = document.querySelectorAll('#agregar-clientes input[name="diasTraslado[]"]');
+    const casillasDias = document.querySelectorAll('#agregar-clientes input[name="diasTraslado[]"]');
     const diasGuardados = Array.isArray(traslado.diasSemana) ? traslado.diasSemana : [];
-    for (let i = 0; i < checkboxes.length; i++) {
-        const cb = checkboxes[i];
-        cb.checked = diasGuardados.some((d) => normalizarTexto(d) === normalizarTexto(cb.value));
+    for (const casilla of casillasDias) {
+        casilla.checked = diasGuardados.some((dia) => normalizarTexto(dia) === normalizarTexto(casilla.value));
     }
 
-    pintarEstadoArchivoGeneral(el.archivoCud, "CUD", docsPrevios);
-    pintarEstadoArchivoGeneral(el.archivoHistoriaClinica, "Historia clínica", docsPrevios);
-    pintarEstadoArchivoGeneral(el.archivoAutorizacionPadres, "Autorización de padres", docsPrevios);
-    pintarEstadoArchivoGeneral(el.archivoCertificadoDiscapacidad, "Certificado de discapacidad", docsPrevios);
+    mostrarArchivoGuardadoEnEtiqueta(elementos.archivoCud, "CUD", documentosPrevios);
+    mostrarArchivoGuardadoEnEtiqueta(elementos.archivoHistoriaClinica, "Historia clínica", documentosPrevios);
+    mostrarArchivoGuardadoEnEtiqueta(elementos.archivoAutorizacionPadres, "Autorización de padres", documentosPrevios);
+    mostrarArchivoGuardadoEnEtiqueta(elementos.archivoCertificadoDiscapacidad, "Certificado de discapacidad", documentosPrevios);
 
-    renderizarDocumentacionPorObraSocial(nombreObra, docsPrevios);
+    renderizarDocumentacionPorObraSocial(nombreObraSocial, documentosPrevios);
 }
 
 export function limpiarSiEraClienteEnEdicion(idRegistro) {
@@ -489,14 +591,21 @@ export function limpiarSiEraClienteEnEdicion(idRegistro) {
     }
 }
 
-//==================================LECTURA Y GUARDADO========================================
+//==================================LECTURA, EVENTOS Y GUARDADO========================================
 function obtenerDiasSeleccionados() {
-    const checks = document.querySelectorAll('#agregar-clientes input[name="diasTraslado[]"]:checked');
+    const casillasMarcadas = document.querySelectorAll('#agregar-clientes input[name="diasTraslado[]"]:checked');
     const dias = [];
-    for (let i = 0; i < checks.length; i++) {
-        dias.push(checks[i].value);
+    for (const casilla of casillasMarcadas) {
+        dias.push(casilla.value);
     }
     return dias;
+}
+
+function obtenerDocumentosPreviosEnEdicion(listaClientes) {
+    if (idClienteEnEdicion === null) return [];
+    const clienteActual = listaClientes.find((c) => String(c.id) === String(idClienteEnEdicion));
+    const docCompletada = clienteActual ? clienteActual.documentacionCompletada : null;
+    return docCompletada && Array.isArray(docCompletada.documentos) ? docCompletada.documentos : [];
 }
 
 function inicializarEventosObraSocial() {
@@ -504,28 +613,18 @@ function inicializarEventosObraSocial() {
 
     const alCambiarCombo = (valor) => {
         if (selectObraSocial && selectObraSocial.value !== valor) {
-            seleccionarOpcionFlexible(selectObraSocial, valor, "");
+            seleccionarOpcionCombo(selectObraSocial, valor, "");
         }
         if (selectObraSocialDoc) {
-            const destinoDoc = valor ? valor : "todos";
+            const destinoDoc = valor || "todos";
             if (selectObraSocialDoc.value !== destinoDoc) {
-                seleccionarOpcionFlexible(selectObraSocialDoc, destinoDoc, "todos");
+                seleccionarOpcionCombo(selectObraSocialDoc, destinoDoc, "todos");
             }
         }
 
-        let docsPrevios = [];
-        if (idClienteEnEdicion !== null) {
-            const lista = obtenerListaStorage(claveStorageReferencia, "clientes");
-            for (let i = 0; i < lista.length; i++) {
-                if (String(lista[i].id) === String(idClienteEnEdicion)) {
-                    if (lista[i].documentacionCompletada && Array.isArray(lista[i].documentacionCompletada.documentos)) {
-                        docsPrevios = lista[i].documentacionCompletada.documentos;
-                    }
-                    break;
-                }
-            }
-        }
-        renderizarDocumentacionPorObraSocial(valor, docsPrevios);
+        const listaClientes = obtenerListaAlmacenada(claveGuardadoReferencia, "clientes");
+        const documentosPrevios = obtenerDocumentosPreviosEnEdicion(listaClientes);
+        renderizarDocumentacionPorObraSocial(valor, documentosPrevios);
     };
 
     if (selectObraSocialDoc) {
@@ -533,6 +632,18 @@ function inicializarEventosObraSocial() {
     }
     if (selectObraSocial) {
         selectObraSocial.addEventListener("change", () => alCambiarCombo(selectObraSocial.value));
+    }
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+        window.addEventListener("storage", (evento) => {
+            if (!evento || evento.key === CLAVE_OBRAS_SOCIALES || evento.key === claveGuardadoReferencia) {
+                refrescarCombosYDocumentacionCliente();
+            }
+        });
+
+        window.addEventListener("almas:documentacion-obra-social-actualizada", () => {
+            refrescarCombosYDocumentacionCliente();
+        });
     }
 }
 
@@ -543,143 +654,95 @@ function inicializarBotonCancelarCliente() {
 }
 
 //==================================INICIALIZACIÓN========================================
-export function inicializarFormularioCliente(opciones) {
-    const config = opciones || {};
-    claveStorageReferencia = config.claveStorage || "clientes";
-    obrasSocialesReferencia = Array.isArray(config.obrasSociales) ? config.obrasSociales : [];
-    const alGuardar = config.alGuardar;
+export function inicializarFormularioCliente(opciones = {}) {
+    claveGuardadoReferencia = opciones.claveGuardado || opciones.claveStorage || "clientes";
+    obrasSocialesReferencia = Array.isArray(opciones.obrasSociales) ? opciones.obrasSociales : [];
 
-    const obrasActuales = obtenerObrasSocialesActuales();
-    rellenarCombos("#obraSocialCliente", obrasActuales, obtenerNombreObraSocial, "Seleccionar obra social", "");
-    rellenarCombos("#obras-sociales-completada", obrasActuales, obtenerNombreObraSocial, "Todas las obras sociales", "todos");
+    const obrasSocialesActuales = obtenerObrasSociales();
+    rellenarCombos("#obraSocialCliente", obrasSocialesActuales, obtenerNombreObraSocial, "Seleccionar obra social", "");
+    rellenarCombos("#obras-sociales-completada", obrasSocialesActuales, obtenerNombreObraSocial, "Todas las obras sociales", "todos");
 
     inicializarEventosObraSocial();
     inicializarBotonCancelarCliente();
 
-    const el = obtenerElementosFormularioCliente();
-    desactivarRequiredFormulario(el.formulario);
+    const elementos = obtenerElementosFormularioCliente();
+    desactivarRequiredFormulario(elementos.formulario);
+    const valorInicialDoc = elementos.selectObraSocialDoc ? elementos.selectObraSocialDoc.value : "";
+    renderizarDocumentacionPorObraSocial(valorInicialDoc, []);
 
-    let valorInicial = "";
-    if (el.selectObraSocialDoc) {
-        valorInicial = el.selectObraSocialDoc.value;
-    }
-    renderizarDocumentacionPorObraSocial(valorInicial, []);
+    if (!elementos.formulario) return;
 
-    if (!el.formulario) return;
-
-    el.formulario.addEventListener("submit", (evento) => {
+    elementos.formulario.addEventListener("submit", (evento) => {
         evento.preventDefault();
 
-        const lista = obtenerListaStorage(claveStorageReferencia, "clientes");
-        let nombreObra = "";
-        if (el.selectObraSocial) {
-            nombreObra = el.selectObraSocial.value;
-        }
-        const obraSocialObj = buscarObraSocialPorNombre(nombreObra);
-
-        let tutorValor = null;
-        if (el.campoTutor && el.campoTutor.value.trim()) {
-            tutorValor = el.campoTutor.value.trim();
-        }
-        let telTutorValor = null;
-        if (el.campoTelefonoTutor && el.campoTelefonoTutor.value.trim()) {
-            telTutorValor = el.campoTelefonoTutor.value.trim();
-        }
+        const listaClientes = obtenerListaAlmacenada(claveGuardadoReferencia, "clientes");
+        const nombreObraSocial = elementos.selectObraSocial ? elementos.selectObraSocial.value : "";
+        const obraSocialObj = buscarObraSocialPorNombre(nombreObraSocial);
+        const documentosPrevios = obtenerDocumentosPreviosEnEdicion(listaClientes);
 
         const datosPersonales = {
-            nombre: el.campoNombre ? el.campoNombre.value.trim() : "",
-            apellido: el.campoApellido ? el.campoApellido.value.trim() : "",
-            dni: el.campoDni ? el.campoDni.value.trim() : "",
-            cuil: el.campoCuil ? el.campoCuil.value.trim() : "",
-            fechaNacimiento: el.campoFechaNacimiento ? el.campoFechaNacimiento.value : "",
-            nombreApellidoTutor: tutorValor,
-            telefonoTutor: telTutorValor,
+            nombre: elementos.campoNombre ? elementos.campoNombre.value.trim() : "",
+            apellido: elementos.campoApellido ? elementos.campoApellido.value.trim() : "",
+            dni: elementos.campoDni ? elementos.campoDni.value.trim() : "",
+            cuil: elementos.campoCuil ? elementos.campoCuil.value.trim() : "",
+            fechaNacimiento: elementos.campoFechaNacimiento ? elementos.campoFechaNacimiento.value : "",
+            nombreApellidoTutor: elementos.campoTutor ? elementos.campoTutor.value.trim() || null : null,
+            telefonoTutor: elementos.campoTelefonoTutor ? elementos.campoTelefonoTutor.value.trim() || null : null,
         };
-
-        let obraSocialId = null;
-        if (obraSocialObj && obraSocialObj.id !== undefined) {
-            obraSocialId = obraSocialObj.id;
-        }
-        let nombreObraFinal = nombreObra;
-        if (obtenerNombreObraSocial(obraSocialObj)) {
-            nombreObraFinal = obtenerNombreObraSocial(obraSocialObj);
-        }
 
         const obraSocial = {
-            obraSocialId: obraSocialId,
-            nombre: nombreObraFinal,
-            numeroAfiliado: el.campoNumeroAfiliado ? el.campoNumeroAfiliado.value.trim() : "",
-            numeroCud: el.campoNumeroCud ? el.campoNumeroCud.value.trim() : "",
-            fechaVencimientoCud: el.campoVencimientoCud ? el.campoVencimientoCud.value : "",
+            obraSocialId: (obraSocialObj && obraSocialObj.id) ?? null,
+            nombre: obtenerNombreObraSocial(obraSocialObj) || nombreObraSocial,
+            numeroAfiliado: elementos.campoNumeroAfiliado ? elementos.campoNumeroAfiliado.value.trim() : "",
+            numeroCud: elementos.campoNumeroCud ? elementos.campoNumeroCud.value.trim() : "",
+            fechaVencimientoCud: elementos.campoVencimientoCud ? elementos.campoVencimientoCud.value : "",
         };
 
-        let estadoTrasladoValor = "Pendiente";
-        if (el.selectEstadoTraslado && el.selectEstadoTraslado.value) {
-            estadoTrasladoValor = el.selectEstadoTraslado.value;
-        }
-        let requerimientosValor = null;
-        if (el.campoRequerimientos && el.campoRequerimientos.value.trim()) {
-            requerimientosValor = el.campoRequerimientos.value.trim();
+        const errorValidacion = validacionDatos(listaClientes, datosPersonales, obraSocial, idClienteEnEdicion);
+        if (errorValidacion) {
+            alert(errorValidacion);
+            return;
         }
 
-        const datosTraslado = {
-            direccionOrigen: el.campoOrigen ? el.campoOrigen.value.trim() : "",
-            direccionDestino: el.campoDestino ? el.campoDestino.value.trim() : "",
-            horarioIda: el.campoHorarioIda ? el.campoHorarioIda.value : "",
-            horarioHasta: el.campoHorarioHasta ? el.campoHorarioHasta.value : "",
-            estadoTraslado: estadoTrasladoValor,
-            requerimientosEspeciales: requerimientosValor,
-            diasSemana: obtenerDiasSeleccionados(),
+        const datosCliente = {
+            datosPersonales,
+            obraSocial,
+            datosTraslado: {
+                direccionOrigen: elementos.campoOrigen ? elementos.campoOrigen.value.trim() : "",
+                direccionDestino: elementos.campoDestino ? elementos.campoDestino.value.trim() : "",
+                horarioIda: elementos.campoHorarioIda ? elementos.campoHorarioIda.value : "",
+                horarioHasta: elementos.campoHorarioHasta ? elementos.campoHorarioHasta.value : "",
+                estadoTraslado: elementos.selectEstadoTraslado ? elementos.selectEstadoTraslado.value : "Pendiente",
+                requerimientosEspeciales: elementos.campoRequerimientos ? elementos.campoRequerimientos.value.trim() || null : null,
+                diasSemana: obtenerDiasSeleccionados(),
+            },
+            documentacionCompletada: recolectarDocumentacionCompletada(obraSocialObj, documentosPrevios),
         };
 
         let mensajeConfirmacion = "El cliente se agregó correctamente.";
         let nuevaLista;
+
         if (idClienteEnEdicion !== null) {
             mensajeConfirmacion = "El cliente se actualizó correctamente.";
-            let docsPrevios = [];
-            for (let i = 0; i < lista.length; i++) {
-                if (String(lista[i].id) === String(idClienteEnEdicion)) {
-                    if (lista[i].documentacionCompletada && Array.isArray(lista[i].documentacionCompletada.documentos)) {
-                        docsPrevios = lista[i].documentacionCompletada.documentos;
-                    }
-                    break;
-                }
-            }
-            const documentacionCompletada = recolectarDocumentacionCompletada(obraSocialObj, docsPrevios);
-
-            nuevaLista = lista.map((item) => {
-                if (String(item.id) !== String(idClienteEnEdicion)) return item;
-                return {
-                    ...item,
-                    datosPersonales: datosPersonales,
-                    obraSocial: obraSocial,
-                    datosTraslado: datosTraslado,
-                    documentacionCompletada: documentacionCompletada,
-                };
-            });
+            nuevaLista = listaClientes.map((cliente) =>
+                String(cliente.id) === String(idClienteEnEdicion) ? { ...cliente, ...datosCliente } : cliente
+            );
         } else {
-            const documentacionCompletada = recolectarDocumentacionCompletada(obraSocialObj, []);
             let maxId = 0;
-            for (let i = 0; i < lista.length; i++) {
-                const n = Number(lista[i].id) || 0;
+            for (const c of listaClientes) {
+                const n = Number(c && c.id) || 0;
                 if (n > maxId) maxId = n;
             }
-
-            nuevaLista = lista.concat([{
-                id: maxId + 1,
-                datosPersonales: datosPersonales,
-                obraSocial: obraSocial,
-                datosTraslado: datosTraslado,
-                documentacionCompletada: documentacionCompletada,
-            }]);
+            nuevaLista = [...listaClientes, { id: maxId + 1, ...datosCliente }];
         }
 
-        guardarEnStorage(claveStorageReferencia, nuevaLista);
+        guardarEnAlmacenamiento(claveGuardadoReferencia, nuevaLista);
         limpiarFormularioCliente();
         alert(mensajeConfirmacion);
 
-        if (typeof alGuardar === "function") {
-            alGuardar(nuevaLista);
+        const callbackGuardado = opciones.alGuardar || opciones.alGuardarGuardado;
+        if (typeof callbackGuardado === "function") {
+            callbackGuardado(nuevaLista);
         }
     });
 }

@@ -1,3 +1,4 @@
+//------------INICIALIZACIÓN DE VISTA COMÚN----------
 import { aplicarFiltroRoles } from "./filtrosRoles.js";
 
 const CLAVE_SESION = "sesionActual";
@@ -6,7 +7,11 @@ const PAGINA_LOGIN = "./login.html";
 export function obtenerSesionActual() {
     const textoSesion = sessionStorage.getItem(CLAVE_SESION);
     if (!textoSesion) return null;
-    return JSON.parse(textoSesion);
+    try {
+        return JSON.parse(textoSesion);
+    } catch (error) {
+        return null;
+    }
 }
 
 export function cerrarSesion() {
