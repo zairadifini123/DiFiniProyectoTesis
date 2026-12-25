@@ -295,11 +295,7 @@ function actualizarAvisoPlanillaEmpresa(campoReferencia, planillaEmpresa, etique
     }
 
     const textoNombre = planillaEmpresa.nombreDocumentacion || etiquetaPorDefecto;
-    let textoArchivo = "";
-    if (planillaEmpresa.archivo) {
-        textoArchivo = " (" + planillaEmpresa.archivo + ")";
-    }
-    aviso.textContent = "Usará la planilla guardada en indexAdmin: " + textoNombre + textoArchivo;
+    aviso.textContent = "Usará la planilla guardada en indexAdmin: " + textoNombre;
 }
 
 function mostrarAvisoArchivoGuardado(campoArchivo, nombreArchivo) {
@@ -318,7 +314,7 @@ function mostrarAvisoArchivoGuardado(campoArchivo, nombreArchivo) {
         aviso.className = "texto-archivo-actual";
         contenedor.appendChild(aviso);
     }
-    aviso.textContent = "Archivo actual: " + nombreArchivo;
+    aviso.textContent = "Archivo actual cargado.";
 }
 
 function alternarCamposPlanilla(tipoPlanilla) {
@@ -413,7 +409,7 @@ function mostrarArchivoGuardadoEnEtiqueta(campoArchivo, archivoPrevio) {
         marcaArchivo.className = "archivo-guardado-inline";
         etiqueta.appendChild(marcaArchivo);
     }
-    marcaArchivo.textContent = nombreArchivo ? " (" + nombreArchivo + ")" : "";
+    marcaArchivo.textContent = "";
 }
 
 function limpiarEstadosArchivosFijos(elementos) {

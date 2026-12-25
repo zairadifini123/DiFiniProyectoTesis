@@ -2,6 +2,7 @@
 import { guardarEnAlmacenamiento, leerGuardado } from "./almacenamientoLocal.js";
 import { rellenarCombos } from "./rellenarCombos.js";
 import { normalizarTexto } from "./texto.js";
+import { validarVencimientos } from "./fechasVencimiento.js";
 
 //======================VARIABLES=====================================
 const CLAVE_VEHICULOS = "vehiculos";
@@ -364,7 +365,7 @@ export function cargarChoferEnFormulario(chofer) {
     const estadoOpActual = chofer.estadoOperativo || operativos.estadoOperativo || generales.estadoOperativo || "Activo";
     const obsActual = chofer.observaciones || operativos.observaciones || generales.observaciones || "";
 
-    seleccionarOpcionCombo(elementos.selectVehiculo, vehiculoActual, "Propio del chofer");
+    seleccionarOpcionCombo(elementos.selectVehiculo, vehiculoActual, "");
     seleccionarOpcionCombo(elementos.selectEstadoOperativo, estadoOpActual, "Activo");
     if (elementos.campoObservaciones) elementos.campoObservaciones.value = obsActual;
 
@@ -393,7 +394,7 @@ export function inicializarFormularioChofer(opciones) {
     const elementos = obtenerElementosFormularioChofer();
     const vehiculosActuales = obtenerVehiculosDisponibles();
     if (elementos.selectVehiculo && vehiculosActuales.length > 0) {
-        rellenarCombos("#vehiculo", vehiculosActuales, formatearVehiculoCombo, "Propio del chofer", "Propio del chofer");
+        rellenarCombos("#vehiculo", vehiculosActuales, formatearVehiculoCombo, "Seleccionar vehículo", "");
     }
 
     desactivarRequiredFormulario(elementos.formulario);
@@ -431,7 +432,7 @@ export function inicializarFormularioChofer(opciones) {
             telefono: elementos.campoTelefono ? elementos.campoTelefono.value.trim() : "",
             dni: elementos.campoDni ? elementos.campoDni.value.trim() : "",
             domicilio: elementos.campoDomicilio ? elementos.campoDomicilio.value.trim() : "",
-            vehiculo: elementos.selectVehiculo ? elementos.selectVehiculo.value : "Propio del chofer",
+            vehiculo: elementos.selectVehiculo ? elementos.selectVehiculo.value : "",
             estadoOperativo: elementos.selectEstadoOperativo ? elementos.selectEstadoOperativo.value : "Activo",
             observaciones: elementos.campoObservaciones ? elementos.campoObservaciones.value.trim() : "",
         };
@@ -443,6 +444,34 @@ export function inicializarFormularioChofer(opciones) {
         }
 
         const documentacionArmada = recolectarDocumentacionChofer(elementos, choferPrevio);
+
+        const itemsVencimiento = [
+            {
+                etiqueta: "Carnet de conducir",
+                fechaVencimiento: documentacionArmada.carnetConducir?.fechaVencimiento,
+            },
+            {
+                etiqueta: "Antecedentes penales",
+                fechaVencimiento: documentacionArmada.antecedentesPenales?.fechaVencimiento,
+            },
+        ];
+
+        const extras = Array.isArray(documentacionArmada.documentacionAdicional)
+            ? documentacionArmada.documentacionAdicional
+            : [];
+        for (let i = 0; i < extras.length; i++) {
+            itemsVencimiento.push({
+                etiqueta: extras[i].nombre || extras[i].nombreDocumentacion || "Documentación adicional",
+                fechaVencimiento: extras[i].fechaVencimiento,
+            });
+        }
+
+        const alertasVencimiento = validarVencimientos(itemsVencimiento);
+        if (alertasVencimiento.length > 0) {
+            const lineas = alertasVencimiento.map((a) => "- " + a.texto).join("\n");
+            const confirmar = confirm("Atención con la documentación:\n" + lineas + "\n\n¿Querés guardar igual?");
+            if (!confirmar) return;
+        }
 
         const registroChofer = {
             nombre: datosGenerales.nombre,

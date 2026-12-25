@@ -50,9 +50,7 @@ function inicializarNavegacionClientes() {
 
 //====================================CARGA DE DATOS============================
 function extraerLista(datos, propiedad) {
-    if (Array.isArray(datos)) {
-        return datos.filter((item) => item && typeof item === "object");
-    }
+    if (Array.isArray(datos)) return datos.filter((item) => item && typeof item === "object");
     if (datos && Array.isArray(datos[propiedad])) {
         return datos[propiedad].filter((item) => item && typeof item === "object");
     }
@@ -147,7 +145,7 @@ function renderizarTablaClientes(clientes) {
 
             const fila = document.createElement("tr");
             fila.className = "filas-datos";
-            fila.dataset.id = cliente.id != null ? String(cliente.id) : "";
+            fila.dataset.id = cliente.id ?? "";
 
             const nombreCompleto = `${datosPersonales.nombre || ""} ${datosPersonales.apellido || ""}`.trim();
             const dni = datosPersonales.dni || "";
@@ -158,7 +156,7 @@ function renderizarTablaClientes(clientes) {
                 <td class="celda-datos">${nombreCompleto}</td>
                 <td class="celda-datos">${dni}</td>
                 <td class="celda-datos">${nombreObraSocial}</td>
-                <td class="celda-datos">${renderizarEtiquetaEstado(estado)}</td>
+                <td class="celda-datos">${estado}</td>
             `;
 
             fila.appendChild(crearCeldaAccionesComun(cliente.id, "idCliente"));
@@ -273,13 +271,9 @@ function editarCliente(cliente, idRegistro) {
 }
 
 function eliminarCliente(cliente, idRegistro) {
-    const idObjetivo = idRegistro !== undefined && idRegistro !== null && idRegistro !== ""
-        ? idRegistro
-        : (cliente && cliente.id);
-    if (idObjetivo === undefined || idObjetivo === null || idObjetivo === "") return;
+    if (!cliente) return;
 
-    const objetivo = obtenerClienteActualizado(cliente, idObjetivo);
-    const personal = (objetivo && objetivo.datosPersonales) || {};
+    const personal = cliente.datosPersonales || {};
     const nombreCompleto = `${personal.nombre || ""} ${personal.apellido || ""}`.trim() || "este cliente";
     const confirmado = confirm(
         `¿Estás seguro de que deseás eliminar a "${nombreCompleto}"?\nEsta acción no se puede deshacer.`
@@ -287,9 +281,9 @@ function eliminarCliente(cliente, idRegistro) {
 
     if (!confirmado) return;
 
-    limpiarSiEraClienteEnEdicion(idObjetivo);
+    limpiarSiEraClienteEnEdicion(idRegistro);
 
-    clientesCargados = clientesCargados.filter((registro) => String(registro.id) !== String(idObjetivo));
+    clientesCargados = clientesCargados.filter((registro) => String(registro.id) !== String(idRegistro));
     guardarEnAlmacenamiento(CLAVE_CLIENTES, clientesCargados);
     refrescarVistasClientes();
 }
@@ -299,7 +293,7 @@ function inicializarAccionesClientes() {
         claveAlmacenamiento: CLAVE_CLIENTES,
         dibujarTabla: (listaActualizada) => {
             if (Array.isArray(listaActualizada)) {
-                clientesCargados = extraerLista(listaActualizada, "clientes");
+                clientesCargados = listaActualizada;
             } else {
                 clientesCargados = extraerLista(leerGuardado(CLAVE_CLIENTES), "clientes");
             }
@@ -316,17 +310,16 @@ function construirAlertasClientes(clientes) {
     const alertas = [];
 
     for (const cliente of Array.isArray(clientes) ? clientes : []) {
-        if (!cliente) continue;
-        const personal = cliente.datosPersonales || {};
-        const nombreObraSocial = (cliente.obraSocial && cliente.obraSocial.nombre)
-            || (cliente.documentacionCompletada && cliente.documentacionCompletada.obraSocial)
+        const personal = cliente && cliente.datosPersonales ? cliente.datosPersonales : {};
+        const nombreObraSocial = (cliente && cliente.obraSocial && cliente.obraSocial.nombre)
+            || (cliente && cliente.documentacionCompletada && cliente.documentacionCompletada.obraSocial)
             || "";
         const nombreCompleto = `${personal.nombre || ""} ${personal.apellido || ""}`.trim() || "Sin nombre";
 
-        const documentos = cliente.documentacionCompletada && Array.isArray(cliente.documentacionCompletada.documentos)
+        const documentos = cliente && cliente.documentacionCompletada && Array.isArray(cliente.documentacionCompletada.documentos)
             ? cliente.documentacionCompletada.documentos
             : [];
-        const tieneDocumentacionCompleta = Boolean(cliente.documentacionCompletada && cliente.documentacionCompletada.completa);
+        const tieneDocumentacionCompleta = Boolean(cliente && cliente.documentacionCompletada && cliente.documentacionCompletada.completa);
 
         if (documentos.length === 0 && !tieneDocumentacionCompleta) {
             alertas.push({
@@ -468,7 +461,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         claveStorage: CLAVE_CLIENTES,
         obrasSociales: obrasSocialesCargadas,
         alGuardar: (listaActualizada) => {
-            clientesCargados = extraerLista(listaActualizada, "clientes");
+            clientesCargados = listaActualizada;
             refrescarVistasClientes();
             alternarSecciones("ver-clientes", seccionesClientes);
         },

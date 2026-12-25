@@ -91,6 +91,14 @@ async function cargarDatosObrasSociales() {
     return extraerListaObrasSociales(leerGuardado(CLAVE_OBRAS_SOCIALES));
 }
 
+function notificarCambioObrasSociales(listaActualizada) {
+    window.dispatchEvent(
+        new CustomEvent("almas:documentacion-obra-social-actualizada", {
+            detail: { obrasSociales: listaActualizada },
+        })
+    );
+}
+
 //=========================================BUSCADOR========================================
 function obtenerCamposObraSocial(obraSocial) {
     const datosGenerales = obraSocial.datosGenerales || {};
@@ -293,6 +301,7 @@ function eliminarObraSocial(obraSocial, idRegistro) {
     obrasSocialesCargadas = nuevaLista;
     guardarEnAlmacenamiento(CLAVE_OBRAS_SOCIALES, obrasSocialesCargadas);
     refrescarVistasObrasSociales();
+    notificarCambioObrasSociales(obrasSocialesCargadas);
 }
 
 function inicializarAccionesObrasSociales() {
@@ -305,6 +314,7 @@ function inicializarAccionesObrasSociales() {
                 obrasSocialesCargadas = extraerListaObrasSociales(leerGuardado(CLAVE_OBRAS_SOCIALES));
             }
             refrescarVistasObrasSociales();
+            notificarCambioObrasSociales(obrasSocialesCargadas);
         },
         alVer: verObraSocial,
         alEditar: editarObraSocial,
@@ -510,7 +520,9 @@ document.addEventListener("DOMContentLoaded", async function () {
         claveGuardado: CLAVE_OBRAS_SOCIALES,
         alGuardar: function (listaActualizada) {
             obrasSocialesCargadas = extraerListaObrasSociales(listaActualizada);
+            guardarEnAlmacenamiento(CLAVE_OBRAS_SOCIALES, obrasSocialesCargadas);
             refrescarVistasObrasSociales();
+            notificarCambioObrasSociales(obrasSocialesCargadas);
             alternarSecciones("ver-obras-sociales", seccionesObrasSociales);
         },
     });

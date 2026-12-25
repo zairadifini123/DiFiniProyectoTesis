@@ -24,6 +24,28 @@ const botonesIndex = ".subpestanas [data-seccion]";
 let usuariosCargados = [];
 let choferesCargados = [];
 let documentacionCargada = [];
+let temporizadorMensajeUsuario = null;
+
+//=============================MENSAJES====================================
+function mostrarMensajeUsuario(texto, tipo = "exito") {
+    const contenedor = document.getElementById("mensaje-usuario") || document.getElementById("alertas-usuario");
+    if (!contenedor) {
+        alert(texto);
+        return;
+    }
+
+    contenedor.textContent = texto;
+    contenedor.className = "mensaje-estado mensaje-" + tipo;
+    contenedor.hidden = false;
+
+    if (temporizadorMensajeUsuario) {
+        clearTimeout(temporizadorMensajeUsuario);
+    }
+    temporizadorMensajeUsuario = setTimeout(() => {
+        contenedor.textContent = "";
+        contenedor.hidden = true;
+    }, 4000);
+}
 
 //=============================NAVEGACION====================================
 function extraerListaUsuarios(datos) {
@@ -373,6 +395,7 @@ function eliminarUsuario(usuario, idRegistro) {
     usuariosCargados = nuevaLista;
     guardarEnAlmacenamiento(CLAVE_USUARIOS, usuariosCargados);
     renderizarTablaUsuarios(usuariosCargados);
+    mostrarMensajeUsuario('Se eliminó la cuenta de "' + nombre + '".', "aviso");
 }
 
 function inicializarAccionesUsuarios() {
@@ -408,9 +431,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     inicializarFormularioUsuarios({
         claveStorage: CLAVE_USUARIOS,
         choferes: choferesCargados,
-        alGuardar: (listaActualizada) => {
+        alGuardar: (listaActualizada, usuarioGuardado) => {
+            const listaAnterior = usuariosCargados;
             usuariosCargados = extraerListaUsuarios(listaActualizada);
             renderizarTablaUsuarios(usuariosCargados);
+
+            const nombreUsuario =
+                (usuarioGuardado && (usuarioGuardado.nombreCompleto || usuarioGuardado.nombreUsuario)) || "";
+            const eraEdicion =
+                usuarioGuardado &&
+                usuarioGuardado.id !== undefined &&
+                listaAnterior.some((u) => u && String(u.id) === String(usuarioGuardado.id));
+
+            if (nombreUsuario) {
+                mostrarMensajeUsuario(
+                    eraEdicion
+                        ? 'Se actualizó el usuario "' + nombreUsuario + '".'
+                        : 'Se añadió el usuario "' + nombreUsuario + '".',
+                    "exito"
+                );
+            } else {
+                mostrarMensajeUsuario(
+                    usuariosCargados.length > listaAnterior.length
+                        ? "Se añadió el usuario correctamente."
+                        : "Se actualizó el usuario correctamente.",
+                    "exito"
+                );
+            }
         },
     });
 

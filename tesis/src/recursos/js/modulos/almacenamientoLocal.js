@@ -38,12 +38,8 @@ export async function sincronizarJsonConAlmacenamiento(clave, rutaJson, propieda
     const datos = await respuesta.json();
     const listaJson = Array.isArray(datos) ? datos : (datos && Array.isArray(datos[propiedadRaiz]) ? datos[propiedadRaiz] : []);
 
-    const listaCombinada = listaGuardada.map((registroGuardado) => {
-        const registroJson = listaJson.find(
-            (elemento) => elemento && registroGuardado && String(elemento.id) === String(registroGuardado.id)
-        );
-        return registroJson || registroGuardado;
-    });
+    // Prioridad SIEMPRE a lo guardado en localStorage (ediciones del usuario)
+    const listaCombinada = listaGuardada.map((registroGuardado) => registroGuardado);
 
     for (const registroJson of listaJson) {
         if (!registroJson) continue;

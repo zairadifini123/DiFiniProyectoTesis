@@ -32,6 +32,30 @@ export function estaVencida(fechaVencimiento) {
     return diasRestantes !== null && diasRestantes < 0;
 }
 
+export function venceHoy(fechaVencimiento) {
+    const diasRestantes = diasHastaVencimiento(fechaVencimiento);
+    return diasRestantes !== null && diasRestantes === 0;
+}
+
+export function textoVencimiento(fechaVencimiento, etiqueta = "") {
+    const diasRestantes = diasHastaVencimiento(fechaVencimiento);
+    const prefijo = etiqueta ? `${etiqueta}: ` : "";
+
+    if (diasRestantes === null) {
+        return `${prefijo}Sin vencimiento`;
+    }
+    if (diasRestantes < 0) {
+        return `${prefijo}Vencido`;
+    }
+    if (diasRestantes === 0) {
+        return `${prefijo}Vence hoy`;
+    }
+    if (diasRestantes === 1) {
+        return `${prefijo}Vence en 1 día`;
+    }
+    return `${prefijo}Vence en ${diasRestantes} días`;
+}
+
 export function estadoDocumento(datosDocumento, textoRespaldo = "") {
     const fechaVencimiento = datosDocumento?.fechaVencimiento || null;
     const texto = normalizarTexto(textoRespaldo);
@@ -39,6 +63,9 @@ export function estadoDocumento(datosDocumento, textoRespaldo = "") {
 
     if (diasRestantes !== null && diasRestantes < 0) {
         return "Vencido";
+    }
+    if (diasRestantes !== null && diasRestantes === 0) {
+        return "Vence hoy";
     }
     if (texto.includes("vence") || texto.includes("por vencer") || texto.includes("pendiente")) {
         return "Por vencer";
@@ -51,4 +78,31 @@ export function estadoDocumento(datosDocumento, textoRespaldo = "") {
     }
 
     return "Vigente";
+}
+
+export function validarVencimientos(listaItems) {
+    const alertas = [];
+    if (!Array.isArray(listaItems)) return alertas;
+
+    for (let i = 0; i < listaItems.length; i++) {
+        const item = listaItems[i] || {};
+        const diasRestantes = diasHastaVencimiento(item.fechaVencimiento);
+        if (diasRestantes === null) continue;
+
+        if (diasRestantes < 0) {
+            alertas.push({
+                estado: "Vencido",
+                dias: diasRestantes,
+                texto: textoVencimiento(item.fechaVencimiento, item.etiqueta || "Documento"),
+            });
+        } else if (diasRestantes === 0) {
+            alertas.push({
+                estado: "Vence hoy",
+                dias: 0,
+                texto: textoVencimiento(item.fechaVencimiento, item.etiqueta || "Documento"),
+            });
+        }
+    }
+
+    return alertas;
 }

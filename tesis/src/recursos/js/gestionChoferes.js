@@ -126,7 +126,7 @@ function evaluarFiltroChofer(chofer, valorFiltro) {
     const estadoGeneral = normalizarTexto(chofer.estadoDocumentacion || doc.estado);
 
     if (filtro === "habilitados") return estadoOp === "activo" && carnet !== "Vencido" && antecedentes !== "Vencido";
-    if (filtro.includes("vencer") || filtro.includes("pendiente")) return carnet === "Por vencer" || antecedentes === "Por vencer" || estadoGeneral.includes("vence");
+    if (filtro.includes("vencer") || filtro.includes("pendiente")) return carnet === "Por vencer" || carnet === "Vence hoy" || antecedentes === "Por vencer" || antecedentes === "Vence hoy" || estadoGeneral.includes("vence");
     if (filtro.includes("bloquead") || filtro.includes("vencid") || filtro.includes("caduc")) return carnet === "Vencido" || antecedentes === "Vencido" || estadoOp === "inactivo";
     return true;
 }
@@ -200,7 +200,7 @@ function renderizarTablaChoferes(choferes) {
     }
 }
 
-//========================ACCIONES DE LA TABLA======================================000
+//========================ACCIONES DE LA TABLA======================================
 
 // VER MÁS: Muestra el detalle completo del chofer (datos generales, operativos y documentación)
 function verChofer(chofer) {
@@ -315,22 +315,46 @@ function inicializarAccionesChoferes() {
 }
 
 //==========================ALERTAS Y NOTIFICACIONES==========================================
-function describirAlertaDocumento(nombreDoc, datosDoc, respaldo) {
+function formatearNombreDocumentoAlerta(nombreDoc) {
+    const limpio = String(nombreDoc || "Documentación").trim();
+    const normalizado = normalizarTexto(limpio);
+
+    if (normalizado === "carnet de conducir" || normalizado === "el carnet de conducir") {
+        return { articulo: "El", nombre: "carnet de conducir", plural: false };
+    }
+    if (normalizado === "antecedentes penales") {
+        return { articulo: "Los", nombre: "antecedentes penales", plural: true };
+    }
+    return { articulo: "La", nombre: limpio, plural: false };
+}
+
+function describirAlertaDocumento(nombreDoc, datosDoc, nombreChofer, respaldo) {
     const estado = estadoDocumento(datosDoc, respaldo || "");
     const fechaVenc = datosDoc && datosDoc.fechaVencimiento ? datosDoc.fechaVencimiento : null;
     const dias = diasHastaVencimiento(fechaVenc);
+    const docInfo = formatearNombreDocumentoAlerta(nombreDoc);
+    const sujeto = `${docInfo.articulo.toLowerCase()} ${docInfo.nombre} de ${nombreChofer}`;
 
-    if (estado === "Vencido") {
-        return { nivel: "caducado", texto: `${nombreDoc} vencido` };
+    if (estado === "Vencido" || (typeof dias === "number" && dias < 0)) {
+        const verbo = docInfo.plural ? "están vencidos" : "está vencido";
+        return { nivel: "caducado", texto: `${sujeto} ${verbo}` };
+    }
+    if (typeof dias === "number" && dias === 0) {
+        const verbo = docInfo.plural ? "vencen hoy" : "vence hoy";
+        return { nivel: "pendiente", texto: `${sujeto} ${verbo}` };
     }
     if (estado === "Por vencer") {
-        if (typeof dias === "number" && dias >= 0) {
-            return { nivel: "pendiente", texto: `${nombreDoc} vence en ${dias} días` };
+        if (typeof dias === "number" && dias > 0) {
+            const unidad = dias === 1 ? "día" : "días";
+            const verbo = docInfo.plural ? "vencen" : "vence";
+            return { nivel: "pendiente", texto: `${sujeto} ${verbo} en ${dias} ${unidad}` };
         }
-        return { nivel: "pendiente", texto: `${nombreDoc} por vencer` };
+        const verbo = docInfo.plural ? "están por vencer" : "está por vencer";
+        return { nivel: "pendiente", texto: `${sujeto} ${verbo}` };
     }
     if (estado === "Sin vencimiento" && datosDoc && !fechaVenc) {
-        return { nivel: "pendiente", texto: `${nombreDoc} sin fecha de vencimiento registrada` };
+        const verbo = docInfo.plural ? "no tienen" : "no tiene";
+        return { nivel: "pendiente", texto: `${sujeto} ${verbo} fecha de vencimiento registrada` };
     }
     return null;
 }
@@ -348,13 +372,13 @@ function construirAlertasChoferes(choferes) {
         const nombreCompleto = `${chofer.nombre || personal.nombre || ""} ${chofer.apellido || personal.apellido || ""}`.trim() || "Sin nombre";
         const estadoOp = normalizarTexto(chofer.estadoOperativo || operativos.estadoOperativo);
 
-        const carnetInfo = describirAlertaDocumento("el carnet de conducir", doc.carnetConducir, chofer.estadoDocumentacion);
-        const antecedentesInfo = describirAlertaDocumento("antecedentes penales", doc.antecedentesPenales, "");
+        const carnetInfo = describirAlertaDocumento("carnet de conducir", doc.carnetConducir, nombreCompleto, chofer.estadoDocumentacion);
+        const antecedentesInfo = describirAlertaDocumento("antecedentes penales", doc.antecedentesPenales, nombreCompleto, "");
 
         if (carnetInfo && carnetInfo.nivel === "caducado" && antecedentesInfo && antecedentesInfo.nivel === "caducado") {
             alertas.push({
                 tipo: "caducado",
-                mensaje: `Bloqueo preventivo: ${nombreCompleto} tiene el carnet de conducir y antecedentes penales vencidos.`
+                mensaje: `Bloqueo preventivo: el carnet de conducir y los antecedentes penales de ${nombreCompleto} están vencidos.`
             });
         } else {
             if (carnetInfo) {
@@ -362,8 +386,8 @@ function construirAlertasChoferes(choferes) {
                 alertas.push({
                     tipo: carnetInfo.nivel,
                     mensaje: carnetInfo.nivel === "caducado"
-                        ? `Bloqueo: ${nombreCompleto} tiene ${carnetInfo.texto}.`
-                        : `Atención: ${textoCarnet} de ${nombreCompleto}.`
+                        ? `Bloqueo: ${textoCarnet}.`
+                        : `Atención: ${textoCarnet}.`
                 });
             }
             if (antecedentesInfo) {
@@ -371,8 +395,8 @@ function construirAlertasChoferes(choferes) {
                 alertas.push({
                     tipo: antecedentesInfo.nivel,
                     mensaje: antecedentesInfo.nivel === "caducado"
-                        ? `Bloqueo: ${nombreCompleto} tiene ${antecedentesInfo.texto}.`
-                        : `Atención: ${textoAnt} de ${nombreCompleto}.`
+                        ? `Bloqueo: ${textoAnt}.`
+                        : `Atención: ${textoAnt}.`
                 });
             }
         }
@@ -381,11 +405,12 @@ function construirAlertasChoferes(choferes) {
         for (let j = 0; j < extras.length; j++) {
             const extra = extras[j];
             if (!extra) continue;
-            const extraInfo = describirAlertaDocumento(extra.nombre || extra.nombreDocumentacion || "Documentación adicional", extra, "");
+            const extraInfo = describirAlertaDocumento(extra.nombre || extra.nombreDocumentacion || "Documentación adicional", extra, nombreCompleto, "");
             if (extraInfo) {
+                const textoExtra = extraInfo.texto.charAt(0).toUpperCase() + extraInfo.texto.slice(1);
                 alertas.push({
                     tipo: extraInfo.nivel,
-                    mensaje: `Atención: Para ${nombreCompleto}, ${extraInfo.texto}.`
+                    mensaje: `Atención: ${textoExtra}.`
                 });
             }
         }
@@ -450,7 +475,7 @@ function construirDocumentacionChoferes(choferes) {
                 nombreDocumentacion: f.nombre,
                 fechaVencimiento: f.datos.fechaVencimiento || null,
                 estaVencido: estado === "Vencido" || estaVencida(f.datos.fechaVencimiento),
-                porVencer: estado === "Por vencer",
+                porVencer: estado === "Por vencer" || estado === "Vence hoy",
                 archivo: f.datos.archivo
             });
         }
@@ -467,7 +492,7 @@ function construirDocumentacionChoferes(choferes) {
                 nombreDocumentacion: extra.nombre || extra.nombreDocumentacion || "Documentación adicional",
                 fechaVencimiento: extra.fechaVencimiento || null,
                 estaVencido: estado === "Vencido" || estaVencida(extra.fechaVencimiento),
-                porVencer: estado === "Por vencer",
+                porVencer: estado === "Por vencer" || estado === "Vence hoy",
                 archivo: extra.archivo
             });
         }

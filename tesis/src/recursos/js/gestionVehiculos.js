@@ -11,6 +11,12 @@ import { estadoDocumento, diasHastaVencimiento } from "./modulos/fechasVencimien
 import { renderizarFilaVaciaTabla, renderizarEtiquetaEstado, crearCeldaAccionesComun } from "./modulos/renderizarTablaComun.js";
 import { renderizarListaDocumentacion } from "./modulos/documentacionGuardada.js";
 import { renderizarAlertasEstado } from "./modulos/alertasEstado.js";
+import {
+    inicializarFormularioVehiculo,
+    cargarVehiculoEnFormulario,
+    limpiarFormularioVehiculo,
+    limpiarSiEraVehiculoEnEdicion,
+} from "./modulos/formularioVehiculos.js";
 
 //======================VARIABLES=====================================
 const seccionesVehiculos = ["ver-vehiculos", "agregar-vehiculo"];
@@ -28,19 +34,24 @@ function inicializarNavegacionVehiculos() {
 
     if (botonAgregar) {
         botonAgregar.addEventListener("click", () => {
-            alternarSecciones(botonAgregar.dataset.seccion || "agregar-vehiculo", seccionesVehiculos);
+            limpiarFormularioVehiculo();
+            const destino = (botonAgregar.dataset && botonAgregar.dataset.seccion) || "agregar-vehiculo";
+            alternarSecciones(destino, seccionesVehiculos);
         });
     }
 
     if (vinculoVolver) {
         vinculoVolver.addEventListener("click", (evento) => {
             evento.preventDefault();
-            alternarSecciones(vinculoVolver.dataset.seccion || "ver-vehiculos", seccionesVehiculos);
+            limpiarFormularioVehiculo();
+            const destino = (vinculoVolver.dataset && vinculoVolver.dataset.seccion) || "ver-vehiculos";
+            alternarSecciones(destino, seccionesVehiculos);
         });
     }
 
     if (botonCancelar) {
         botonCancelar.addEventListener("click", () => {
+            limpiarFormularioVehiculo();
             alternarSecciones("ver-vehiculos", seccionesVehiculos);
         });
     }
@@ -96,7 +107,7 @@ function evaluarFiltroVehiculo(vehiculo, valorFiltro) {
         return estadoItv === "Vigente" && estadoSeguro === "Vigente" && !unidad.includes("inactiv") && !unidad.includes("baja");
     }
     if (filtro === "doc por vencer" || filtro === "doc. por vencer") {
-        return estadoItv === "Por vencer" || estadoSeguro === "Por vencer";
+        return estadoItv === "Por vencer" || estadoItv === "Vence hoy" || estadoSeguro === "Por vencer" || estadoSeguro === "Vence hoy";
     }
     if (filtro === "bloqueados/vencidos" || filtro === "bloqueados vencidos") {
         return estadoItv === "Vencido" || estadoSeguro === "Vencido" || unidad.includes("inactiv") || unidad.includes("baja");
@@ -184,27 +195,7 @@ function renderizarTablaVehiculos(vehiculos) {
     }
 }
 
-//========================ACCIONES DE LA TABLA======================================000
-// Centraliza los elementos del formulario para no repetir getElementById
-function obtenerElementosFormularioVehiculo() {
-    const seccionFormulario = document.getElementById("agregar-vehiculo");
-    const formulario = seccionFormulario ? seccionFormulario.querySelector("form") : null;
-    const tituloSeccion = seccionFormulario ? seccionFormulario.querySelector(".titulo-principal") : null;
-    const botonGuardar = seccionFormulario ? seccionFormulario.querySelector('button[type="submit"]') : null;
-
-    return {
-        formulario: formulario,
-        tituloSeccion: tituloSeccion,
-        campoPatente: document.getElementById("patente-vehiculo"),
-        campoMarcaModelo: document.getElementById("marca-modelo-vehiculo"),
-        campoKilometraje: document.getElementById("kilometraje-vehiculo"),
-        selectTitularidad: document.getElementById("titularidad-vehiculo"),
-        selectEstadoUnidad: document.getElementById("estado-unidad-vehiculo"),
-        botonGuardar: botonGuardar,
-        botonCancelar: document.getElementById("boton-cancelar"),
-    };
-}
-
+//========================ACCIONES DE LA TABLA======================================
 // VER MÁS: Muestra el detalle completo del vehículo (datos generales y documentación)
 function verVehiculo(vehiculo) {
     if (!vehiculo) return;
@@ -244,9 +235,28 @@ function verVehiculo(vehiculo) {
     alert(`DETALLE DEL VEHÍCULO\n\n${lineas.join("\n")}`);
 }
 
-// EDITAR
-function editarVehiculo(vehiculo) {
-    console.log("Editar vehículo:", vehiculo);
+function obtenerVehiculoActualizado(vehiculo, idRegistro) {
+    const lista = extraerListaVehiculos(leerGuardado(CLAVE_VEHICULOS));
+    const fuente = lista.length > 0 ? lista : vehiculosCargados;
+
+    if (idRegistro !== undefined && idRegistro !== null) {
+        for (let i = 0; i < fuente.length; i++) {
+            const registro = fuente[i];
+            if (registro && String(registro.id) === String(idRegistro)) {
+                return registro;
+            }
+        }
+    }
+    return vehiculo;
+}
+
+// EDITAR: Abre el formulario y carga el vehículo seleccionado
+function editarVehiculo(vehiculo, idRegistro) {
+    const vehiculoObjetivo = obtenerVehiculoActualizado(vehiculo, idRegistro);
+    if (!vehiculoObjetivo) return;
+
+    alternarSecciones("agregar-vehiculo", seccionesVehiculos);
+    cargarVehiculoEnFormulario(vehiculoObjetivo);
 }
 
 // ELIMINAR: Muestra advertencia y saca el vehículo
@@ -256,7 +266,7 @@ function eliminarVehiculo(vehiculo, idRegistro) {
         : (vehiculo && vehiculo.id);
     if (idObjetivo === undefined || idObjetivo === null || idObjetivo === "") return;
 
-    const objetivo = vehiculo || vehiculosCargados.find((v) => String(v.id) === String(idObjetivo));
+    const objetivo = obtenerVehiculoActualizado(vehiculo, idObjetivo);
     const datosGenerales = (objetivo && objetivo.datosGenerales) || {};
     const patente = datosGenerales.patente || "este vehículo";
     const confirmado = confirm(
@@ -264,6 +274,8 @@ function eliminarVehiculo(vehiculo, idRegistro) {
     );
 
     if (!confirmado) return;
+
+    limpiarSiEraVehiculoEnEdicion(idObjetivo);
 
     vehiculosCargados = vehiculosCargados.filter((v) => String(v.id) !== String(idObjetivo));
     guardarEnAlmacenamiento(CLAVE_VEHICULOS, vehiculosCargados);
@@ -294,12 +306,16 @@ function describirAlertaDocumentoVehiculo(nombreDoc, datosDoc) {
     const estado = estadoDocumento(datosDoc, datosDoc.estado);
     const dias = diasHastaVencimiento(datosDoc.fechaVencimiento);
 
-    if (estado === "Vencido") {
+    if (estado === "Vencido" || (typeof dias === "number" && dias < 0)) {
         return { nivel: "caducado", texto: `${nombreDoc} vencido` };
     }
+    if (typeof dias === "number" && dias === 0) {
+        return { nivel: "pendiente", texto: `${nombreDoc} vence hoy` };
+    }
     if (estado === "Por vencer") {
-        if (typeof dias === "number" && dias >= 0) {
-            return { nivel: "pendiente", texto: `${nombreDoc} vence en ${dias} días` };
+        if (typeof dias === "number" && dias > 0) {
+            const unidad = dias === 1 ? "día" : "días";
+            return { nivel: "pendiente", texto: `${nombreDoc} vence en ${dias} ${unidad}` };
         }
         return { nivel: "pendiente", texto: `${nombreDoc} por vencer` };
     }
@@ -412,7 +428,7 @@ function actualizarAlertasVehiculos() {
     renderizarAlertasEstado("alertas-estado", construirAlertasVehiculos(vehiculosCargados));
 }
 
-//=============================ZONA DE DOCUMENTACION GUARDADA==============================0
+//=============================ZONA DE DOCUMENTACION GUARDADA==============================
 function actualizarCombosVehiculos() {
     rellenarCombos(
         "#vehiculos-documentacion, .js-combo-vehiculos",
@@ -510,5 +526,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     inicializarFiltrosDocumentacionVehiculos();
 
     vehiculosCargados = await cargarDatosVehiculos();
+
+    inicializarFormularioVehiculo({
+        claveStorage: CLAVE_VEHICULOS,
+        alGuardar: (listaActualizada) => {
+            vehiculosCargados = extraerListaVehiculos(listaActualizada);
+            refrescarVistasVehiculos();
+            alternarSecciones("ver-vehiculos", seccionesVehiculos);
+        },
+    });
+
     refrescarVistasVehiculos();
 });
