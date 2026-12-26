@@ -1,4 +1,5 @@
-/*-------------Datos generales chofer---------------*/
+/*=================FORMULARIO AGREGAR CHOFER=======================*/
+/*DATOS GENERALES*/
 .campos-formulario-general {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -36,7 +37,7 @@
     min-height: 96px;
 }
 
-/*-------------Documentación requerida chofer---------------*/
+/*DOCUMENTACION REQUERIDA*/
 .tarjeta-documentacion {
     margin-top: 26px;
 }
@@ -81,7 +82,7 @@
     margin-bottom: 8px;
 }
 
-/*-------------Responsivo choferes---------------*/
+/*===================RESPONSIVO============================*/
 .tarjeta-mas-documentacion,
 .campos-formulario-general,
 .parte-izquierda,
@@ -91,19 +92,16 @@
     transition: width 0.2s ease, padding 0.2s ease, gap 0.2s ease, font-size 0.2s ease;
 }
 
+/*============FORMULARIO AGREGAR CHOFER============*/
+/*DATOS GENERALES*/
 @media (max-width: 1200px) {
-    .campos-formulario-general,
-    .campos-formulario-choferes {
+    .campos-formulario-general {
         gap: 18px 20px;
     }
 
     .parte-izquierda,
     .parte-derecha {
         gap: 16px 18px;
-    }
-
-    .documentacion-obligatoria {
-        gap: 22px;
     }
 }
 
@@ -113,7 +111,40 @@
         gap: 20px;
         margin-bottom: 22px;
     }
+}
 
+@media (max-width: 768px) {
+    .parte-izquierda,
+    .parte-derecha {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 560px) {
+    .campos-formulario-general {
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .parte-izquierda,
+    .parte-derecha {
+        gap: 16px;
+    }
+}
+
+/*DOCUMENTACION REQUERIDA*/
+@media (max-width: 1200px) {
+    .documentacion-obligatoria {
+        gap: 22px;
+    }
+
+    .campos-formulario-choferes {
+        gap: 18px 20px;
+    }
+}
+
+@media (max-width: 992px) {
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -127,8 +158,6 @@
 }
 
 @media (max-width: 768px) {
-    .parte-izquierda,
-    .parte-derecha,
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         grid-template-columns: 1fr;
@@ -146,13 +175,6 @@
 }
 
 @media (max-width: 560px) {
-    .campos-formulario-general {
-        gap: 16px;
-        margin-bottom: 18px;
-    }
-
-    .parte-izquierda,
-    .parte-derecha,
     .documentacion-obligatoria,
     .campos-formulario-choferes {
         gap: 16px;

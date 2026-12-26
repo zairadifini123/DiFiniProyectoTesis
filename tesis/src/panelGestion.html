@@ -9,7 +9,7 @@
 </head>
 
 <!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
-<body class="pagina-principal" data-vista="operativo">
+<body class="pagina-principal" data-vista="administrador">
     <header class="encabezado-principal">
         <!-- Espacio del logo -->
         <a href="./index.html" aria-label="Ir al inicio">
@@ -22,39 +22,39 @@
             <nav class="vinculos">
 
                <!-- TODOS-->
-                <a href="./index.html" class="vinculo-inactivo" data-role="operativo,administrativo,chofer">
+                <a href="./index.html" class="vinculo-inactivo" data-role="administrador,administrativo,chofer">
                     <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
                     <span class="texto-menu">Mi cuenta</span>
                 </a>
 
                 <!-- SOLO OPERATIVO-->
-                <a href="./panelGestion.html" class="vinculo-activo" data-role="operativo">
+                <a href="./panelGestion.html" class="vinculo-activo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
                     <span class="texto-menu">Panel de gestión</span>
                 </a>
-                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
                     <span class="texto-menu">Calcular presupuesto</span>
                 </a>
-                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
                     <span class="texto-menu">Armado de recorridos</span>
                 </a>
-                <a href="./facturacion.html" class="vinculo-inactivo" data-role="operativo">
+                <a href="./facturacion.html" class="vinculo-inactivo" data-role="administrador">
                     <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
                     <span class="texto-menu">Facturación</span>
                 </a>
 
                 <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
-                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="administrador,administrativo">
                     <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
                     <span class="texto-menu">Ver ingresos</span>
                 </a>
-                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="administrador,administrativo">
                     <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
                     <span class="texto-menu">Gastos y pagos</span>
                 </a>
-                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="operativo,administrativo">
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="administrador,administrativo">
                     <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
                     <span class="texto-menu">Alertas y reportes</span>
                 </a>
@@ -147,5 +147,6 @@
             </section>
         </div>
     </main>   
+    <script type="module" src="./recursos/js/panelGestion.js"></script>
 </body>
 </html>

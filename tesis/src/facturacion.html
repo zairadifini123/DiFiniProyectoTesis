@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Facturación</title>
+    <link rel="stylesheet" href="./recursos/estilos/estilos.css">
+    <link rel="stylesheet" href="./recursos/estilos/facturacion.css">
+</head>
+
+<!-- el data-vista sirve para filtrar el menu segun el rol de usuario -->
+<body class="pagina-principal" data-vista="administrador">
+    <header class="encabezado-principal">
+        <!-- Espacio del logo -->
+        <a href="./index.html" aria-label="Ir al inicio">
+            <p class="texto-logo">ALMAS</p>
+            <img src="./recursos/imagenes/icono-transporte.png" alt="Logo almas" class="logo-principal">
+        </a>
+
+        <!-- Espacio del menu-->
+        <section class="menu-principal">
+            <nav class="vinculos">
+                <!-- TODOS-->
+                <a href="./index.html" class="vinculo-inactivo" data-role="administrador,administrativo,chofer">
+                    <img src="./recursos/imagenes/icono-usuario.png" alt="icono usuario" class="icono-menu">
+                    <span class="texto-menu">Mi cuenta</span>
+                </a>
+
+                <!-- SOLO OPERATIVO-->
+                <a href="./panelGestion.html" class="vinculo-inactivo" data-role="administrador">
+                    <img src="./recursos/imagenes/icono-gestion.png" alt="icono gestion" class="icono-menu">
+                    <span class="texto-menu">Panel de gestión</span>
+                </a>
+                <a href="./calcularPresupuesto.html" class="vinculo-inactivo" data-role="administrador">
+                    <img src="./recursos/imagenes/icono-calcular-presupuesto.png" alt="icono calcular presupuesto" class="icono-menu">
+                    <span class="texto-menu">Calcular presupuesto</span>
+                </a>
+                <a href="./armadoRecorridos.html" class="vinculo-inactivo" data-role="administrador">
+                    <img src="./recursos/imagenes/icono-armado-recorridos.png" alt="icono armado recorridos" class="icono-menu">
+                    <span class="texto-menu">Armado de recorridos</span>
+                </a>
+                <a href="./facturacion.html" class="vinculo-activo" data-role="administrador">
+                    <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-menu">
+                    <span class="texto-menu">Facturación</span>
+                </a>
+
+                <!--GENERALES (OPERATIVO Y ADMINISTRATIVO): Se filtran cosas dentro del html segun su tarea-->
+                <a href="./verIngresos.html" class="vinculo-inactivo" data-role="administrador,administrativo">
+                    <img src="./recursos/imagenes/icono-ver-ingresos.png" alt="icono ver ingresos" class="icono-menu">
+                    <span class="texto-menu">Ver ingresos</span>
+                </a>
+                <a href="./gastosYPagos.html" class="vinculo-inactivo" data-role="administrador,administrativo">
+                    <img src="./recursos/imagenes/icono-gastos-y-pagos.png" alt="icono gastos y pagos" class="icono-menu">
+                    <span class="texto-menu">Gastos y pagos</span>
+                </a>
+                <a href="./alertasYReportes.html" class="vinculo-inactivo" data-role="administrador,administrativo">
+                    <img src="./recursos/imagenes/icono-alertas-y-reportes.png" alt="icono alertas y reportes" class="icono-menu">
+                    <span class="texto-menu">Alertas y reportes</span>
+                </a>
+
+                <!-- SOLO ADMINISTRATIVO-->
+                <a href="./combustibleMecanico.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono combustible y mecánico" class="icono-menu">
+                    <span class="texto-menu">Combustible y mecánico</span>
+                </a>
+                <a href="./gestionSueldos.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-gestion-sueldos.png" alt="icono gestión sueldos" class="icono-menu">
+                    <span class="texto-menu">Gestión de sueldos</span>
+                </a>
+                <a href="./exportacionContaduria.html" class="vinculo-inactivo" data-role="administrativo">
+                    <img src="./recursos/imagenes/icono-exportacion-contaduria.png" alt="icono exportación a contaduría" class="icono-menu">
+                    <span class="texto-menu">Exportación a contaduría</span>
+                </a>
+
+                <!-- SOLO CHOFERES-->
+                <a href="./misRecorridos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-mis-recorridos.png" alt="icono mis recorridos" class="icono-menu">
+                    <span class="texto-menu">Ver mis recorridos</span>
+                </a>
+                <a href="./cargaCombustible.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-combustible.png" alt="icono carga combustible" class="icono-menu">
+                    <span class="texto-menu">Carga de combustible</span>
+                </a>
+                <a href="./verSueldos.html" class="vinculo-inactivo" data-role="chofer">
+                    <img src="./recursos/imagenes/icono-ver-sueldos.png" alt="icono ver sueldos" class="icono-menu">
+                    <span class="texto-menu">Mis sueldos</span>
+                </a>
+            </nav>
+        </section>
+    </header>
+
+    <main class="contenido-principal">
+        <div class="cabecera-principal">
+            <h1 class="titulo-principal">Facturación</h1>
+            <img src="./recursos/imagenes/icono-facturacion.png" alt="icono facturacion" class="icono-secundario">
+            <p class="descripcion-principal">Elegí cada sección desde los botones principales según el avance del proceso</p>
+        </div>
+
+        <section id="registrar-nueva-factura">
+            <div class="subpestanas">
+                <button type="button" id="btn-registrar-nueva-factura" class="boton-primario" data-seccion="registrar-nueva-factura" aria-label="Registrar nueva factura">
+                    Registrar nueva factura
+                </button>
+                <button type="button" id="btn-ver-mis-facturas" class="boton-contorno" data-seccion="ver-mis-facturas" aria-label="Ver mis facturas">
+                    Ver mis facturas
+                </button>
+                <button type="button" id="btn-planillas-asistencia" class="boton-contorno" data-seccion="planillas-asistencia" aria-label="Planillas de asistencia">
+                    Planillas de asistencia
+                </button>
+                <button type="button" id="btn-envio-obras-sociales" class="boton-contorno" data-seccion="envio-obras-sociales" aria-label="Envio a obras sociales">
+                    Envio a obras sociales
+                </button>
+            </div>
+
+            <section class="tarjeta">
+                <h2 class="titulo-seccion">Preparar texto para copiar en ARCA</h2>
+
+                <div class="contenedor-arca">
+                     <div class="seccion-formulario-arca">
+                        <form id="formulario-copiar-arca" class="formulario">
+                            <div class="parte-uno">
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="afiliado-arca" class="etiqueta-formulario">Afiliado (Apellido y nombre)</label>
+                                        <input type="text" id="afiliado-arca" name="afiliado-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="mes-arca" class="etiqueta-formulario">Mes/Periodo</label>
+                                        <input type="text" id="mes-arca" name="mes-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="origen-arca" class="etiqueta-formulario">Origen</label>
+                                        <input type="text" id="origen-arca" name="origen-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="km-arca" class="etiqueta-formulario">Km por mes</label>
+                                        <input type="text" id="km-arca" name="km-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="dependencia-arca" class="etiqueta-formulario">Dependencia/Modalidad/Aclaracion</label>
+                                        <input type="text" id="dependencia-arca" name="dependencia-arca" class="campo-texto">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="parte-dos">
+                                <div class="campos-formulario">
+                                    <div class="campo-individual">
+                                        <label for="dni-arca" class="etiqueta-formulario">DNI/CUIL/NºAfiliado</label>
+                                        <input type="text" id="dni-arca" name="dni-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="practica-arca" class="etiqueta-formulario">Nº Práctica/Autorización/Res</label>
+                                        <input type="text" id="practica-arca" name="practica-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="destino-arca" class="etiqueta-formulario">Destino/Institucion</label>
+                                        <input type="text" id="destino-arca" name="destino-arca" class="campo-texto">
+                                    </div>
+                                    <div class="campo-individual">
+                                        <label for="valor-km-arca" class="etiqueta-formulario">Valor km ($)</label>
+                                        <input type="text" id="valor-km-arca" name="valor-km-arca" class="campo-texto">
+                                    </div>
+                                </div>
+                                <div class="seccion-botones">
+                                    <button type="submit" id="btn-generar-texto-arca" class="boton-primario">
+                                        Generar texto
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta seccion-texto-arca">
+                        <div class="campo-individual">
+                            <label for="texto-copiado" class="etiqueta-formulario etiqueta-formulario-arca">Texto listo para copiar en ARCA</label>
+                            <textarea id="texto-copiado" name="texto-copiado" class="campo-texto campo-texto-arca" rows="6" placeholder="Completa los campos para generar el texto..."></textarea>
+                        </div>
+
+                        <div class="seccion-botones">
+                            <button type="button" id="btn-copiar-texto" class="boton-primario">
+                                Copiar texto
+                            </button>
+                            <button type="reset" id="btn-limpiar" form="formulario-copiar-arca" class="boton-secundario">
+                                Limpiar
+                            </button>
+                            <a href="https://www.afip.gob.ar/landing/default.asp" target="_blank" rel="noopener noreferrer" class="boton-contorno boton-contorno-arca">
+                                Ir a ARCA
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+
+            <section class="tarjeta">
+                <h2 class="titulo-seccion">Registrar nueva factura en el sistema</h2>
+
+                <form id="formulario-registrar-factura" class="formulario formulario-registrar-factura">
+                    <div class="parte-izquierda">
+                        <div class="campos-formulario">
+                            <div class="campo-individual">
+                                <label for="obras-sociales" class="etiqueta-formulario">Obra social</label>
+                                <select id="obras-sociales" name="obras-sociales" class="campo-combo js-combo-obras-sociales">
+                                </select>
+                            </div>
+                            <div class="campo-individual">
+                                <label for="anio" class="etiqueta-formulario">Año</label>
+                                <select id="anio" name="anio" class="campo-combo js-combo-años">
+                                </select>
+                            </div>
+                            <div class="campo-individual">
+                                <label for="mes" class="etiqueta-formulario">Mes</label>
+                                <select id="mes" name="mes" class="campo-combo">
+                                    <option value="enero">Enero</option>
+                                    <option value="febrero">Febrero</option>
+                                    <option value="marzo">Marzo</option>
+                                    <option value="abril">Abril</option>
+                                    <option value="mayo">Mayo</option>
+                                    <option value="junio">Junio</option>
+                                    <option value="julio">Julio</option>
+                                    <option value="agosto">Agosto</option>
+                                    <option value="septiembre">Septiembre</option>
+                                    <option value="octubre">Octubre</option>
+                                    <option value="noviembre">Noviembre</option>
+                                    <option value="diciembre">Diciembre</option>
+                                </select>
+                            </div>
+                            <div class="campo-individual campo-fecha-emision">
+                                <label for="fecha-emision" class="etiqueta-formulario">Fecha de emisión</label>
+                                <input type="date" id="fecha-emision" name="fecha-emision" class="campo-fecha" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="parte-derecha">
+                        <div class="campos-formulario">
+                            <div class="campo-individual">
+                                <label for="numero-factura" class="etiqueta-formulario">Nº de factura</label>
+                                <input type="text" id="numero-factura" name="numero-factura" class="campo-texto">
+                            </div>
+                            <div class="campo-individual">
+                                <label for="monto-factura" class="etiqueta-formulario">Monto Factura ($)</label>
+                                <input type="text" id="monto-factura" name="monto-factura" class="campo-texto">
+                            </div>
+                            <div class="campo-individual">
+                                <label for="nota-credito" class="etiqueta-formulario">Nota crédito</label>
+                                <input type="text" id="nota-credito" name="nota-credito" class="campo-texto">
+                            </div>
+                            <div class="campo-individual">
+                                <label for="archivo-factura" class="etiqueta-formulario">Detalle de factura (pdf,foto,etc)</label>
+                                <input type="file" id="archivo-factura" name="archivo-factura" class="campo-fecha" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="seccion-botones">
+                        <button type="submit" id="btn-registrar-factura" class="boton-primario">
+                            Registrar factura
+                        </button>
+                        <button type="reset" id="btn-limpiar-factura" class="boton-secundario">
+                            Limpiar
+                        </button>
+                    </div>
+                </form>
+            </section>
+        </section>
+    </main>
+    
+    <script type="module" src="./recursos/js/facturacion.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+/*=================SUBPESTAÑA REGISTRAR NUEVA FACTURA=======================*/
+/*SECCION TEXTO PARA COPIAR EN ARCA*/
+.contenedor-arca {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 20px;
+    align-items: stretch;
+    margin-top: 14px;
+}
+
+/* Subsección izquierda: formulario con parte-uno y parte-dos */
+.seccion-formulario-arca {
+    min-width: 0;
+    display: flex;
+}
+
+.seccion-formulario-arca .formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 0;
+    align-items: start;
+}
+
+.seccion-formulario-arca .parte-uno,
+.seccion-formulario-arca .parte-dos {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.seccion-formulario-arca .parte-dos .seccion-botones {
+    margin-top: 24px;
+}
+
+.seccion-formulario-arca .parte-dos .boton-primario {
+    width: 100%;
+    min-height: 40px;
+    padding: 10px 24px;
+}
+
+/* Subsección derecha: cuadro de texto ARCA */
+.seccion-texto-arca {
+    min-width: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: var(--rojo-claro);
+    border-color: var(--borde-secciones);
+    box-shadow: none;
+}
+
+.etiqueta-formulario-arca {
+    color: var(--color-principal);
+}
+
+.campo-texto-arca {
+    border-radius: 25px;
+    border-color: var(--gris-generico);
+}
+
+.seccion-texto-arca .campo-individual {
+    flex: 1;
+}
+
+.seccion-texto-arca .campo-texto {
+    flex: 1;
+    min-height: 150px;
+    resize: vertical;
+    background-color: var(--color-secciones);
+}
+
+.seccion-texto-arca .seccion-botones {
+    flex-wrap: wrap;
+}
+
+.boton-contorno-arca {
+    width: 200px;
+    flex: 1;
+}
+
+/* SECCION REGISTRAR FACTURA */
+.formulario-registrar-factura {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 24px;
+    align-items: start;
+}
+
+.formulario-registrar-factura .parte-izquierda,
+.formulario-registrar-factura .parte-derecha {
+    min-width: 0;
+}
+
+/* Parte de la izquierda*/
+.formulario-registrar-factura .parte-izquierda .campos-formulario {
+    display: grid;
+    grid-template-columns: minmax(140px, 1.4fr) minmax(90px, 0.8fr) minmax(105px, 0.9fr);
+    gap: 12px 14px;
+    align-items: end;
+    margin-bottom: 12px;
+}
+
+.campo-fecha-emision {
+    grid-column: 1 / -1;
+}
+
+/* Parte de la Derecha*/
+.formulario-registrar-factura .parte-derecha .campos-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    align-items: end;
+    margin-bottom: 0;
+}
+
+.formulario-registrar-factura .seccion-botones {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+/*===================RESPONSIVO============================*/
+/*SUBPESTAÑAS*/
+@media (max-width: 960px) {
+    .subpestanas {
+        gap: 8px;
+    }
+
+    .subpestanas .boton-primario,
+    .subpestanas .boton-contorno {
+        padding: 6px 12px;
+        font-size: 12px;
+        box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25);
+    }
+}
+
+/*====================SUBPESTAÑA REGISTRAR NUEVA FACTURA=======================*/
+/*SECCION GENERAR TEXTO PARA ARCA*/
+@media (max-width: 960px) {
+    .contenedor-arca {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .seccion-formulario-arca .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-formulario-arca .parte-dos .seccion-botones {
+        margin-top: 12px;
+    }
+}
+
+/*SECCION REGISTRAR FACTURA*/
+@media (max-width: 960px) {
+    .formulario-registrar-factura {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .formulario-registrar-factura .parte-izquierda .campos-formulario,
+    .formulario-registrar-factura .parte-derecha .campos-formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .formulario-registrar-factura .parte-izquierda .campo-fecha-emision {
+        grid-column: auto;
+    }
+}
+

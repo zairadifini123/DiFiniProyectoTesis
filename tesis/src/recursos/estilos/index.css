@@ -1,4 +1,5 @@
-/*-----------------DATOS DE SESION-------------------------*/
+/*=================SUBPESTAÑA MI CUENTA=======================*/
+/*MIS DATOS DE SESION*/
 .cabecera-tarjeta {
     display: flex;
     align-items: center;
@@ -18,7 +19,7 @@
 
 .grilla-datos-sesion {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /*Define la cantidad de columnas que va tener la grilla y hasta donde se peude estirar*/
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /*Define la cantidad de columnas que va tener la grilla y hasta donde se puede estirar*/
     gap: 14px 18px;
     margin-top: 14px;
 }
@@ -49,8 +50,8 @@
     margin: 1px;
 }
 
-/*------------------------Tarjeta documentacion predeterminada------------------*/
-.campos-formulario {
+/*DOCUMENTACION PREDETERMINADA DE LA EMPRESA (AÑADIR DOCUMENTACION)*/
+.contenedor-filas-documentacion .campos-formulario {
     width: 100%;
     background-color: var(--color-secciones);
     border-style: dotted; /*Para hacer borde punteado*/
@@ -65,19 +66,22 @@
     align-items: end;
 }
 
-.campos-formulario .campo-individual {
+.contenedor-filas-documentacion .campos-formulario .campo-individual {
     display: flex;
     flex-direction: column;
     gap: 6px;
     min-width: 0;
 }
 
-.campos-formulario .campo-texto,
-.campos-formulario .campo-archivo {
+.contenedor-filas-documentacion .campos-formulario .campo-texto,
+.contenedor-filas-documentacion .campos-formulario .campo-archivo {
     width: 100%;
 }
 
-/*-------------Seccion crear/Asignar cuenta de acceso---------------*/
+
+
+/*=================SUBPESTAÑA USUARIOS Y PERMISOS=======================*/
+/*CREAR / ASIGNAR CUENTA DE ACCESO*/
 .campos-formulario-usuarios {
     gap: 14px;
     width: 100%;
@@ -87,27 +91,47 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-/*----------------------Diseño responsivo----------------*/
-@media (max-width: 992px) {
-    .campos-formulario {
+/*===================RESPONSIVO============================*/
+
+/*============SUBPESTAÑA MI CUENTA============*/
+/*MIS DATOS DE SESION*/
+@media (max-width: 768px) {
+    .grilla-datos-sesion {
         grid-template-columns: 1fr;
     }
+}
 
+/*DOCUMENTACION PREDETERMINADA DE LA EMPRESA*/
+@media (max-width: 992px) {
+    .contenedor-filas-documentacion .campos-formulario {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .contenedor-filas-documentacion .campos-formulario {
+        padding: 12px;
+        border-radius: 20px;
+    }
+}
+
+@media (max-width: 560px) {
+    .contenedor-filas-documentacion .campos-formulario {
+        padding: 10px;
+        gap: 10px;
+        border-radius: 16px;
+    }
+}
+
+/*============SUBPESTAÑA USUARIOS Y PERMISOS============*/
+/*CREAR / ASIGNAR CUENTA DE ACCESO*/
+@media (max-width: 992px) {
     .campos-formulario-usuarios {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 768px) {
-    .grilla-datos-sesion {
-        grid-template-columns: 1fr;
-    }
-
-    .campos-formulario {
-        padding: 12px;
-        border-radius: 20px;
-    }
-
     .campos-formulario-usuarios {
         grid-template-columns: 1fr;
         gap: 12px;
@@ -115,12 +139,6 @@
 }
 
 @media (max-width: 560px) {
-    .campos-formulario {
-        padding: 10px;
-        gap: 10px;
-        border-radius: 16px;
-    }
-
     .campos-formulario-usuarios {
         gap: 10px;
     }

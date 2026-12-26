@@ -1,4 +1,5 @@
-/*-------------Filtros de clientes---------------*/
+/*=================VER CLIENTES=======================*/
+/*FILTROS DE CLIENTES*/
 .filtros .grupo-filtro {
     display: inline-flex;
     align-items: center;
@@ -18,6 +19,8 @@
     border-radius: 6px;
 }
 
+/*=================FORMULARIO AGREGAR CLIENTE=======================*/
+/*TARJETAS DEL FORMULARIO*/
 .tarjetas-agregar-cliente {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -31,9 +34,71 @@
     padding: 20px 22px;
 }
 
-/*-------------FORMULARIOS---------------*/
-.campos-formulario-personal,
-.campos-formulario-obra-social,
+/*DATOS PERSONALES*/
+.campos-formulario-personal {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.columna-personal-izquierda,
+.columna-personal-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.columna-personal-izquierda .campos-formulario,
+.columna-personal-derecha .campos-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.columna-personal-izquierda .campo-individual,
+.columna-personal-derecha .campo-individual {
+    width: 100%;
+    gap: 6px;
+}
+
+/*OBRA SOCIAL*/
+.campos-formulario-obra-social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 32px;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.campos-formulario-obra-social .columna-izquierda,
+.campos-formulario-obra-social .columna-derecha {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.campos-formulario-obra-social .columna-izquierda .campos-formulario,
+.campos-formulario-obra-social .columna-derecha .campos-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 0;
+}
+
+.campos-formulario-obra-social .columna-izquierda .campo-individual,
+.campos-formulario-obra-social .columna-derecha .campo-individual {
+    width: 100%;
+    gap: 6px;
+}
+
+/*DATOS DE TRASLADO*/
 .campos-formulario-traslado {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -42,16 +107,16 @@
     margin-top: 12px;
 }
 
-.columna-izquierda,
-.columna-derecha {
+.campos-formulario-traslado .columna-izquierda,
+.campos-formulario-traslado .columna-derecha {
     display: flex;
     flex-direction: column;
     gap: 18px;
     min-width: 0;
 }
 
-.columna-izquierda .campos-formulario,
-.columna-derecha .campos-formulario {
+.campos-formulario-traslado .columna-izquierda .campos-formulario,
+.campos-formulario-traslado .columna-derecha .campos-formulario {
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -59,8 +124,8 @@
     margin-bottom: 0;
 }
 
-.columna-izquierda .campo-individual,
-.columna-derecha .campo-individual {
+.campos-formulario-traslado .columna-izquierda .campo-individual,
+.campos-formulario-traslado .columna-derecha .campo-individual {
     width: 100%;
     gap: 6px;
 }
@@ -108,7 +173,7 @@
     cursor: pointer;
 }
 
-/*----Documentacion completada------*/
+/*DOCUMENTACION COMPLETADA*/
 .titulo-documentacion {
     color: #981212;
     font-weight: bold;
@@ -144,22 +209,10 @@
     min-width: 0;
 }
 
-/*---------Diseño responsivo-------*/
-@media (max-width: 992px) {
-    .tarjetas-agregar-cliente {
-        grid-template-columns: 1fr;
-        gap: 22px;
-    }
-}
-
+/*===================RESPONSIVO============================*/
+/*============VER CLIENTES============*/
+/*FILTROS DE CLIENTES*/
 @media (max-width: 768px) {
-    .campos-formulario-personal,
-    .campos-formulario-obra-social,
-    .campos-formulario-traslado {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
     .filtros .etiqueta-filtro {
         font-size: 16px;
     }
@@ -167,32 +220,9 @@
     .filtros .campo-combo {
         min-width: 125px;
     }
-
-    .formulario-documentacion-cliente .etiqueta-formulario,
-    .formulario-documentacion-cliente-especifico .etiqueta-formulario {
-        min-width: 155px;
-    }
 }
 
 @media (max-width: 560px) {
-    .tarjetas-agregar-cliente .tarjeta {
-        padding: 16px;
-    }
-
-    .fila-horarios-traslado {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .fila-estado-traslado {
-        flex-wrap: wrap;
-    }
-
-    .fila-estado-traslado .campo-combo {
-        flex: 1 1 auto;
-        min-width: 0;
-    }
-
     .filtros .grupo-filtro {
         justify-content: space-between;
     }
@@ -206,7 +236,72 @@
         min-width: 0;
         flex: 0 1 55%;
     }
+}
 
+/*============FORMULARIO AGREGAR CLIENTE============*/
+/*TARJETAS DEL FORMULARIO*/
+@media (max-width: 992px) {
+    .tarjetas-agregar-cliente {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}
+
+@media (max-width: 560px) {
+    .tarjetas-agregar-cliente .tarjeta {
+        padding: 16px;
+    }
+}
+
+/*DATOS PERSONALES*/
+@media (max-width: 768px) {
+    .campos-formulario-personal {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/*OBRA SOCIAL*/
+@media (max-width: 768px) {
+    .campos-formulario-obra-social {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+/*DATOS DE TRASLADO*/
+@media (max-width: 768px) {
+    .campos-formulario-traslado {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (max-width: 560px) {
+    .fila-horarios-traslado {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .fila-estado-traslado {
+        flex-wrap: wrap;
+    }
+
+    .fila-estado-traslado .campo-combo {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
+/*DOCUMENTACION COMPLETADA*/
+@media (max-width: 768px) {
+    .formulario-documentacion-cliente .etiqueta-formulario,
+    .formulario-documentacion-cliente-especifico .etiqueta-formulario {
+        min-width: 155px;
+    }
+}
+
+@media (max-width: 560px) {
     .formulario-documentacion-cliente .campo-individual,
     .formulario-documentacion-cliente-especifico .campo-individual {
         flex-direction: column;

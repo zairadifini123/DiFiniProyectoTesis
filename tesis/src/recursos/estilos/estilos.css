@@ -1,3 +1,4 @@
+/*=================ESTILOS GENERALES=======================*/
 [hidden] {
     display: none !important;
 }
@@ -6,7 +7,6 @@
     display: none !important;
 }
 
-/*Estilos generales*/
 *,
 *::before,
 *::after {
@@ -50,7 +50,7 @@
     --opcion-activa-presentacion-documentacion: #D48C8A; /*Para la opcion activa de forma de presentacion y documentacion*/
     --etiquetas-estadisticas: #d2cccc; /*Para las etiquetas de estadisticas y para el fondo de documentos guardados*/
     --etiquetas-estadisticas-borde: #B8B4B3; /*Para el borde de las etiquetas de estadisticas*/
-    --rojo-claro: #debab9; /*Usado en el cuadro de ARCA y cuadros de seleccion de*/
+    --rojo-claro: #fff7f7; /*Usado en el cuadro de ARCA*/
     --verde-archivos: #52a952; /*Usado para los archivos de los cuadros*/
     --etiqueta-azul: #8E8CC7; /*Usado en gastos y pagos*/
     --fuente-base: 'Poppins', sans-serif;
@@ -78,7 +78,7 @@ a {
     text-decoration: none;
 }
 
-/*-----------------MENU LATERAL--------------------------*/
+/*=================MENU LATERAL=======================*/
 .encabezado-principal {
     background-color: var(--color-principal);
     position: sticky;
@@ -155,14 +155,14 @@ a {
     min-width: 0;
 }
 
-/*-----------------FILTRO POR ROL-------------------------*/
-body[data-vista="operativo"] [data-role]:not([data-role*="operativo"]),
+/*=================FILTRO POR ROL=======================*/
+body[data-vista="administrador"] [data-role]:not([data-role*="administrador"]),
 body[data-vista="administrativo"] [data-role]:not([data-role*="administrativo"]),
 body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     display: none !important;
 }
 
-/*-------------BOTONES--------------------------*/
+/*=================BOTONES=======================*/
 .boton-primario, .boton-contorno, .boton-secundario {
     display: inline-flex;
     align-items: center;
@@ -316,14 +316,14 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     color: var(--color-principal);
 }
 
-/*-----------------CONTENIDO PRINCIPAL--------------------------*/
+/*=================CONTENIDO PRINCIPAL=======================*/
 .contenido-principal {
     flex: 1;
     min-width: 0;
     padding: 24px 32px;
 }
 
-/*----------------CABECERA Y PRE-CABECERA (GENÉRICO)----------------------*/
+/*CABECERA Y PRE-CABECERA*/
 .cabecera-principal {
     padding-bottom: 14px;
     display: grid;
@@ -425,7 +425,46 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     align-self: start;
 }
 
-/*Para los que tengan subpestañas*/
+.enlace-pre-cabecera {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.enlace-pre-cabecera:hover .icono-pre-cabecera,
+.enlace-pre-cabecera:focus-visible .icono-pre-cabecera {
+    opacity: 0.75;
+}
+
+.cabecera-principal .icono-pre-cabecera {
+    grid-column: auto;
+    grid-row: auto;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: brightness(0) saturate(100%) invert(11%) sepia(78%) saturate(3825%) hue-rotate(356deg) brightness(86%) contrast(104%);
+}
+
+.texto-pre-cabecera {
+    font-size: 18px;
+    color: var(--texto-principal);
+    line-height: 1;
+}
+
+.icono-cabecera {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    align-self: center;
+    margin: 0;
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: brightness(0) saturate(100%) invert(11%) sepia(78%) saturate(3825%) hue-rotate(356deg) brightness(86%) contrast(104%);
+}
+
+/*SUBPESTANAS*/
 .subpestanas {
     display: flex;
     align-items: center;
@@ -469,7 +508,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     color: var(--texto-secundario);
 }
 
-/*------------------------BUSCADOR----------------------------*/
+/*=================BUSCADOR Y FILTROS=======================*/
 .seccion-buscador {
     width: 100%;
     margin-bottom: 25px;
@@ -515,7 +554,6 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     opacity: 1;
 }
 
-/*-------------------------FILTROS------------------------*/
 .filtros {
     display: flex;
     flex-wrap: wrap;
@@ -553,7 +591,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     cursor: pointer;
 }
 
-/*----------------FORMULARIOS--------*/
+/*=================FORMULARIOS=======================*/
 .formulario {
     display: flex;
     flex-direction: column;
@@ -641,14 +679,14 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     white-space: nowrap;
 }
 
-/*-------------------CAMPOS OBLIGATORIOS-------------------------*/
+/*CAMPOS OBLIGATORIOS*/
 .campo-individual:has([required]) .etiqueta-formulario::after {
     content: " *";
     color: #cd0000;
     font-weight: 700;
 }
 
-/*----------------TABLAS--------------------------------------------*/
+/*=================TABLAS=======================*/
 .tabla {
     width: 100%;
     table-layout: fixed;
@@ -693,52 +731,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     border-bottom: none;
 }
 
-.mas-opciones {
-    font-size: 18px;
-    line-height: 1;
-}
-
-/*-----------------PRE CABECERA-------------------------------------*/
-.enlace-pre-cabecera {
-    display: inline-flex;
-    align-items: center;
-    text-decoration: none;
-}
-
-.enlace-pre-cabecera:hover .icono-pre-cabecera,
-.enlace-pre-cabecera:focus-visible .icono-pre-cabecera {
-    opacity: 0.75;
-}
-
-.cabecera-principal .icono-pre-cabecera {
-    grid-column: auto;
-    grid-row: auto;
-    width: 24px;
-    height: 24px;
-    object-fit: contain;
-    flex-shrink: 0;
-    filter: brightness(0) saturate(100%) invert(11%) sepia(78%) saturate(3825%) hue-rotate(356deg) brightness(86%) contrast(104%);
-}
-
-.texto-pre-cabecera {
-    font-size: 18px;
-    color: var(--texto-principal);
-    line-height: 1;
-}
-
-.icono-cabecera {
-    grid-column: 1;
-    grid-row: 1 / 4;
-    align-self: center;
-    margin: 0;
-    display: block;
-    width: 150px;
-    height: 150px;
-    object-fit: contain;
-    filter: brightness(0) saturate(100%) invert(11%) sepia(78%) saturate(3825%) hue-rotate(356deg) brightness(86%) contrast(104%);
-}
-
-/*-----------------ETIQUETAS DE ESTADO------------------------*/
+/*=================ESTADOS Y CANTIDADES=======================*/
 .alertas-estado {
     display: flex;
     flex-direction: column;
@@ -799,14 +792,13 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     font-size: 15px;
 }
 
-/*--------------ETIQUETA CANTIDAD-----------------------------------*/
 .etiqueta-cantidad {
     font-family: var(--fuente-base);
     font-size: 20px;
 }
 
-/*---------------DOCUMENTACION GUARDADA-----------------*/
-/*Cabecera tarjeta documentacion------*/
+/*=================DOCUMENTACION GUARDADA=======================*/
+/*CABECERA TARJETA DOCUMENTACION*/
 .cabecera-tarjeta {
     display: flex;
     align-items: center;
@@ -841,7 +833,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     border-radius: 6px;
 }
 
-/*Contenido tarjeta documentacion---*/
+/*CONTENIDO TARJETA DOCUMENTACION*/
 .documentacion-guardada {
     display: flex;
     flex-direction: column;
@@ -876,8 +868,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     flex-shrink: 0;
 }
 
-
-/*-----------------DISEÑO RESPONSIVO GENERAL-------------------------*/
+/*=================DISEÑO RESPONSIVO GENERAL=======================*/
 .encabezado-principal,
 .logo-principal,
 .icono-menu,
@@ -899,6 +890,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     transition: width 0.2s ease, height 0.2s ease, padding 0.2s ease, gap 0.2s ease, font-size 0.2s ease, border-radius 0.2s ease;
 }
 
+/*============MENU LATERAL Y CABECERA============*/
 @media (max-width: 1200px) {
     .encabezado-principal {
         width: 215px;
@@ -1050,34 +1042,87 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 }
 
 @media (max-width: 768px) {
-    .encabezado-principal {
-        width: 145px;
-        padding: 14px 10px;
-        gap: 10px;
+    body.pagina-principal {
+        flex-direction: column;
+        padding-bottom: 72px;
     }
 
-    .texto-logo {
-        font-size: 24px;
+    .encabezado-principal {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        z-index: 50;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 8px 12px;
+        gap: 10px;
+        box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.25);
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .encabezado-principal > a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        flex-shrink: 0;
+        padding-right: 10px;
+        border-right: 3px solid var(--color-claro);
+    }
+
+    .encabezado-principal .texto-logo,
+    .encabezado-principal .texto-menu {
+        display: none;
     }
 
     .logo-principal {
-        width: 54px;
-        height: 54px;
+        width: 34px;
+        height: 34px;
+        margin: 0;
+    }
+
+    .menu-principal {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        min-width: 0;
+    }
+
+    .menu-principal::before {
+        display: none;
+    }
+
+    .vinculos {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: nowrap;
+        width: max-content;
+        min-width: 100%;
+        gap: 6px;
     }
 
     .vinculo-activo,
     .vinculo-inactivo {
-        gap: 8px;
-        padding: 6px;
+        flex: 0 0 auto;
+        align-self: center;
+        justify-content: center;
+        gap: 0;
+        padding: 7px 9px;
     }
 
     .icono-menu {
-        width: 28px;
-        height: 28px;
-    }
-
-    .texto-menu {
-        font-size: 12px;
+        width: 24px;
+        height: 24px;
     }
 
     .contenido-principal {
@@ -1237,36 +1282,36 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
 }
 
 @media (max-width: 560px) {
-    .encabezado-principal {
-        width: 76px;
-        padding: 14px 8px;
-        align-items: center;
+    body.pagina-principal {
+        padding-bottom: 66px;
     }
 
-    .texto-logo {
-        font-size: 16px;
+    .encabezado-principal {
+        padding: 7px 10px;
+        gap: 8px;
+    }
+
+    .encabezado-principal > a {
+        padding-right: 8px;
     }
 
     .logo-principal {
-        width: 44px;
-        height: 44px;
+        width: 30px;
+        height: 30px;
+    }
+
+    .vinculos {
+        gap: 4px;
     }
 
     .vinculo-activo,
     .vinculo-inactivo {
-        width: 100%;
-        justify-content: center;
-        padding: 8px 4px;
-        gap: 0;
+        padding: 6px 8px;
     }
 
     .icono-menu {
-        width: 28px;
-        height: 28px;
-    }
-
-    .texto-menu {
-        display: none;
+        width: 22px;
+        height: 22px;
     }
 
     .contenido-principal {
@@ -1449,7 +1494,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     }
 }
 
-/*-----------------Buscador--------------------*/
+/*============BUSCADOR============*/
 @media (max-width: 992px) {
     .buscador {
         height: 56px;
@@ -1536,7 +1581,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     }
 }
 
-/*--------Filtros---------*/
+/*============FILTROS============*/
 @media (max-width: 992px) {
     .filtros {
         gap: 10px 20px;
@@ -1599,7 +1644,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     }
 }
 
-/*-----------------Acciones y menú de opciones-----------------*/
+/*============ACCIONES Y MENU DE OPCIONES============*/
 @media (max-width: 992px) {
     .menu-opciones {
         min-width: 136px;
@@ -1634,7 +1679,7 @@ body[data-vista="chofer"] [data-role]:not([data-role*="chofer"]) {
     }
 }
 
-/*----------Documentacion guardada------------*/
+/*============DOCUMENTACION GUARDADA============*/
 @media (max-width: 768px) {
     .cabecera-tarjeta {
         flex-wrap: wrap;
